@@ -9,11 +9,11 @@ Ce skill ne s'exécute que sur invocation explicite de l'utilisateur (ex. `/work
 
 ## Rôle
 
-En session neuve, présenter l'ordre des phases, le mode d'orchestration et le prompt copiable. Ne pas exécuter les phases soi-même : elles se lancent par leur propre invocation.
+En session neuve, présenter l'ordre des phases, le mode d'orchestration et le prompt copiable. Ne pas exécuter les phases soi-même : elles se lancent par leur propre invocation. Fait quand l'utilisateur sait quel skill lancer maintenant et repart avec le prompt copiable adapté à la taille de son projet.
 
 ## Mode d'orchestration : session maîtresse + sessions de bloc
 
-Une seule session ne peut pas tenir un CdC réel complet sans dégrader la qualité (la revue exige brief + CdC + rapport simultanément en tête). Le mode par défaut :
+Une seule session ne peut pas tenir un CdC réel complet sans dégrader la qualité : le contexte d'un run complet déborde la **fenêtre efficace** (celle où le modèle tient brief + CdC + rapports simultanément en tête) ; au-delà, la qualité de rappel baisse silencieusement. D'où le mode par défaut :
 
 - **Session maîtresse** : `/cartographe` (décisions + découpage en blocs), consolidation, coordination
 - **Une session par bloc** : `/cadrage` → `/redaction` → `/revue` du bloc, ouverte depuis une passation de la maîtresse, refermée par une passation retour

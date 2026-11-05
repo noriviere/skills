@@ -33,6 +33,8 @@ Colonnes types : ID exigence | Exigence (référence CdC) | Critère d'acceptati
 
 Chaque ligne d'un document de validation renvoie à un ID d'exigence du CdC : c'est la traçabilité qui fait la force du dossier.
 
+**Matrice exigences/jalons confirmée AVANT rédaction** (concept de seam) : avant de rédiger, établir et faire valider par l'utilisateur la matrice qui croise chaque exigence avec le (ou les) jalon(s) où elle sera vérifiée. La matrice est validée quand **chaque exigence a au moins un jalon de vérification** et que l'utilisateur l'a confirmée. Un essai ne se définit qu'à un jalon convenu d'avance ; une exigence qu'aucun jalon ne vérifie est un défaut de brief à remonter au cadrage, pas à masquer en rédaction.
+
 **Forme des PV de jalon** (standard, transposée du "pr") : chaque PV suit la même structure :
 - **Résumé visuel minimal** : le plus petit tableau ou schéma qui rend le jalon compréhensible d'un coup d'œil
 - **Preuves avant/après** : mesures, essais, photos, qui démontrent la conformité exigence par exigence

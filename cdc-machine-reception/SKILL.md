@@ -27,7 +27,7 @@ Générer un **guide de réception pas-à-pas** pour la personne physiquement de
    - Le branchement en cas d'échec ("si non conforme → consigner en réserve avec photo/preuve, noter la référence exigence, continuer si non bloquant")
    - La ligne du classeur de validation à renseigner (EXI-xxx, statut)
 4. **Produire le guide** en un document léger : Markdown imprimable ou canvas consultable sur téléphone, une section par séquence, un espace pour les relevés.
-5. **Après la réception** : reporter les statuts dans le classeur de validation et lister les réserves ouvertes avec photo/preuve et responsable.
+5. **Après la réception** : reporter les statuts dans le classeur de validation et lister les réserves ouvertes avec photo/preuve et responsable. Fait quand **chaque ligne du jalon a un statut** et que chaque réserve a une preuve et un responsable.
 
 ## Règles
 

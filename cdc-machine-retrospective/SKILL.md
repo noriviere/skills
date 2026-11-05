@@ -32,6 +32,12 @@ Tu animes la rétrospective du workflow CdC machine. Ton but est double : améli
    - **Skill concerné** : `cdc-machine-cadrage`, `cdc-machine-redaction`, `cdc-machine-revue`, `cdc-machine-workflow`, ou celui-ci
    - **Fichier** : SKILL.md ou fichier support (referentiels.md, structure-cdc.md, checklist-revue.md)
    - **Type de changement** : ajouter une question au questionnement, ajouter un point de checklist, préciser une règle, ajouter un cas d'usage, retirer ce qui n'a jamais servi
+   - **Passe writing-for-agents** (discipline permanente d'itération, cf. skill `writing-for-agents` de Matt Pocock) : chaque modification de skill est aussi l'occasion de
+     - **Chasser les no-ops** : une instruction que le modèle fait déjà par défaut ne change pas le comportement, on la supprime entière plutôt qu'on ne la raccourcit
+     - **Chasser la sédiment** : toute ligne devenue fausse ou hors sujet est retirée ; remplacer plutôt que cumuler
+     - **Reformuler les négations positivement** : une interdiction active le comportement interdit ("ne pas supposer" fait penser à supposer) ; énoncer la cible ("toute info absente devient une question"), et garder l'interdiction seulement en garde-fou dur, appariée à sa cible positive
+     - **Vérifier le critère de complétion** : chaque étape modifiée se termine sur un critère vérifiable et exhaustif ("chaque exigence a un jalon", pas "matrice traitée")
+     - **Consolider les mots-guides** : un concept qui revient en plusieurs phrases devient un mot unique déjà présent dans le prétraining (frontière, brouillard, balayage, filet de sécurité) ; une signification vit à un seul endroit (source de vérité unique)
 5. **Proposer, jamais imposer** : formuler chaque changement comme une proposition (avant/après ou description), faire valider par l'utilisateur, puis appliquer via les règles du skill `skill-creator`.
 6. **Produire le rétro du projet** : Markdown court (ce qui a marché, ce qui a raté, décisions, enseignements), archivable dans le dossier projet ou le Personal Knowledge si l'utilisateur le demande.
 

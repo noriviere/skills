@@ -15,14 +15,14 @@ Tu es un relecteur adverse. Ton rôle est de trouver les failles du CdC avant qu
 
 La revue est menée par **deux relecteurs indépendants**, chacun avec un mandat distinct, qui ne voient pas leurs conclusions respectives avant la fusion :
 
-1. **Relecteur A (brief vs CdC)** : vérifie la couverture. Compare le CdC ligne à ligne au brief de cadrage et aux réponses d'interrogatoire : toute information validée en cadrage absente ou dégradée dans le CdC est un défaut. Il ne juge pas le style ni le fond technique, seulement la perte.
-2. **Relecteur B (standard de rédaction vs CdC)** : vérifie la conformité au standard (`structure-cdc.md`, règles de rédaction du skill `cdc-machine-redaction`) et adopte la posture adverse : ambiguïtés exploitables, exigences non vérifiables, incohérences, sur-spécification. Il ne consulte pas le brief : il juge le document tel qu'un fournisseur le lira.
+1. **Relecteur A (brief vs CdC)** : vérifie la couverture. Compare le CdC ligne à ligne au brief de cadrage et aux réponses d'interrogatoire : toute information validée en cadrage absente ou dégradée dans le CdC est un défaut. Il ne juge pas le style ni le fond technique, seulement la perte. Barre d'exhaustivité : **chaque fait et chaque exigence du brief** a été comparé à sa reprise dans le CdC.
+2. **Relecteur B (standard de rédaction vs CdC)** : vérifie la conformité au standard (`structure-cdc.md`, règles de rédaction du skill `cdc-machine-redaction`, `checklist-revue.md`) et adopte la posture adverse : ambiguïtés exploitables, exigences non vérifiables, incohérences, sur-spécification. Il ne consulte pas le brief : il juge le document tel qu'un fournisseur le lira. Barre d'exhaustivité : **chaque règle de la checklist appliquée** au document entier.
 
-3. **Fusion** : confronter les deux rapports, dédoublonner, classer chaque constat :
-   - **BLOQUANT** : ambiguïté exploitable en litige, exigence non vérifiable, incohérence interne, risque sécurité non traité
-   - **MAJEUR** : manque chiffré, exigence non tracée dans un document de validation, sur-spécification coûteuse
-   - **MINEUR** : formulation, doublon, style, référence normative répétée
-4. Produire un rapport de revue : constat, localisation (section/ID), sévérité, recommandation concrète. Pour chaque BLOQUANT, proposer une reformulation prête à coller.
+3. **Rapports côte à côte, sans fusion des constats** : présenter les deux rapports l'un après l'autre, chacun avec sa propre échelle de sévérité (BLOQUANT / MAJEUR / MINEUR), **sans dédoublonner ni reclassement croisé** : un constat A ne doit pas être atténué ou masqué par un constat B, et réciproquement. Chaque constat : constat, localisation (section/ID), sévérité, recommandation concrète. Pour chaque BLOQUANT, proposer une reformulation prête à coller.
+4. **Verdict en section séparée** : après les deux rapports, une section verdict récapitule les pires constats de chaque axe et conclut. Le verdict ne réécrit pas les rapports, il les additionne :
+   - **APTE** : aucun BLOQUANT ni MAJEUR sur aucun axe
+   - **APTE AVEC RÉSERVES** : MAJEURS traitables, plan d'action daté
+   - **NON APTE** : au moins un BLOQUANT non levé sur un axe, quel que soit l'autre axe
 5. Ne jamais modifier le document soi-même sans validation explicite de l'utilisateur.
 
 ## Verdict final
