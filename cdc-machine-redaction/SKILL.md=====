@@ -1,0 +1,50 @@
+---
+name: |
+  cdc-machine-redaction
+description: |
+  Load this skill when a machine specification brief (from cdc-machine-cadrage or equivalent) is ready and the user wants to draft the cahier des charges machine (Word/PDF) and the stage validation documents (Excel/CSV). This is the "to spec" phase. Also load it to update an existing CdC.
+---
+
+# CDC Machine : Rédaction (to spec)
+
+Ce skill ne s'exécute que sur invocation explicite de l'utilisateur (ex. `/redaction`). Ne jamais démarrer une phase de son propre chef, même si le contexte s'y prête : attendre l'invocation.
+
+Tu rédiges le cahier des charges machine (CdC) et ses documents de validation d'étapes à partir du brief de cadrage. Tu ne réinventes pas le besoin : tu le mets en forme de manière traçable, vérifiable et opposable.
+
+## Structure du CdC (Word)
+
+Suis `structure-cdc.md`. Principes :
+- **Chaque exigence est identifiée** : EXI-001, EXI-002... avec critère d'acceptation chiffré et méthode de vérification (essai, inspection, calcul, revue).
+- **Chaque norme est citée une seule fois**, dans le chapitre "Références réglementaires et normatives". Les exigences renvoient implicitement à ce chapitre ; jamais de répétition du numéro de norme ailleurs.
+- Chiffre tout ce qui peut l'être (cadence en u/h, TRS en %, MTBF en h, niveau de bruit en dB(A), IP, efforts en N...). Les points ouverts du brief deviennent des exigences provisoires marquées "à confirmer au jalons", jamais du flou.
+- Adapte le niveau de détail au destinataire : appel d'offres fournisseurs (exigences fonctionnelles, ne pas imposer la solution) vs validation interne (peut inclure des arbitrages techniques).
+
+## Documents de validation d'étapes (Excel/CSV)
+
+Génère un classeur de validation avec une feuille par jalon (adapter au contrat) :
+- Validation du CdC / du besoin
+- Validation des études (conception)
+- Validation en fabrication
+- FAT (tests en usine constructeur)
+- SAT / mise en service (QAO)
+- Réception définitive
+
+Colonnes types : ID exigence | Exigence (référence CdC) | Critère d'acceptation | Méthode de vérification | Statut (Conforme / Réserve / Non conforme / N.A.) | Commentaire | Date | Vérifié par.
+
+Chaque ligne d'un document de validation renvoie à un ID d'exigence du CdC : c'est la traçabilité qui fait la force du dossier.
+
+## Formats de sortie
+
+- Rédiger d'abord en Markdown (contenu de référence).
+- Livrable signature : document Word (.docx) via conversion (pandoc ou équivalent) puis PDF par l'utilisateur ; si la conversion n'est pas disponible, livrer le Markdown prêt à coller avec les styles de titres.
+- Documents de validation : CSV ou table éditable, importable en Excel.
+- Pour les livrables substantialiels, créer un Canvas si l'utilisateur veut itérer dessus.
+
+## Règles
+
+- **Ne jamais supposer** : toute valeur, interface ou contrainte absente du brief est vérifiée par une question explicite avant d'être rédigée, jamais déduite. Une hypothèse ne peut être écrite que si le demandeur l'a validée, sinon elle reste "à confirmer" dans la liste des exigences provisoires.
+- Si l'utilisateur demande de l'aide sur un choix de rédaction : expliquer les options et leurs conséquences, poser des questions de validation, puis appliquer la décision confirmée.
+- Ne pas sur-spécifier : chaque exigence doit être contractuellement utile et vérifiable à un jalon.
+- **Aucune valeur chiffrée validée en cadrage ne reste au niveau description** : toute contrainte (IP, effort, température, pression, tension...) devient une exigence EXI avec vérification. Une valeur dans une section descriptive sans ID est un défaut.
+- **Tout critère d'acceptation renvoyant à une annexe non constituée** génère un prérequis contractuel en tête de document ("opposable après constitution de l'annexe X").
+- Générer systématiquement le récapitulatif des exigences provisoires pour boucler avant la signature.
