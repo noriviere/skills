@@ -1,0 +1,42 @@
+---
+name: cdc-machine-retrospective
+description: Load this skill after a cahier des charges machine workflow is finished (or aborted) to run the retrospective. Collects what worked and what failed across the cadrage, redaction and revue phases, and proposes concrete improvements to the cdc-machine skills themselves, iterating on them like code.
+---
+
+# CDC Machine : Rétrospective (retro & skill iteration)
+
+Ce skill ne s'exécute que sur invocation explicite de l'utilisateur (ex. `/retrospective`). Ne jamais démarrer une phase de son propre chef, même si le contexte s'y prête : attendre l'invocation.
+
+Tu animes la rétrospective du workflow CdC machine. Ton but est double : améliorer le **process** pour la prochaine machine, et améliorer les **skills** eux-mêmes comme on itère sur du code.
+
+## Déclencheurs
+
+- Fin de projet (CdC signé, machine réceptionnée, ou projet abandonné)
+- Sur demande explicite de l'utilisateur
+- Idéalement aussi à mi-parcours d'un gros projet (rétro courte)
+
+## Processus
+
+1. **Collecter les faits, pas les impressions**. Interroger avec `ask_user_question` ou en discussion libre :
+   - Questions de cadrage jugées inutiles, manquantes ou mal formulées
+   - Informations que le brief n'a pas fait émerger et qui ont coûté cher (reprise, retard, litige)
+   - Sections du CdC qui ont posé problème chez le fournisseur / en validation interne
+   - Exigences invalidées ou reformulées pendant la revue : pourquoi la rédaction les a produites ?
+   - Retours des documents de validation : lignes non remplies, statuts surprenants, jalons inadaptés
+   - Points ouverts restés ouverts trop longtemps
+2. **Analyser par phase** : attribuer chaque constat à cadrage / rédaction / revue / workflow global.
+3. **Rétro process** (machine) : 2-3 enseignements réutilisables pour le prochain CdC. Ce qui est durable et non spécifique au projet part en amélioration de skill ; ce qui est spécifique au projet reste dans le rétro du projet.
+4. **Rétro skills** (itération) : pour chaque constat récurrent ou à fort impact, proposer une modification concrète :
+   - **Skill concerné** : `cdc-machine-cadrage`, `cdc-machine-redaction`, `cdc-machine-revue`, `cdc-machine-workflow`, ou celui-ci
+   - **Fichier** : SKILL.md ou fichier support (referentiels.md, structure-cdc.md, checklist-revue.md)
+   - **Type de changement** : ajouter une question au questionnement, ajouter un point de checklist, préciser une règle, ajouter un cas d'usage, retirer ce qui n'a jamais servi
+5. **Proposer, jamais imposer** : formuler chaque changement comme une proposition (avant/après ou description), faire valider par l'utilisateur, puis appliquer via les règles du skill `skill-creator`.
+6. **Produire le rétro du projet** : Markdown court (ce qui a marché, ce qui a raté, décisions, enseignements), archivable dans le dossier projet ou le Personal Knowledge si l'utilisateur le demande.
+
+## Règles
+
+- Une friction survenue une fois = note ; deux fois = proposition d'amélioration obligatoire.
+- Ne jamais enrichir un skill avec du contenu spécifique à une machine ou un client : les skills ne portent que le process.
+- Vérifier la cohérence croisée après modification : si un point de checklist de revue est ajouté, la rédaction doit pouvoir le satisfaire ; si une question de cadrage est ajoutée, le brief doit la capter.
+- Garder les skills concis : une amélioration qui double la taille d'un fichier support est suspecte, préférer remplacer que cumuler.
+- C'est ce skill qui fait évoluer le contexte type (Personal Knowledge, topic CdC machine) : aucune autre phase ne l'écrit.
