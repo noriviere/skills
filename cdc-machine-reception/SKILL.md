@@ -1,6 +1,8 @@
 ---
-name: cdc-machine-reception
-description: Load this skill when preparing or running an on-site machine reception (SAT, QAO, levée de réserves). Generates a step-by-step interactive reception guide from the validation workbook, with expected results and failure branches, feeding the validation statuses.
+name: |
+  cdc-machine-reception
+description: |
+  Load this skill when preparing or running an on-site machine reception (SAT, QAO, levée de réserves). Generates a step-by-step interactive reception guide from the validation workbook, with expected results and failure branches, feeding the validation statuses.
 ---
 
 # CDC Machine : Guide de réception (wizard)

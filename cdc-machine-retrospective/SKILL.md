@@ -1,6 +1,8 @@
 ---
-name: cdc-machine-retrospective
-description: Load this skill after a cahier des charges machine workflow is finished (or aborted) to run the retrospective. Collects what worked and what failed across the cadrage, redaction and revue phases, and proposes concrete improvements to the cdc-machine skills themselves, iterating on them like code.
+name: |
+  cdc-machine-retrospective
+description: |
+  Load this skill after a cahier des charges machine workflow is finished (or aborted) to run the retrospective. Collects what worked and what failed across the cadrage, redaction and revue phases, and proposes concrete improvements to the cdc-machine skills themselves, iterating on them like code.
 ---
 
 # CDC Machine : Rétrospective (retro & skill iteration)

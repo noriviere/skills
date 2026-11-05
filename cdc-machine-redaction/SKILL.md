@@ -38,6 +38,10 @@ Chaque ligne d'un document de validation renvoie à un ID d'exigence du CdC : c'
 - **Preuves avant/après** : mesures, essais, photos, qui démontrent la conformité exigence par exigence
 - **Appel au risque** : ce que ce jalon rend irréversible (ex. après FAT, la machine part peinte ; après réception, la garantie court), et le rayon d'impact des réserves restantes
 
+## Rédaction par blocs (gros projets)
+
+Quand le projet est découpé par `/cartographe` : rédiger les chapitres du bloc selon `structure-cdc.md`, et **balayer systématiquement la structure complète à chaque bloc** : les chapitres transversaux (sécurité, réglementaire, documentation, jalons) existent dans chaque bloc, pas seulement dans le premier. Toute interface déclarée au découpage devient une exigence du bloc concerné.
+
 ## Formats de sortie
 
 - Rédiger d'abord en Markdown (contenu de référence).
