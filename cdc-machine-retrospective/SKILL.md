@@ -32,7 +32,7 @@ Tu animes la rétrospective du workflow CdC machine. Ton but est double : améli
    - **Skill concerné** : `cdc-machine-cadrage`, `cdc-machine-redaction`, `cdc-machine-revue`, `cdc-machine-workflow`, ou celui-ci
    - **Fichier** : SKILL.md ou fichier support (referentiels.md, structure-cdc.md, checklist-revue.md)
    - **Type de changement** : ajouter une question au questionnement, ajouter un point de checklist, préciser une règle, ajouter un cas d'usage, retirer ce qui n'a jamais servi
-   - **Passe writing-for-agents** (discipline permanente d'itération, cf. skill `writing-for-agents` de Matt Pocock) : chaque modification de skill est aussi l'occasion de
+   - **Passe rédaction-pour-agents** (discipline permanente d'itération, skill `redaction-pour-agents`) : chaque modification de skill est aussi l'occasion de
      - **Chasser les no-ops** : une instruction que le modèle fait déjà par défaut ne change pas le comportement, on la supprime entière plutôt qu'on ne la raccourcit
      - **Chasser la sédiment** : toute ligne devenue fausse ou hors sujet est retirée ; remplacer plutôt que cumuler
      - **Reformuler les négations positivement** : une interdiction active le comportement interdit ("ne pas supposer" fait penser à supposer) ; énoncer la cible ("toute info absente devient une question"), et garder l'interdiction seulement en garde-fou dur, appariée à sa cible positive
