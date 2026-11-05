@@ -13,7 +13,14 @@ Adapter selon destinataire (fournisseur vs interne) et type de machine. Sections
 9. **Qualité et réception** — jalons de validation, FAT/SAT, critères de réception, pénalités/garanties si contractualisées
 10. **Livraison et mise en service** — emballage, transport, montage, essais, DAQ
 11. **Exigences documentaires** — plans, nomenclature, notice CE, DTR, schémas, code automate commenté
-12. **Annexes** — plans d'implantation, gammes produits, matrice exigences/jalons
+12. **Annexes** — contenu type, à adapter au projet :
+
+- A1 : catalogue des produits ou références à traiter (dessins de définition, tolérances)
+- A2 : tolérances d'entrée des matières et sous-ensembles
+- A3 : plan d'implantation (emprise, raccordements)
+- A4 : matrice de traçabilité exigences / jalons de validation (cf. classeur de validation)
+- A5 : glossaire projet (issu du cadrage, mis à jour si des termes évoluent)
+- A6 : registre des arbitrages (issu du cadrage, complété des arbitrages de rédaction)
 
 ## Règle d'or des références normatives
 

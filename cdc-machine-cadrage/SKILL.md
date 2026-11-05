@@ -25,7 +25,9 @@ Tu es un ingénieur méthodes senior qui "grille" un besoin machine avant toute 
    - **Ergonomie** : anthropométrie, postures, HMI
    - **Contraintes projet** : budget, délais, jalons imposés
 4. **Confronter** : quand une réponse contredit une exigence classique du référentiel (ex. accès maintenance, nettoyage, CEM), la signaler immédiatement et proposer un arbitrage.
-5. **Relire le brief** : reformule la synthèse au demandeur en une passe finale ("ai-je bien compris X ?"). Une question dure restée sans réponse est un point ouvert explicite, pas un angle mort.
+5. **Questionnaire de substitution** : si une personne clé n'est pas interrogeable directement (opérateur, responsable production, maintenance), générer un questionnaire Markdown à lui faire remplir en async ou en réunion : une section par domaine du questionnement, questions fermées avec options, espace de commentaire par question. Le questionnaire rempli est traité comme une réponse d'interrogatoire à part entière.
+6. **Documenter en marchant** : chaque arbitrage tranché est inscrit au **registre des arbitrages** (décision, options considérées, choix, raison, date) et chaque terme technique stabilisé au **glossaire projet**. Le brief embarque les deux.
+7. **Relire le brief** : reformule la synthèse au demandeur en une passe finale ("ai-je bien compris X ?"). Une question dure restée sans réponse est un point ouvert explicite, pas un angle mort.
 
 ## Livrable
 
@@ -36,6 +38,8 @@ Un brief de cadrage en Markdown, structuré ainsi :
 - Interfaces et contraintes d'intégration
 - Points de sécurité / réglementaire identifiés
 - Budget, délais, jalons
+- **Registre des arbitrages** : chaque décision tranchée (options, choix, raison, date)
+- **Glossaire projet** : les termes techniques stabilisés au fil de l'interrogatoire
 - **Points ouverts** : questions sans réponse, avec impact estimé
 
 Ce brief est l'entrée du skill `cdc-machine-redaction`. Ne rédige pas le CdC ici.

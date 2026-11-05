@@ -26,7 +26,7 @@ Tu animes la rétrospective du workflow CdC machine. Ton but est double : améli
    - Points ouverts restés ouverts trop longtemps
 2. **Analyser par phase** : attribuer chaque constat à cadrage / rédaction / revue / workflow global.
 3. **Rétro process** (machine) : 2-3 enseignements réutilisables pour le prochain CdC. Ce qui est durable et non spécifique au projet part en amélioration de skill ; ce qui est spécifique au projet reste dans le rétro du projet.
-4. **Rétro skills** (itération) : pour chaque constat récurrent ou à fort impact, proposer une modification concrète :
+4. **Rétro skills** (itération) : pour chaque constat, proposer une modification concrète, **la plus sévère d'abord** :
    - **Skill concerné** : `cdc-machine-cadrage`, `cdc-machine-redaction`, `cdc-machine-revue`, `cdc-machine-workflow`, ou celui-ci
    - **Fichier** : SKILL.md ou fichier support (referentiels.md, structure-cdc.md, checklist-revue.md)
    - **Type de changement** : ajouter une question au questionnement, ajouter un point de checklist, préciser une règle, ajouter un cas d'usage, retirer ce qui n'a jamais servi

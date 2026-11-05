@@ -33,6 +33,11 @@ Colonnes types : ID exigence | Exigence (référence CdC) | Critère d'acceptati
 
 Chaque ligne d'un document de validation renvoie à un ID d'exigence du CdC : c'est la traçabilité qui fait la force du dossier.
 
+**Forme des PV de jalon** (standard, transposée du "pr") : chaque PV suit la même structure :
+- **Résumé visuel minimal** : le plus petit tableau ou schéma qui rend le jalon compréhensible d'un coup d'œil
+- **Preuves avant/après** : mesures, essais, photos, qui démontrent la conformité exigence par exigence
+- **Appel au risque** : ce que ce jalon rend irréversible (ex. après FAT, la machine part peinte ; après réception, la garantie court), et le rayon d'impact des réserves restantes
+
 ## Formats de sortie
 
 - Rédiger d'abord en Markdown (contenu de référence).
