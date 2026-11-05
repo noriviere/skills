@@ -37,6 +37,8 @@ Tu animes la rétrospective du workflow CdC machine. Ton but est double : améli
 
 ## Règles
 
+- **Toute poussée GitHub (push) exige une validation explicite de l'utilisateur au préalable** : présenter les fichiers et le message de commit avant d'agir, jamais de push automatique après une modification de skill.
+- **Ne jamais implémenter une modification de skill pendant que l'utilisateur questionne ou arbitre** : implémenter seulement après validation explicite, puis proposer le push.
 - Une friction survenue une fois = note ; deux fois = proposition d'amélioration obligatoire.
 - Ne jamais enrichir un skill avec du contenu spécifique à une machine ou un client : les skills ne portent que le process.
 - Vérifier la cohérence croisée après modification : si un point de checklist de revue est ajouté, la rédaction doit pouvoir le satisfaire ; si une question de cadrage est ajoutée, le brief doit la capter.
