@@ -1,37 +1,67 @@
 ---
-name: |
-  cdc-machine-cartographe
-description: |
-  Load this skill when a machine project is too big or too undecided to go straight to cadrage, with many open decisions (make or buy, technology, layout, budget), or when the CdC must be split into functional blocks for a per-block workflow. Builds a shared map of decisions, splits the scope into blocks with declared interfaces, resolved one at a time until the way is clear.
+name: cdc-machine-cartographe
+description: Cartographie d'un projet machine trop gros ou trop indécis pour un cadrage direct (/cartographe) - carte des décisions (make or buy, technologie, implantation, budget) résolues une par une, puis découpage du CdC en blocs fonctionnels avec interfaces. Invoqué explicitement ; adaptation de wayfinder de Matt Pocock.
+disable-model-invocation: true
 ---
 
 # CDC Machine : Cartographe (avant le cadrage)
 
-Ce skill ne s'exécute que sur invocation explicite de l'utilisateur (ex. `/cartographe`). Ne jamais démarrer de son propre chef.
+Trouver le chemin jusqu'au CdC sans foncer dessus : cartographier les décisions, les trancher une à une, puis **découper le CdC en blocs fonctionnels** traités chacun dans sa session (`/workflow`).
 
-## Rôle
+Applique d'abord `cdc-machine-regles-communes`. Les décisions se tranchent avec `cdc-machine-interrogatoire` et s'inscrivent avec `cdc-machine-glossaire-arbitrages`.
 
-Pour un projet machine trop gros ou trop indécis pour entrer directement en cadrage : cartographier le projet, trancher les décisions une à une, et **découper le CdC en blocs fonctionnels** qui seront traités par la boucle du workflow (`/workflow`), un bloc par session.
+## La carte
+
+Un fichier `carte.md` dans le dossier machine du stockage durable. La carte est un **index, pas un stock** : chaque décision vit à un seul endroit (son entrée au registre des arbitrages ou sa note de recherche) ; la carte la résume en une ligne et pointe.
+
+```markdown
+## Destination
+<ce que vaut la fin de la carte : CdC d'appel d'offres, CdC interne, décision make or buy... une ou deux lignes>
+
+## Notes
+<type de machine, skills à charger à chaque session, préférences du demandeur>
+
+## Décisions prises
+- <titre> : <réponse en une ligne> → <ARB-xxx ou note>
+
+## Décisions ouvertes
+- [ ] <titre> | type | bloquée par | qui tranche
+
+## Brouillard
+<décisions pressenties pas encore formulables>
+
+## Hors périmètre
+<ce que le projet ne couvrira pas, validé par le demandeur>
+
+## Blocs
+<rempli à l'étape de découpage>
+```
+
+## Types de décisions
+
+Chaque décision ouverte porte un type, qui dit comment la résoudre :
+
+- **Interrogatoire** (avec le demandeur) : le cas par défaut, via `cdc-machine-interrogatoire`.
+- **Recherche** (sans le demandeur) : un fait manque (norme, offre fournisseur, donnée bâtiment), via `cdc-machine-recherche`.
+- **Maquette** (avec le demandeur) : un objet grossier pour réagir dessus (esquisse d'implantation, chronogramme de cycle pour vérifier une cadence, bilan de puissance approché).
+- **Tâche terrain** (humain) : un relevé ou une démarche qui débloque une décision (mesurer la pression d'air réelle, obtenir un plan de dalle). Résolue quand c'est fait ; la réponse note les valeurs obtenues.
 
 ## Processus
 
-1. **Cartographier en largeur d'abord** : lister toutes les décisions bloquantes (typiquement : make or buy, procédé/technologie, niveau d'automatisation, implantation, budget enveloppe, phasage), en balayant tout le périmètre avant de creuser un fil. Chaque décision est un ticket : intitulé, options connues, ce qu'elle bloque, qui peut trancher. La carte est un **index, pas un stock** : chaque décision tranchée vit à un seul endroit (registre des arbitrages du brief ou du CdC) ; la carte gist et renvoie.
-2. **Marquer le brouillard et le hors périmètre** :
-   - **Brouillard** : les décisions pressenties mais pas encore formulables (prérequis manquants). Le brouillard se liste, il ne se prédécoupe pas : ne pas inventer d'options tant qu'une décision ne peut pas être posée nettement.
-   - **Hors périmètre** : ce que le projet ne couvrira pas, dit explicitement à l'utilisateur pour validation. Le hors périmètre déclaré protège le CdC des attentes implicites.
-3. **Ordonner** : classer par impact descendant ; une décision qui en débloque plusieurs passe devant.
-4. **Résoudre une à une** : pour chaque ticket, présenter les options et leurs conséquences (coût, risque, délai), interroger avec `ask_user_question` (avec réponse recommandée ❓ / ➡️ comme au cadrage), trancher. Chaque décision tranchée est inscrite au **registre des arbitrages** (format ADR aux 3 conditions : dur à inverser, surprenant sans contexte, vrai arbitrage). Un ticket est fermé quand sa décision est inscrite au registre.
-5. **Découper en blocs fonctionnels** une fois les questions posées et tranchées :
-   - Chaque bloc est un ensemble fonctionnel cohérent (ex. alimentation, poste d'assemblage, contrôle, évacuation, supervision)
-   - Chaque bloc déclare ses **interfaces** : ce qu'il reçoit des autres et ce qu'il leur livre (flux produit, signaux, utilitaires, données)
-   - Les chapitres **transversaux** (sécurité, réglementaire, documentation, jalons) ne sont pas découpables : ils appartiennent à chaque bloc ET à la consolidation finale
-6. **Rappeler le filet de sécurité** : le découpage organise le travail, mais la structure de CdC classique (`structure-cdc.md` du skill rédaction) reste la référence vérifiée à chaque projet ; le découpage ne doit jamais faire perdre un chapitre.
-7. **Terminer** : produire la carte finale (décisions tranchées + blocs + interfaces), qui sert d'entrée au `/cadrage` du premier bloc.
+1. **Nommer la destination** avec le demandeur ; elle fixe le périmètre. Fait quand la section Destination est validée.
+2. **Cartographier en largeur** : balayer tout le périmètre avant de creuser un fil, lister les décisions bloquantes (make or buy, procédé, niveau d'automatisation, implantation, budget enveloppe, phasage) avec type, dépendances et décideur. Le **brouillard** se liste sans être prédécoupé : une décision qu'on ne sait pas encore formuler nettement reste au brouillard. Le **hors périmètre** est dit au demandeur pour validation. Si rien n'est au brouillard et que tout tient en une session, la carte est inutile : passer à `/cadrage`.
+3. **Ordonner** par impact : une décision qui en débloque plusieurs passe devant.
+4. **Résoudre une décision par session** (sauf les recherches, qui peuvent tourner en parallèle) : la première décision ouverte non bloquée, selon son type. Fermer en ajoutant la ligne à « Décisions prises » et l'entrée au registre si les 3 conditions sont réunies. Faire sortir du brouillard ce que la réponse rend formulable ; passer en hors périmètre ce qui dépasse la destination.
+5. **Découper en blocs fonctionnels** quand il ne reste ni décision ouverte ni brouillard :
+   - Un bloc = un ensemble fonctionnel cohérent (alimentation, poste d'assemblage, contrôle, évacuation, supervision)
+   - Chaque bloc déclare ses **interfaces** : ce qu'il reçoit et livre (flux produit, signaux, utilitaires, données)
+   - Les chapitres transversaux (sécurité, réglementaire, documentation, jalons) appartiennent à chaque bloc et à la consolidation
+   - Taille : un bloc tient en une session cadrage + rédaction ; plus petit, fusionner ; plus gros, scinder
+6. **Rappeler le filet de sécurité** : la structure complète `structure-cdc.md` reste vérifiée à chaque bloc ; le découpage ne fait perdre aucun chapitre.
+7. **Clore** : la carte finale (décisions + blocs + interfaces) est l'entrée du `/cadrage` du premier bloc.
 
 ## Règles
 
-- Ne jamais trancher seul : le cartographe structure et recommande, l'utilisateur décide (règle "jamais supposer").
-- Une décision tranchée n'est rouverte que si une information nouvelle la contredit, avec validation explicite.
-- Ne pas sur-découper : si un bloc tient en une demi-session de cadrage + rédaction, il est trop petit ; fusionner.
-- Ne pas sous-découper : si un bloc exige plus qu'une session, le scinder.
-- Toute interface entre blocs doit être déclarée dès le découpage : une interface découverte en rédaction est un défaut de cartographie.
+- Le cartographe structure et recommande, le demandeur décide.
+- Une décision prise ne se rouvre que sur information nouvelle qui la contredit, avec accord explicite.
+- Une interface découverte après le découpage est un défaut de cartographie : la noter au registre et prévenir la session maîtresse.

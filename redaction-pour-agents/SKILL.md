@@ -6,9 +6,9 @@ description: |
 
 # Rédaction pour agents (writing-for-agents)
 
-Référence pour rédiger tout document qu'un agent consomme : un `SKILL.md` du kit cdc-machine, un fichier support (`referentiels.md`, `structure-cdc.md`, `checklist-revue.md`), le contexte type (Personal Knowledge), une passation, ou tout document désigné par un pointeur. L'emballage diffère ; la rédaction non : les mêmes leviers rendent chacun prévisible, parce que l'agent suit le même **processus** à chaque exécution plutôt qu'il ne produit le même résultat.
+Référence pour rédiger tout document qu'un agent consomme : un `SKILL.md` du kit cdc-machine, un fichier support (`referentiels.md`, `structure-cdc.md`, `checklist-revue.md`), le contexte type, une passation, ou tout document désigné par un pointeur. L'emballage diffère ; la rédaction non : les mêmes leviers rendent chacun prévisible, parce que l'agent suit le même **processus** à chaque exécution plutôt qu'il ne produit le même résultat.
 
-Quand le document rédigé est un skill, appliquer aussi `skill-creator` (frontmatter, description de routage).
+Quand le document rédigé est un skill : frontmatter au format Agent Skills (`name` en minuscules et tirets, identique au nom du dossier, sur une ligne ; `description` qui sert de pointeur) ; `disable-model-invocation: true` pour un skill de phase invoqué par l'utilisateur, jamais pour un skill partagé qu'un autre skill appelle. Vocabulaire neutre de plateforme (cf. `ADAPTATION.md`).
 
 ## Pointeurs de contexte
 
@@ -39,7 +39,7 @@ Un document est construit sur deux types de contenu : des **étapes** (les actio
 
 Pousser trop peu vers le bas et le sommet bloat ; pousser trop et on cache un matériel dont l'agent a besoin. Cette tension est toute la décision.
 
-La **divulgation progressive** est le mouvement vers le bas de l'échelle (hors du fichier principal, derrière un pointeur) pour garder le sommet lisible. Pas d'abord une optimisation de tokens : c'est ainsi que la hiérarchie est protégée. Le branchement est le test de divulgation le plus propre : intégrer ce dont chaque branche a besoin, et pousser derrière un pointeur ce que seules certaines branches atteignent. Quand un document a des étapes, une référence en fichier qui devrait être divulguée les enterre et transforme l'attention en pile-ou-face : un levier de variance, pas seulement de lisibilité.
+La **divulgation progressive** est le mouvement vers le bas de l'échelle (hors du fichier principal, derrière un pointeur) pour garder le sommet lisible. Pas d'abord une optimisation de tokens : c'est ainsi que la hiérarchie est protégée. Le branchement est le test de divulgation le plus propre : intégrer ce dont chaque branche a besoin, et pousser derrière un pointeur ce que seules certaines branches atteignent. Quand un document a des étapes, une référence en fichier qui devrait être divulguée les enterre et transforme l'attention en loterie : un levier de variance, pas seulement de lisibilité.
 
 La **co-localisation** est le compagnon intra-fichier : là où l'échelle décide *jusqu'où descendre* un élément, la co-localisation décide *ce qui est à côté* une fois là. Garder la définition d'un concept, ses règles et ses mises en garde sous un seul titre plutôt que dispersées, pour que lire une partie emporte ses voisines. Le test : le document doit se lire comme une documentation écrite pour l'agent. (À distinguer de la duplication, qui répète un même sens en deux lieux ; la dispersion fragmente un même sens à travers plusieurs.)
 
@@ -50,7 +50,7 @@ La **dispersion** (sprawl) est le mode d'échec ici : un document simplement tro
 Chaque étape se termine sur un **critère de complétion**, la condition qui dit à l'agent que le travail est fini. Deux propriétés en font un levier :
 
 - **La clarté** : l'agent peut-il distinguer fait de pas-fait ? Une borne vague (« compréhension partagée atteinte » sans reformulation) invite la **complétion prématurée** : terminer l'étape avant qu'elle soit réellement finie, l'attention glissant vers *être fini*. Les étapes encore visibles en aval (les **étapes post-complétion**) fournissent l'attraction ; la clarté de la borne est la résistance. Défendre dans l'ordre : **aiguiser la borne d'abord** (local et bon marché) ; seulement si elle est irréductiblement floue *et* que la précipitation s'observe, masquer les étapes suivantes en découpant la séquence. Le masquage ne fonctionne qu'à travers une vraie frontière de contexte (une passation, une session de bloc ; un appel interne laisse les étapes suivantes en contexte et ne libère rien).
-- **L'exigence** (demand) : ce qu'elle réclame. « Chaque fait du brief comparé à sa reprise dans le CdC » force un travail complet là où « vérifier la couverture » ne le force pas. L'exigence entraîne le **legwork** (le creusement que l'agent fait dans le travail, latent dans la formulation plutôt qu'écrit comme une étape à part), et elle n'est pas liée aux étapes : « chaque règle de la checklist appliquée » lie un corpus de référence plat exactement comme « chaque étape faite » lie une séquence ; c'est ainsi qu'un document tout-référence porte quand même une barre d'exhaustivité.
+- **L'exigence** (demand) : ce qu'elle réclame. « Chaque fait du brief comparé à sa reprise dans le CdC » force un travail complet là où « vérifier la couverture » ne le force pas. L'exigence entraîne le **travail de fond** (le creusement que l'agent fait dans le travail, latent dans la formulation plutôt qu'écrit comme une étape à part), et elle n'est pas liée aux étapes : « chaque règle de la checklist appliquée » lie un corpus de référence plat exactement comme « chaque étape faite » lie une séquence ; c'est ainsi qu'un document tout-référence porte quand même une barre d'exhaustivité.
 
 Les critères les plus forts sont à la fois vérifiables et exhaustifs.
 
@@ -58,8 +58,8 @@ Les critères les plus forts sont à la fois vérifiables et exhaustifs.
 
 Découper un document en deux dépense l'une des deux charges, donc découper seulement quand la coupe le mérite :
 
-- **Par séquence** : découper une suite d'étapes quand les étapes post-complétion tentent l'agent de bâcler celle devant elles. Les tenir hors de vue pousse plus de legwork sur la tâche en cours. Dans notre kit, la **passation** est la vraie frontière de contexte : une session de bloc ne voit pas la revue qui viendra. Se méfier de l'inverse : fusionner des séquences expose chaque étape à celles qui suivent, et invite la complétion prématurée.
-- **Par invocation** : voir `skill-creator` et le skill `cdc-machine-workflow` (un skill par phase, jamais un méga-skill, pour que chaque phase charge uniquement son contexte).
+- **Par séquence** : découper une suite d'étapes quand les étapes post-complétion tentent l'agent de bâcler celle devant elles. Les tenir hors de vue pousse plus de travail de fond sur la tâche en cours. Dans notre kit, la **passation** est la vraie frontière de contexte : une session de bloc ne voit pas la revue qui viendra. Se méfier de l'inverse : fusionner des séquences expose chaque étape à celles qui suivent, et invite la complétion prématurée.
+- **Par invocation** : voir le skill `cdc-machine-workflow` (un skill par phase, jamais un méga-skill, pour que chaque phase charge uniquement son contexte).
 
 ## Mots-guides
 
@@ -81,13 +81,14 @@ Double gain : moins de tokens, et un crochet plus net où accrocher la pensée. 
 
 - Garder chaque sens dans une **source de vérité unique** : un lieu autoritaire, pour que changer le comportement soit une édition en un seul endroit. La **duplication** (le même sens en plusieurs lieux) coûte maintenance et tokens, et gonfle la proéminence d'un sens sur l'échelle au-delà de son rang réel. (L'inverse accidentel du mot-guide, qui répète volontairement le token, jamais le sens.)
 - L'**environnement** est une source de vérité aussi (la structure du dépôt, les fichiers support, la table des phases du skill workflow), et un document qui la reprend est un **cache** : une copie d'une consultation, qui ne mérite sa charge que si la consultation est coûteuse. Mettre en cache ce que l'agent ne peut pas trouver en regardant : la convention non écrite, la raison derrière un choix, le piège qu'aucun fichier n'avoue. Laisser les consultations à un fichier, une commande, à l'environnement, où elles ne peuvent pas moisir.
-- Vérifier chaque ligne pour sa **pertinence** : porte-t-elle encore sur ce que fait le document ? Une ligne perd sa pertinence en n'ayant jamais porté sur la tâche (pure exposition, ou branche qui devrait être divulguée) ou en se périssant à mesure que le comportement ou le monde qu'elle décrit change. Sans discipline d'élagage, le destin par défaut est la **sédiment** : des couches périmées qui se déposent parce qu'ajouter paraît sûr et retirer risqué, jusqu'à devoir carotter à travers elles pour trouver ce qui vit encore. C'est la rétrospective qui cure la sédiment, à chaque run.
+- Vérifier chaque ligne pour sa **pertinence** : porte-t-elle encore sur ce que fait le document ? Une ligne perd sa pertinence en n'ayant jamais porté sur la tâche (pure exposition, ou branche qui devrait être divulguée) ou en se périssant à mesure que le comportement ou le monde qu'elle décrit change. Sans discipline d'élagage, le destin par défaut est le **sédiment** : des couches périmées qui se déposent parce qu'ajouter paraît sûr et retirer risqué, jusqu'à devoir carotter à travers elles pour trouver ce qui vit encore. C'est la rétrospective qui cure le sédiment, à chaque run.
 - Chasser les **no-ops** phrase par phrase : une instruction que le modèle obéit déjà par défaut paie une charge pour ne rien dire. Le test (change-t-elle le comportement par rapport au défaut ?) est relatif au modèle, pas au lecteur : deux personnes qui divergent sur un no-op divergent sur le défaut, et le règlent en exécutant le document, pas en débattant. Quand une phrase échoue, supprimer la phrase entière plutôt que rogner ses mots. Le test note aussi les mots-guides : un mot trop faible pour battre le défaut (« sois exhaustif » quand l'agent est déjà exhaustif-ish) est un no-op, et le remède est un mot plus fort, pas une technique différente.
 
 ## Application au kit cdc-machine
 
 - Les descriptions de skills (frontmatter) sont des pointeurs : mot-clé métier en tête (cadrage, revue, passation...), branches distinctes, pas de synonymes.
 - Les fichiers support sont la référence divulguée : chargés seulement par la phase qui les utilise.
+- **Composer, ne pas recopier** : une mécanique utilisée par plusieurs phases (règles communes, interrogatoire, glossaire et arbitrages, recherche) vit dans un skill partagé que les phases appellent ; une phase n'en garde que son spécifique métier.
 - Les mots-guides du kit (frontière, brouillard, balayage, filet de sécurité, fenêtre efficace) vivent une seule fois chacun, dans le skill qui les définit ; les autres skills les utilisent sans les redéfinir.
 - Les interdits collaboratifs (jamais supposer, jamais de push sans validation) restent des gardes-fous durs, chacun apparié à sa cible positive.
 - Toute modification de skill passe par ce skill puis par la validation push (`cdc-machine-retrospective` l'intègre comme passe permanente).

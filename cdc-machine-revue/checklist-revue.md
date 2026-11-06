@@ -1,10 +1,14 @@
 # Checklist de revue d'un cahier des charges machine
 
+Source unique du standard de rédaction : la rédaction le lit avant d'écrire, le relecteur B l'applique ligne à ligne.
+
 ## Vérifiabilité
 - [ ] Chaque exigence a un ID unique (EXI-xxx)
 - [ ] Chaque exigence est chiffrée ou explicitement qualitative avec critère d'acceptation
 - [ ] Chaque exigence a une méthode de vérification (essai, inspection, calcul, revue)
 - [ ] Chaque valeur chiffrée validée en cadrage figure bien en exigence (EXI), pas seulement dans une section descriptive
+- [ ] Chaque valeur chiffrée porte sa méthode de mesure, réalisable au jalon qui la vérifie (durée d'essai FAT, pas un million de cycles)
+- [ ] Chaque valeur du brief est soit en EXI, soit en note « renvoi consolidation » (valeur de niveau machine) ; aucune perdue
 - [ ] Tout critère renvoyant à une annexe : l'annexe existe ou un prérequis contractuel est posé
 - [ ] Toute bande/fenêtre d'acceptation de contrôle est corrélée à une exigence fonctionnelle chiffrée, avec démonstration à un jalon
 - [ ] Aucun "doit être adapté", "de qualité suffisante", "dans les règles de l'art" sans définition
@@ -14,6 +18,7 @@
 - [ ] Jalons, délais et durées de validation réalistes et non contradictoires
 - [ ] Périmètre couvert / non couvert sans recouvrement
 - [ ] Interfaces amont/aval compatibles avec la description produit
+- [ ] Projet par blocs : chaque interface déclarée au découpage est une exigence du bloc ; chaque thème transversal traité ailleurs a ici une exigence adaptée ou une non-applicabilité explicite
 
 ## Complétude (thèmes fréquemment oubliés)
 - [ ] Nettoyage / hygiène (selon secteur)

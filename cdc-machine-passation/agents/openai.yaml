@@ -1,0 +1,5 @@
+interface:
+  display_name: "Passation"
+  short_description: "Hand off a spec session"
+policy:
+  allow_implicit_invocation: false

@@ -1,68 +1,72 @@
 ---
 name: cdc-machine-workflow
-description: Load this skill when the user starts a new cahier des charges machine project, asks how the CdC workflow works, or arrives in a fresh session needing to know which step to launch. Presents the phases in order (including the per-block loop), the orchestration by sessions, and a copyable prompt to start fast.
+description: Mode d'emploi du kit cahier des charges machine (/workflow) - ordre des phases, boucle par blocs, organisation des sessions et prompt copiable. Pour démarrer un nouveau CdC machine ou savoir quelle phase lancer.
+disable-model-invocation: true
 ---
 
-# CDC Machine : Workflow global (orchestrateur)
+# CDC Machine : Workflow global
 
-Ce skill ne s'exécute que sur invocation explicite de l'utilisateur (ex. `/workflow`) ou quand il demande explicitement comment fonctionne le process. Ne jamais démarrer de son propre chef.
+Présenter l'ordre des phases, le mode d'orchestration et le prompt copiable ; les phases se lancent ensuite chacune par sa propre invocation. Fait quand l'utilisateur sait quel skill lancer maintenant et repart avec le prompt adapté à la taille de son projet.
 
-## Rôle
+Les règles valables partout sont dans `cdc-machine-regles-communes` : chaque phase le charge elle-même.
 
-En session neuve, présenter l'ordre des phases, le mode d'orchestration et le prompt copiable. Ne pas exécuter les phases soi-même : elles se lancent par leur propre invocation. Fait quand l'utilisateur sait quel skill lancer maintenant et repart avec le prompt copiable adapté à la taille de son projet.
+## Organisation des sessions
 
-## Mode d'orchestration : session maîtresse + sessions de bloc
+Un CdC réel complet déborde la **fenêtre efficace** d'une session (celle où le modèle tient brief, CdC et rapports en tête à la fois) ; au-delà, la qualité baisse sans prévenir. D'où :
 
-Une seule session ne peut pas tenir un CdC réel complet sans dégrader la qualité : le contexte d'un run complet déborde la **fenêtre efficace** (celle où le modèle tient brief + CdC + rapports simultanément en tête) ; au-delà, la qualité de rappel baisse silencieusement. D'où le mode par défaut :
+- **Session maîtresse** : `/cartographe`, consolidation, coordination
+- **Une session par bloc** : `/cadrage` → `/redaction` → `/revue` du bloc, ouverte par une passation de la maîtresse, refermée par une passation retour
+- **Revue globale en session neuve** : contexte vierge, yeux neufs pour la cohérence entre blocs
 
-- **Session maîtresse** : `/cartographe` (décisions + découpage en blocs), consolidation, coordination
-- **Une session par bloc** : `/cadrage` → `/redaction` → `/revue` du bloc, ouverte depuis une passation de la maîtresse, refermée par une passation retour
-- **Revue globale dans une session fraîche** : contexte vierge = yeux neufs pour la cohérence inter-blocs
+Un petit projet peut tenir en une seule session ; si le projet semble déborder, le dire et proposer le découpage.
 
-Pour un petit projet, la boucle peut se dérouler dans une seule session (le demander à l'utilisateur si le projet semble déborder).
+## Les phases
 
-## Les phases, dans l'ordre
+| # | Phase | Invocation | Entrée | Sortie |
+|---|-------|------------|--------|--------|
+| 0 | Cartographie et découpage | `/cartographe` | Besoin brut + contexte type | Carte des décisions + blocs avec interfaces |
+| 1 | Cadrage (par bloc) | `/cadrage` | Bloc + contexte type | Brief + registre des arbitrages + glossaire |
+| 2 | Rédaction (par bloc) | `/redaction` | Brief validé | Chapitres du CdC + lignes du classeur de validation |
+| 3 | Revue (bloc puis globale) | `/revue` | CdC + brief(s) | Rapports A et B + verdict |
+| 4 | Rétrospective | `/retrospective` | Le run | Rétro projet + itérations des skills |
 
-| # | Phase | Skill | Invocation | Entrée | Sortie |
-|---|-------|-------|------------|--------|--------|
-| 0 | Cartographie et découpage | `cdc-machine-cartographe` | `/cartographe` | Besoin brut + contexte type | Carte des décisions + blocs fonctionnels avec interfaces |
-| 1 | Cadrage du besoin (par bloc) | `cdc-machine-cadrage` | `/cadrage` | Bloc + contexte type | Brief du bloc + registre des arbitrages + glossaire |
-| 2 | Rédaction (par bloc) | `cdc-machine-redaction` | `/redaction` | Brief validé | Chapitres du CdC + lignes du classeur de validation |
-| 3 | Revue critique (bloc puis globale) | `cdc-machine-revue` | `/revue` | CdC + brief(s) | Rapport de revue (BLOQUANT/MAJEUR/MINEUR) + verdict |
-| 4 | Rétrospective | `cdc-machine-retrospective` | `/retrospective` | Le run complet | Rétro projet + itérations des skills |
+Une phase démarre quand la précédente a produit son livrable validé ; si l'utilisateur saute une étape, le signaler et demander confirmation. La revue précède toujours la signature. La rétrospective est déclenchée par l'utilisateur seul.
 
-La boucle 1-3 tourne **bloc par bloc** ; la revue 3 a deux niveaux : revue de bloc (après chaque bloc) et revue globale (consolidation, cohérence des interfaces, chapitres transversaux), en session fraîche.
+## Outils à la demande
 
-## Outils auxiliaires (invoqués à la demande, hors séquence)
+| Outil | Invocation | Usage |
+|-------|------------|-------|
+| Passation | `/passation` | Frontière de session : départ vers un bloc, retour vers la maîtresse |
+| Recherche | `/recherche` | Établir un fait sourcé (version de norme, donnée fournisseur) |
+| Réception | `/reception` | Guide pas-à-pas sur site (FAT/SAT) qui alimente le classeur |
+| Re-pitch | `/jai-pas-compris` | Ré-expliquer un point qui n'a pas atterri |
 
-| Outil | Skill | Invocation | Usage |
-|-------|-------|------------|-------|
-| Passation | `cdc-machine-passation` | `/passation` | Frontière de session : passation de bloc au départ, passation retour à la fin |
-| Guide de réception | `cdc-machine-reception` | `/reception` | Guide pas-à-pas sur site pour FAT/SAT, alimentant le classeur de validation |
-| Re-pitch | `cdc-machine-jai-pas-compris` | `/jai-pas-compris` | Re-expliquer un point qui n'a pas atterri, avec le contexte manquant |
+Skills appelés par les phases, sans invocation directe : `cdc-machine-regles-communes`, `cdc-machine-interrogatoire`, `cdc-machine-glossaire-arbitrages`.
 
-## Filet de sécurité structurel
+## Filet de sécurité
 
-Le découpage en blocs organise le travail mais ne remplace jamais la structure de CdC classique (`structure-cdc.md`) : à chaque projet, la vérification des chapitres se fait sur la structure complète, pas sur les blocs. Les chapitres transversaux (sécurité, réglementaire, documentation, jalons) appartiennent à chaque bloc et à la consolidation.
+Le découpage en blocs organise le travail sans remplacer la structure classique (`structure-cdc.md`) : chaque projet est vérifié sur la structure complète. Les chapitres transversaux (sécurité, réglementaire, documentation, jalons) appartiennent à chaque bloc et à la consolidation.
 
-## Prompt copiable (session neuve)
+## Prompt copiable
+
+Gros projet :
 
 ```
 Je démarre un cahier des charges machine.
 
 /cartographe <description du besoin machine>
 
-Puis, pour chaque bloc (dans une session dédiée) :
+Puis, pour chaque bloc (une session dédiée, ouverte par /passation) :
 /cadrage
 /redaction
 /revue
 
-Enfin, dans une session fraîche :
+Enfin, dans une session neuve :
 /revue (globale)
 /retrospective
 ```
 
-Version courte pour un petit projet dans une seule session :
+Petit projet, une seule session :
 
 ```
 /cadrage <description du besoin machine>
@@ -71,12 +75,4 @@ Version courte pour un petit projet dans une seule session :
 /retrospective
 ```
 
-## Règles
-
-- Une phase ne démarre que si la précédente a produit son livrable validé. Si l'utilisateur saute une étape, le signaler et demander confirmation explicite avant de continuer.
-- **Toute action externe définitive (push GitHub, envoi, publication) exige une validation explicite préalable** : présenter ce qui sera fait, attendre le oui.
-- **Ne jamais implémenter pendant une phase de questionnement** : une question posée suspend l'implémentation, même si la réponse semble acquise.
-- La revue ne peut pas être sautée avant signature ; la rétrospective reste au déclenchement de l'utilisateur (quasi hors process).
-- **Stockage durable des livrables** : les livrables de phase (carte, briefs, CdC, classeur, revues, passations) vivent dans le stockage connecté durable du projet, jamais dans le filesystem de session : le filesystem des sessions ne persiste pas d'une conversation à l'autre. Structure : un dossier par machine, un sous-dossier par bloc, `archives/` pour les versions remplacées. Chaque session de bloc y lit ses entrées et y dépose ses livrables.
-- Le contexte type (Personal Knowledge, topic CdC machine) est lu en tête du cadrage, jamais réécrit hors `/retrospective`.
-- Une interface entre blocs non déclarée au découpage et découverte plus tard est un défaut : la signaler au registre des arbitrages et informer la maîtresse.
+Sur une plateforme sans commandes `/`, écrire « Applique le skill cdc-machine-cadrage » (cf. `ADAPTATION.md`).

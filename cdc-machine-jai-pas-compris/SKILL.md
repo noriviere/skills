@@ -1,11 +1,10 @@
 ---
 name: cdc-machine-jai-pas-compris
-description: Load this skill when the user says a message or answer did not land, asks to re-explain, or seems lost in a CdC machine discussion. Re-pitches the point with the missing context in plain language, using the project glossary.
+description: Re-pitch d'un point CdC machine qui n'a pas atterri (/jai-pas-compris) - contexte manquant, exemple concret, vocabulaire du glossaire projet. Adaptation de wait-what de Matt Pocock.
+disable-model-invocation: true
 ---
 
 # CDC Machine : J'ai pas compris (re-pitch)
-
-Ce skill ne s'exécute que sur invocation explicite de l'utilisateur (ex. `/jai-pas-compris`), ou quand l'utilisateur dit explicitement ne pas comprendre un point. Ne jamais démarrer de son propre chef.
 
 ## Rôle
 

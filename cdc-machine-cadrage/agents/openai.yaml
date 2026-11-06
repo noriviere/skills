@@ -1,0 +1,5 @@
+interface:
+  display_name: "Cadrage"
+  short_description: "Grill a machine need into a brief"
+policy:
+  allow_implicit_invocation: false

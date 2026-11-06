@@ -1,13 +1,27 @@
-# Skills
+# Skills CdC machine
 
-Skills CdC machine, workflow de création de cahiers des charges machine :
+Kit de skills pour écrire des cahiers des charges machine avec un agent IA, construit sur la base conceptuelle des skills de [Matt Pocock](https://github.com/mattpocock/skills) (grilling, wayfinder, domain-modeling, code-review, handoff…) appliquée au métier. Format ouvert Agent Skills : utilisable avec Claude, Codex, Copilot, Gemini, Mistral ou tout agent capable de lire un `SKILL.md`. Voir [ADAPTATION.md](ADAPTATION.md) pour installer et adapter.
 
-- `cdc-machine-workflow` : orchestrateur global, boucle par blocs et prompt copiable (/workflow)
-- `cdc-machine-cartographe` : cartographie des décisions et découpage en blocs fonctionnels (/cartographe)
-- `cdc-machine-cadrage` : interrogatoire du besoin (/cadrage)
-- `cdc-machine-redaction` : rédaction du CdC et des documents de validation d'étapes (/redaction)
-- `cdc-machine-revue` : revue critique à 2 relecteurs indépendants (/revue)
+## Phases (invoquées par l'utilisateur)
+
+- `cdc-machine-workflow` : mode d'emploi, ordre des phases, prompt copiable (/workflow)
+- `cdc-machine-cartographe` : carte des décisions et découpage en blocs fonctionnels (/cartographe)
+- `cdc-machine-cadrage` : interrogatoire du besoin et brief (/cadrage)
+- `cdc-machine-redaction` : rédaction du CdC et du classeur de validation (/redaction)
+- `cdc-machine-revue` : revue à deux relecteurs isolés et verdict (/revue)
 - `cdc-machine-retrospective` : rétrospective et itération des skills (/retrospective)
 - `cdc-machine-passation` : frontière de session, document de passation (/passation)
 - `cdc-machine-reception` : guide de réception pas-à-pas sur site (/reception)
 - `cdc-machine-jai-pas-compris` : re-pitch avec le contexte manquant (/jai-pas-compris)
+
+## Skills partagés (appelés par les phases)
+
+- `cdc-machine-regles-communes` : règles valables dans toutes les phases et sessions
+- `cdc-machine-interrogatoire` : mécanique d'interrogatoire par frontière (grilling)
+- `cdc-machine-glossaire-arbitrages` : glossaire projet et registre des arbitrages (domain-modeling)
+- `cdc-machine-recherche` : établir un fait sourcé (/recherche)
+- `redaction-pour-agents` : comment écrire et modifier ces skills (writing-for-agents)
+
+## Tester une modification
+
+[tests/README.md](tests/README.md) contient un cas de référence rejouable (poste de vissage) avec les attendus de chaque phase. Le rejouer avant de pousser une modification de skill.
