@@ -26,9 +26,19 @@ Un CdC peut couvrir tout le brief et rester inexploitable, ou être impeccable e
 - **Sans sous-agents** : deux sessions neuves, une par relecteur, chacune ne recevant que ses entrées ; la session courante fusionne les deux rapports ensuite.
 - Une revue où A et B tournent dans la même conversation n'est pas une revue à deux axes : le signaler au demandeur au lieu de la présenter comme telle.
 
-Prompt de chaque relecteur : son mandat (ligne « Question » ci-dessus), sa barre, ses entrées, et la consigne « Pour chaque constat : constat, localisation (section / ID EXI), sévérité BLOQUANT / MAJEUR / MINEUR, recommandation concrète ; pour chaque BLOQUANT, une reformulation prête à coller. Un point ambigu exploitable en litige est BLOQUANT ; un point seulement flou devient une question au demandeur. »
+Prompt de chaque relecteur : son mandat (ligne « Question » ci-dessus), sa barre, ses entrées, et la consigne « Pour chaque constat : constat, localisation (section / ID EXI), sévérité BLOQUANT / MAJEUR / MINEUR, recommandation concrète ; pour chaque BLOQUANT, une reformulation prête à coller. Sévérité selon la grille ci-dessous ; un point seulement flou devient une question au demandeur. » Le prompt embarque la grille de sévérité.
 
-## Règles de sévérité fixes
+## Grille de sévérité
+
+Classer chaque constat par ce que le pire partenaire peut en faire, pas par l'importance du sujet.
+
+| Sévérité | Le constat | Exemples |
+| --- | --- | --- |
+| **BLOQUANT** | Le besoin n'est plus opposable : valeur absente, ou remplacée par un mot non défini que le fournisseur remplit à sa guise | « cadence adaptée », « changement rapide », « qualité suffisante » ; exigence du brief disparue |
+| **MAJEUR** | La valeur est là, mais dégradée ou impossible à démontrer | Tolérance ou condition perdue ; mesure impossible au jalon (TRS sur un million de cycles) ; valeur chiffrée restée en description sans EXI ; exigence sans méthode de vérification |
+| **MINEUR** | La forme gêne sans ouvrir de litige | Norme répétée hors chapitre références ; « est » au lieu de « doit » ; numérotation |
+
+Un constat qui relève de deux lignes prend la plus haute. Règles fixes, qui priment :
 
 - CdC sans IDs d'exigence ou sans critères d'acceptation chiffrés : NON APTE d'office.
 - Exigence absente de tout document de validation, ou ligne de validation sans ID d'exigence : MAJEUR.

@@ -8,7 +8,7 @@ Source unique du standard de rédaction : la rédaction le lit avant d'écrire, 
 - [ ] Chaque exigence a une méthode de vérification (essai, inspection, calcul, revue)
 - [ ] Chaque valeur chiffrée validée en cadrage figure bien en exigence (EXI), pas seulement dans une section descriptive
 - [ ] Chaque valeur chiffrée porte sa méthode de mesure, réalisable au jalon qui la vérifie (durée d'essai FAT, pas un million de cycles)
-- [ ] Chaque valeur du brief est soit en EXI, soit en note « renvoi consolidation » (valeur de niveau machine) ; aucune perdue
+- [ ] Chaque valeur du brief est soit en EXI, soit en note « renvoi consolidation » (valeur de niveau machine), soit au chapitre contexte projet (budget, jalons) ; aucune perdue
 - [ ] Tout critère renvoyant à une annexe : l'annexe existe ou un prérequis contractuel est posé
 - [ ] Toute bande/fenêtre d'acceptation de contrôle est corrélée à une exigence fonctionnelle chiffrée, avec démonstration à un jalon
 - [ ] Aucun "doit être adapté", "de qualité suffisante", "dans les règles de l'art" sans définition

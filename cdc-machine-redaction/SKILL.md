@@ -12,7 +12,7 @@ Applique d'abord `cdc-machine-regles-communes`. Le **standard de rédaction** es
 
 ## Valeur absente du brief
 
-Une valeur, interface ou contrainte absente du brief ne fait pas l'objet d'une question ici. Elle devient une **exigence provisoire** « à confirmer » (responsable, échéance) et part dans la liste des retours au cadrage. Si les manques bloquent la rédaction d'un chapitre entier, s'arrêter et proposer de repasser par `/cadrage`.
+Une valeur, interface ou contrainte absente du brief ne fait pas l'objet d'une question ici. Elle devient une **exigence provisoire** « à confirmer » (responsable, échéance) et part dans la liste des retours au cadrage. Un point ouvert du brief se traite de la même façon. S'arrêter et proposer de repasser par `/cadrage` seulement si un chapitre entier ne peut porter **aucune** exigence, même provisoire (ex. fonction de la machine inconnue) ; un chapitre fait d'exigences provisoires se rédige.
 
 ## Processus
 
@@ -21,7 +21,7 @@ Une valeur, interface ou contrainte absente du brief ne fait pas l'objet d'une q
    - Exigences identifiées `EXI-001`… avec critère d'acceptation chiffré et méthode de vérification (essai, inspection, calcul, revue)
    - Normes citées une seule fois, au chapitre références, à la version établie (cf. `cdc-machine-recherche`)
    - Niveau de détail selon le destinataire : appel d'offres (fonctionnel, pas de solution imposée) ou validation interne (arbitrages techniques possibles)
-   - Chaque valeur du brief finit en exigence EXI ou en note « renvoi consolidation » (valeur de niveau machine : TRS global, cadence de bout en bout, jalons projet)
+   - Chaque valeur du brief finit en exigence EXI ou en note « renvoi consolidation » (valeur de niveau machine : TRS global, cadence de bout en bout, jalons projet). Projet en une seule session : pas de renvoi consolidation, budget et jalons vont au chapitre 2 (contexte projet)
 3. **Générer le classeur de validation**, une feuille par jalon (adapter au contrat) : validation du besoin, études, fabrication, FAT, SAT / mise en service, réception définitive. Colonnes : ID exigence | Exigence (réf. CdC) | Critère d'acceptation | Méthode de vérification | Statut (Conforme / Réserve / Non conforme / N.A.) | Commentaire | Date | Vérifié par. Chaque ligne renvoie à un ID EXI.
 4. **Forme des PV de jalon** (transposée de `pr`) : résumé visuel minimal (le plus petit tableau ou schéma qui rend le jalon lisible d'un coup d'œil) ; preuves avant/après exigence par exigence (mesures, essais, photos) ; appel au risque (ce que le jalon rend irréversible et le rayon d'impact des réserves restantes).
 5. **Clore** avec le récapitulatif des exigences provisoires et des retours au cadrage. Fait quand chaque ligne de `checklist-revue.md` a été relue sur le document produit.

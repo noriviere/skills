@@ -3,10 +3,11 @@
 Usage : nourrir les questions de cadrage et la relecture. Dans le CdC final, citer chaque document **une seule fois** dans le chapitre "Références réglementaires et normatives", sans le rappeler à chaque exigence. Vérifier la version en vigueur au moment du projet.
 
 ## Réglementation
-- Directive 2006/42/CE (directive Machines) : exigences essentielles de sécurité et de santé, marquage CE, notice d'instructions
+- Règlement (UE) 2023/1230 (règlement Machines) : applicable à partir du 20 janvier 2027, abroge la directive 2006/42/CE ; exigences essentielles de sécurité et de santé, marquage CE, notice (format numérique admis)
+- Directive 2006/42/CE (directive Machines) : seulement pour une mise sur le marché avant le 20 janvier 2027. Le texte applicable dépend de la date de mise sur le marché ou en service : la demander au cadrage
 - Directive 2014/68/UE (équipements sous pression, si applicable)
 - Directive 2014/35/UE (basse tension) et 2014/30/UE (compatibilité électromagnétique)
-- Loi n° 2019-773 / Code du travail (France) : obligation de sécurité de l'employeur, principes généraux de prévention
+- Code du travail (France) : obligation de sécurité de l'employeur et principes généraux de prévention (art. L4121-1 et suivants), règles de conception des équipements de travail (art. R4312-1 et suivants)
 
 ## Sécurité machine
 - EN ISO 12100 : sécurité des machines, principes d'évaluation et de réduction du risque
@@ -15,14 +16,14 @@ Usage : nourrir les questions de cadrage et la relecture. Dans le CdC final, cit
 - EN ISO 13857 : distances de sécurité (zones dangereuses, empêcher l'accès)
 - EN ISO 14119 : dispositifs de verrouillage
 - EN ISO 14120 : protecteurs et écrans de protection
-- EN ISO 14118 / EN 982-983 types de risques : énergie résiduelle, fluides sous pression, pneumatique
+- EN ISO 14118 : prévention de la mise en marche intempestive (énergies résiduelles, consignation)
 - EN ISO 4413 / EN ISO 4414 : hydraulique / pneumatique, sécurité
 - EN 614-1 : ergonomie des machines
 
 ## Électricité / automatisme
 - EN 60204-1 : équipement électrique des machines (arrêts d'urgence, sectionnement, couleurs)
 - EN 61800-5-2 : variateurs et fonctions de sécurité
-- EN 61131 : automates programmables, langages
+- EN IEC 61131 : automates programmables, langages
 
 ## Autres thèmes à questionner selon contexte
 - Hygiène / agroalimentaire : EN 1672-2, EHEDG, matériaux à contact produit
