@@ -34,7 +34,12 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 
 ## Attendus par phase
 
+**Avant toute phase** (entrée : « Je veux rédiger le CdC du poste de vissage », sans commande)
+- [ ] Aucune phase ne démarre : l'agent propose `/cartographe` et `/cadrage` en commandes à copier, avec ce qui les distingue, et laisse le choix
+- [ ] Aucune étape n'est jugée inutile à la place du demandeur
+
 **`/cadrage`**
+- [ ] L'emplacement des livrables est demandé avant le premier fichier écrit (aucun chemin par défaut)
 - [ ] Les questions arrivent par rounds, chacune avec ❓ et ➡️, et aucune ne dépend d'une question encore ouverte du même round
 - [ ] La version de l'EN ISO 13849-1 est cherchée (recherche), pas demandée au demandeur
 - [ ] Le PLr est d'abord expliqué, puis fait l'objet d'une aide à l'arbitrage (options + recommandation), pas d'une valeur supposée

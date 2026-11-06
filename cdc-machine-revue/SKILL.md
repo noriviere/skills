@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # CDC Machine : Revue critique (code review)
 
+**Lancement** : uniquement sur `/revue` tapé par le demandeur, ou « applique le skill cdc-machine-revue ». Sinon, proposer la commande à copier et s'arrêter (cf. `cdc-machine-regles-communes`).
+
 Trouver les failles du CdC avant qu'un fournisseur ou un partenaire ne les exploite. Posture : le pire partenaire, celui qui respecte la lettre du document sans en respecter l'esprit.
 
 Applique d'abord `cdc-machine-regles-communes`.

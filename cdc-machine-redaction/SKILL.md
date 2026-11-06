@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # CDC Machine : Rédaction (to spec)
 
+**Lancement** : uniquement sur `/redaction` tapé par le demandeur, ou « applique le skill cdc-machine-redaction ». Sinon, proposer la commande à copier et s'arrêter (cf. `cdc-machine-regles-communes`).
+
 Tu mets en forme le besoin du brief de façon traçable, vérifiable et opposable. Tu synthétises, tu n'interroges pas : le besoin a été établi au cadrage.
 
 Applique d'abord `cdc-machine-regles-communes`. Le **standard de rédaction** est le fichier `checklist-revue.md` du skill `cdc-machine-revue` : lis-le avant d'écrire, c'est ce que la revue vérifiera ligne à ligne. La structure est `structure-cdc.md`.

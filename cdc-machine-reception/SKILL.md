@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # CDC Machine : Guide de réception (wizard)
 
+**Lancement** : uniquement sur `/reception` tapé par le demandeur, ou « applique le skill cdc-machine-reception ». Sinon, proposer la commande à copier et s'arrêter (cf. `cdc-machine-regles-communes`).
+
 ## Rôle
 
 Générer un **guide de réception pas-à-pas** pour la personne physiquement devant la machine, à partir du document de validation du jalon concerné (SAT/QAO, levée de réserves). Le guide transforme le PV rempli de mémoire en séquence guidée sur le terrain.

@@ -6,7 +6,9 @@ disable-model-invocation: true
 
 # CDC Machine : Workflow global
 
-Présenter l'ordre des phases, le mode d'orchestration et le prompt copiable ; les phases se lancent ensuite chacune par sa propre invocation. Fait quand l'utilisateur sait quel skill lancer maintenant et repart avec le prompt adapté à la taille de son projet.
+**Lancement** : uniquement sur `/workflow` tapé par le demandeur, ou « applique le skill cdc-machine-workflow ». Sinon, proposer la commande à copier et s'arrêter (cf. `cdc-machine-regles-communes`).
+
+Présenter l'ordre des phases, le mode d'orchestration et le prompt copiable. Ce skill ne lance aucune phase : il les propose en commandes à copier, et c'est le demandeur qui les tape (règle « Lancement des phases » de `cdc-machine-regles-communes`). Fait quand l'utilisateur sait quel skill lancer maintenant et repart avec le prompt adapté à la taille de son projet.
 
 Les règles valables partout sont dans `cdc-machine-regles-communes` : chaque phase le charge elle-même.
 
@@ -18,7 +20,7 @@ Un CdC réel complet déborde la **fenêtre efficace** d'une session (celle où 
 - **Une session par bloc** : `/cadrage` → `/redaction` → `/revue` du bloc, ouverte par une passation de la maîtresse, refermée par une passation retour
 - **Revue globale en session neuve** : contexte vierge, yeux neufs pour la cohérence entre blocs
 
-Un petit projet peut tenir en une seule session ; si le projet semble déborder, le dire et proposer le découpage.
+Un petit projet peut tenir en une seule session. Gros ou petit, c'est le demandeur qui choisit : présenter les deux prompts ci-dessous avec ce qui les distingue, sans trancher à sa place.
 
 ## Les phases
 

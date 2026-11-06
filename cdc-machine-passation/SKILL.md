@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # CDC Machine : Passation
 
+**Lancement** : uniquement sur `/passation` tapé par le demandeur, ou « applique le skill cdc-machine-passation ». Sinon, proposer la commande à copier et s'arrêter (cf. `cdc-machine-regles-communes`).
+
 ## Rôle
 
 Compacter l'état d'un projet CdC machine en un document de passation, pour reprendre dans une autre session, avec un autre agent, ou transmettre à un collègue. Dans le workflow par blocs, c'est la **frontière de session** : la session maîtresse produit une passation par bloc, la session de bloc produit une passation retour.

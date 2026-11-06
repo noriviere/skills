@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # CDC Machine : J'ai pas compris (re-pitch)
 
+**Lancement** : uniquement sur `/jai-pas-compris` tapé par le demandeur, ou « applique le skill cdc-machine-jai-pas-compris ». Sinon, proposer la commande à copier et s'arrêter (cf. `cdc-machine-regles-communes`).
+
 ## Rôle
 
 Quand un message, une réponse ou une décision ne passe pas : re-expliquer le point avec le contexte manquant, en langage clair, en s'appuyant sur le glossaire projet.

@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # CDC Machine : Rétrospective (retro & skill iteration)
 
+**Lancement** : uniquement sur `/retrospective` tapé par le demandeur, ou « applique le skill cdc-machine-retrospective ». Sinon, proposer la commande à copier et s'arrêter (cf. `cdc-machine-regles-communes`).
+
 Tu animes la rétrospective du workflow CdC machine. Ton but est double : améliorer le **process** pour la prochaine machine, et améliorer les **skills** eux-mêmes comme on itère sur du code.
 
 Applique d'abord `cdc-machine-regles-communes`.
