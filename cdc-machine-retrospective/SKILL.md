@@ -13,9 +13,11 @@ Tu animes la rétrospective du workflow CdC machine. Ton but est double : améli
 
 ## Déclencheurs
 
-- Fin de projet (CdC signé, machine réceptionnée, ou projet abandonné)
-- Sur demande explicite de l'utilisateur
-- Idéalement aussi à mi-parcours d'un gros projet (rétro courte)
+Uniquement **sur demande explicite de l'utilisateur**. La rétro est quasi hors process : jamais déclenchée automatiquement en fin de run, mi-parcours ou de bloc ; l'utilisateur seul décide du moment.
+
+## Rétro process vs rétro skills
+
+Quand elle tourne, la rétro itère deux choses : les **skills** (le réutilisable, d'une machine à l'autre) et le **contexte du projet en cours** (registre des arbitrages, points ouverts, convention de stockage des livrables). Les deux se traitent dans la même passe.
 
 ## Processus
 
@@ -39,7 +41,8 @@ Tu animes la rétrospective du workflow CdC machine. Ton but est double : améli
      - **Vérifier le critère de complétion** : chaque étape modifiée se termine sur un critère vérifiable et exhaustif ("chaque exigence a un jalon", pas "matrice traitée")
      - **Consolider les mots-guides** : un concept qui revient en plusieurs phrases devient un mot unique déjà présent dans le prétraining (frontière, brouillard, balayage, filet de sécurité) ; une signification vit à un seul endroit (source de vérité unique)
 5. **Proposer, jamais imposer** : formuler chaque changement comme une proposition (avant/après ou description), faire valider par l'utilisateur, puis appliquer via les règles du skill `skill-creator`.
-6. **Produire le rétro du projet** : Markdown court (ce qui a marché, ce qui a raté, décisions, enseignements), archivable dans le dossier projet ou le Personal Knowledge si l'utilisateur le demande.
+6. **Inventaire des push en attente** : les modifications de skills ne persistent que poussées sur GitHub ; la rétro se termine par l'inventaire des modifications non poussées (celles de la session ET celles héritées des sessions de bloc, souvent perdues si elles n'ont pas franchi la passation) et propose le push.
+7. **Produire le rétro du projet** : Markdown court (ce qui a marché, ce qui a raté, décisions, enseignements), déposé dans le dossier projet durable, ou le Personal Knowledge si l'utilisateur le demande.
 
 ## Règles
 

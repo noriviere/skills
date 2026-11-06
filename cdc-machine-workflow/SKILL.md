@@ -76,6 +76,7 @@ Version courte pour un petit projet dans une seule session :
 - Une phase ne démarre que si la précédente a produit son livrable validé. Si l'utilisateur saute une étape, le signaler et demander confirmation explicite avant de continuer.
 - **Toute action externe définitive (push GitHub, envoi, publication) exige une validation explicite préalable** : présenter ce qui sera fait, attendre le oui.
 - **Ne jamais implémenter pendant une phase de questionnement** : une question posée suspend l'implémentation, même si la réponse semble acquise.
-- La revue ne peut pas être sautée avant signature ; la rétrospective ne peut pas être sautée en fin de run.
+- La revue ne peut pas être sautée avant signature ; la rétrospective reste au déclenchement de l'utilisateur (quasi hors process).
+- **Stockage durable des livrables** : les livrables de phase (carte, briefs, CdC, classeur, revues, passations) vivent dans le stockage connecté durable du projet, jamais dans le filesystem de session : le filesystem des sessions ne persiste pas d'une conversation à l'autre. Structure : un dossier par machine, un sous-dossier par bloc, `archives/` pour les versions remplacées. Chaque session de bloc y lit ses entrées et y dépose ses livrables.
 - Le contexte type (Personal Knowledge, topic CdC machine) est lu en tête du cadrage, jamais réécrit hors `/retrospective`.
 - Une interface entre blocs non déclarée au découpage et découverte plus tard est un défaut : la signaler au registre des arbitrages et informer la maîtresse.
