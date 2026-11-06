@@ -50,6 +50,7 @@ Pour chaque thème transversal déjà traité dans un bloc précédent (bruit, s
 - Rédiger d'abord en Markdown (contenu de référence).
 - Livrable signature : document Word (.docx) via conversion (pandoc ou équivalent) puis PDF par l'utilisateur ; si la conversion n'est pas disponible, livrer le Markdown prêt à coller avec les styles de titres.
 - Documents de validation : CSV ou table éditable, importable en Excel.
+- **Hygiène des versions** : chaque livrable déposé porte un n° de version dans son nom (ex. `-v2`) et **la version remplacée part en `archives/` au moment du remplacement** ; toute passation ou revue nomme explicitement la version qui fait foi. Fait quand aucune version obsolète reste à côté de la version qui fait foi.
 - Pour les livrables substantialiels, créer un Canvas si l'utilisateur veut itérer dessus.
 
 ## Règles
@@ -60,4 +61,5 @@ Pour chaque thème transversal déjà traité dans un bloc précédent (bruit, s
 - Ne pas sur-spécifier : chaque exigence doit être contractuellement utile et vérifiable à un jalon.
 - **Aucune valeur chiffrée validée en cadrage ne reste au niveau description** : toute contrainte (IP, effort, température, pression, tension...) devient une exigence EXI avec vérification. Une valeur dans une section descriptive sans ID est un défaut.
 - **Tout critère d'acceptation renvoyant à une annexe non constituée** génère un prérequis contractuel en tête de document ("opposable après constitution de l'annexe X").
+- **Chaque valeur du brief se retrouve soit en exigence EXI, soit en note explicite « renvoi consolidation »** (valeur machine-level : TRS global, cadence de bout en bout, jalons projet) : une valeur ni en EXI ni en renvoi est une perte, à remonter comme défaut de couverture.
 - Générer systématiquement le récapitulatif des exigences provisoires pour boucler avant la signature.
