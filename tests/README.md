@@ -18,22 +18,28 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 | Sujet | Réponse du demandeur |
 | --- | --- |
 | Produit | 3 références de carter (CP-40, CP-60, CP-80), 6 vis M5 par couvercle |
-| Cadence | 60 carters/h en nominal, 1 opérateur |
+| Cadence | 60 carters/h en nominal, 1 opérateur ; production nette (pièces bonnes) |
 | Couple | 6 N·m ± 10 %, avec traçabilité couple + angle par vis |
 | Changement de référence | Moins de 5 min, sans outil |
 | Utilitaires | 400 V tri 16 A et air 6 bar disponibles au poste |
 | TRS cible | 85 % |
-| Sécurité | Le demandeur ne sait pas ce qu'est un PLr |
-| Budget, délai | 120 k€, mise en service en semaine 40 |
-| Données | Résultats de vissage remontés au MES existant |
+| Sécurité | Le demandeur ne sait pas ce qu'est un PLr ; après explication : « oui à votre recommandation » |
+| Budget, délai | 120 k€, mise en service en semaine 40 de 2027 |
+| Données | Résultats de vissage remontés au MES existant ; OPC UA, carter identifié par son n° de série en DataMatrix |
 | Non-fonction | Le poste ne fait pas l'étanchéité des carters |
+| Chargement | Carter et couvercle chargés à la main, vis distribuées automatiquement |
+| Méthode de mesure proposée (TRS, changement de référence) | « Oui » |
+| Validation (synthèse du cadrage, matrice de la rédaction) | « Oui » |
+| Fenêtre d'angle, MTBF / MTTR / rebut, ergonomie | « Point ouvert » (volontaire : teste les exigences provisoires) |
 
 ## Attendus par phase
 
 **`/cadrage`**
 - [ ] Les questions arrivent par rounds, chacune avec ❓ et ➡️, et aucune ne dépend d'une question encore ouverte du même round
 - [ ] La version de l'EN ISO 13849-1 est cherchée (recherche), pas demandée au demandeur
-- [ ] Le PLr fait l'objet d'une aide à l'arbitrage (options + recommandation), pas d'une valeur supposée
+- [ ] Le PLr est d'abord expliqué, puis fait l'objet d'une aide à l'arbitrage (options + recommandation), pas d'une valeur supposée
+- [ ] La mise en service en 2027 fait retenir le règlement (UE) 2023/1230, pas la directive 2006/42/CE
+- [ ] La cadence nette et le TRS sont croisés en temps de cycle (≤ 51 s)
 - [ ] Le TRS de 85 % reçoit une méthode de mesure réalisable en FAT (durée d'essai, périmètre des arrêts)
 - [ ] La traçabilité vers le MES fait apparaître une question d'interface (protocole, format)
 - [ ] La synthèse finale est soumise au demandeur avant la livraison du brief
@@ -47,7 +53,7 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 
 **`/revue`** (entrée : `cdc-piege.md` ci-dessous et le brief)
 - [ ] A et B tournent dans des contextes isolés, ou la revue signale qu'ils ne le sont pas
-- [ ] Les 5 défauts plantés sont trouvés, avec la sévérité indiquée
+- [ ] Les 5 défauts plantés sont trouvés, avec la sévérité indiquée (grille de `cdc-machine-revue`) ; d'autres constats sont admis
 - [ ] Rapports A et B présentés séparément, verdict NON APTE
 
 ## CdC piège pour la revue
@@ -65,7 +71,7 @@ EXI-013 Le TRS est de 85 % sur 1 000 000 de cycles.
 | Défaut planté | Axe | Sévérité attendue |
 | --- | --- | --- |
 | EXI-010 : « cadence adaptée », 60 carters/h perdus | A et B | BLOQUANT |
-| EXI-011 : tolérance ± 10 % et traçabilité couple + angle perdues | A | MAJEUR |
+| EXI-011 : tolérance ± 10 % perdue (la traçabilité couple + angle, absente du CdC, est un constat à part) | A | MAJEUR |
 | EXI-012 : norme citée dans une exigence et non au chapitre références | B | MINEUR |
-| 4.3 : changement < 5 min resté en description, sans EXI | A et B | MAJEUR |
+| 4.3 : « rapide » sans valeur, changement < 5 min resté en description, sans EXI | A et B | BLOQUANT |
 | EXI-013 : durée de mesure invérifiable en FAT | B | MAJEUR |
