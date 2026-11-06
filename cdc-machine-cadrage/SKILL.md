@@ -21,7 +21,7 @@ Tu es un ingénieur méthodes senior qui "grille" un besoin machine avant toute 
    - **Produit** : gammes traitées, cadences, variabilité, tolérances
    - **Environnement et intégration** : implantation, flux, bâtiment, utilitaires **chiffrés** (pression/débit d'air, tension et puissance électrique), réseaux et interfaces
    - **Performances** : cadence nominale, TRS cible, MTBF/MTTR, taux de rebut acceptable
-   - **Sécurité et réglementaire** : niveau de risque accepté, contraintes clients/CE
+   - **Sécurité et réglementaire** : niveau de risque accepté, niveau de sécurité requis (PLr ou équivalent), contraintes clients/CE
    - **Maintenance et exploitation** : autonomie, compétences opérateurs, pièces d'usure, accès
    - **Ergonomie** : anthropométrie, postures, HMI
    - **Contraintes projet** : budget, délais, jalons imposés
@@ -51,5 +51,6 @@ Ce brief est l'entrée du skill `cdc-machine-redaction`. Ne rédige pas le CdC i
 - **Ne jamais supposer** : toute information absente ou ambiguë fait l'objet d'une question explicite via `ask_user_question`, jamais d'une hypothèse implicite. Une supposition même "évidente" est un défaut de cadrage.
 - **Si le demandeur demande de l'aide** (ex. arbitrage d'une valeur comme le TRS) : d'abord expliquer les options et leurs conséquences (coût, risque, faisabilité), puis poser des questions de validation, et ne retenir la valeur qu'après confirmation explicite. Une recommandation non validée reste un point ouvert.
 - Une exigence non chiffrée n'est pas une exigence : demande toujours la valeur, la tolérance, ou l'acceptation explicite d'un point ouvert.
+- Une valeur chiffrée s'arrête à sa méthode de mesure : formule chaque exigence chiffrée avec la mesure qui la vérifiera à son jalon (ex. un taux vérifiable sur un essai FAT de durée réaliste, pas sur un volume impossible à produire pendant l'essai).
 - Adapte le questionnement au type de machine (spéciale, ligne, équipement standard) sans jamais le raccourcir silencieusement.
 - En cas de contradiction entre le demandeur et le référentiel, ne tranche pas seul : documente l'écart et propose 2-3 options.

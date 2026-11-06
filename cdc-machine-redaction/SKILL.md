@@ -42,7 +42,7 @@ Chaque ligne d'un document de validation renvoie à un ID d'exigence du CdC : c'
 
 ## Rédaction par blocs (gros projets)
 
-Quand le projet est découpé par `/cartographe` : rédiger les chapitres du bloc selon `structure-cdc.md`, et **balayer systématiquement la structure complète à chaque bloc** : les chapitres transversaux (sécurité, réglementaire, documentation, jalons) existent dans chaque bloc, pas seulement dans le premier. Toute interface déclarée au découpage devient une exigence du bloc concerné.
+Quand le projet est découpé par `/cartographe` : rédiger les chapitres du bloc selon `structure-cdc.md`, et **balayer systématiquement la structure complète à chaque bloc** : les chapitres transversaux (sécurité, réglementaire, documentation, jalons) existent dans chaque bloc, pas seulement dans le premier. Toute interface déclarée au découpage devient une exigence du bloc concerné. Toute valeur validée au niveau machine (TRS, cadence globale...) reçoit dans chaque CdC de bloc une note explicite « renvoi consolidation » avec ses exigences de contribution : une valeur du brief qui n'apparaît ni en EXI ni en renvoi est une perte.
 
 ## Formats de sortie
 
