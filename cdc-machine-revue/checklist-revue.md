@@ -6,6 +6,7 @@
 - [ ] Chaque exigence a une méthode de vérification (essai, inspection, calcul, revue)
 - [ ] Chaque valeur chiffrée validée en cadrage figure bien en exigence (EXI), pas seulement dans une section descriptive
 - [ ] Tout critère renvoyant à une annexe : l'annexe existe ou un prérequis contractuel est posé
+- [ ] Toute bande/fenêtre d'acceptation de contrôle est corrélée à une exigence fonctionnelle chiffrée, avec démonstration à un jalon
 - [ ] Aucun "doit être adapté", "de qualité suffisante", "dans les règles de l'art" sans définition
 
 ## Cohérence interne

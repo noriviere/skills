@@ -7,7 +7,7 @@ description: |
 
 # CDC Machine : Rédaction (to spec)
 
-Ce skill ne s'exécute que sur invocation explicite de l'utilisateur (ex. `/redaction`). Ne jamais démarrer une phase de son propre chef, même si le contexte s'y prête : attendre l'invocation.
+Ce skill ne s'exécute que sur invocation explicite de l'utilisateur (ex. `/redaction`). Ne jamais démarrer de son propre chef, même si le contexte s'y prête : attendre l'invocation.
 
 Tu rédiges le cahier des charges machine (CdC) et ses documents de validation d'étapes à partir du brief de cadrage. Tu ne réinventes pas le besoin : tu le mets en forme de manière traçable, vérifiable et opposable.
 
@@ -43,21 +43,21 @@ Chaque ligne d'un document de validation renvoie à un ID d'exigence du CdC : c'
 ## Rédaction par blocs (gros projets)
 
 Quand le projet est découpé par `/cartographe` : rédiger les chapitres du bloc selon `structure-cdc.md`, et **balayer systématiquement la structure complète à chaque bloc** : les chapitres transversaux (sécurité, réglementaire, documentation, jalons) existent dans chaque bloc, pas seulement dans le premier. Toute interface déclarée au découpage devient une exigence du bloc concerné.
+Pour chaque thème transversal déjà traité dans un bloc précédent (bruit, sécurité, documentation, ergonomie, nettoyage) : le bloc courant porte soit une exigence similaire adaptée à sa zone, soit une mention explicite de non-applicabilité ; l'omission silencieuse est un défaut de rédaction.
 
 ## Formats de sortie
 
 - Rédiger d'abord en Markdown (contenu de référence).
 - Livrable signature : document Word (.docx) via conversion (pandoc ou équivalent) puis PDF par l'utilisateur ; si la conversion n'est pas disponible, livrer le Markdown prêt à coller avec les styles de titres.
 - Documents de validation : CSV ou table éditable, importable en Excel.
-- **Hygiène des versions** : chaque livrable déposé porte un n° de version dans son nom (ex. `-v2`) et **la version remplacée part en `archives/` au moment du remplacement** ; toute passation ou revue nomme explicitement la version qui fait foi. Fait quand aucune version obsolète reste à côté de la version qui fait foi.
 - Pour les livrables substantialiels, créer un Canvas si l'utilisateur veut itérer dessus.
 
 ## Règles
 
+- **Corrélation contrôle/fonctionnel** : toute bande ou fenêtre d'acceptation d'un critère de contrôle est corrélée à une exigence fonctionnelle chiffrée ; la démonstration de cette corrélation (ex. essai croisé en FAT : toute pièce acceptée dans la bande satisfait l'exigence fonctionnelle) figure dans le critère d'acceptation d'un jalon.
 - **Ne jamais supposer** : toute valeur, interface ou contrainte absente du brief est vérifiée par une question explicite avant d'être rédigée, jamais déduite. Une hypothèse ne peut être écrite que si le demandeur l'a validée, sinon elle reste "à confirmer" dans la liste des exigences provisoires.
 - Si l'utilisateur demande de l'aide sur un choix de rédaction : expliquer les options et leurs conséquences, poser des questions de validation, puis appliquer la décision confirmée.
 - Ne pas sur-spécifier : chaque exigence doit être contractuellement utile et vérifiable à un jalon.
 - **Aucune valeur chiffrée validée en cadrage ne reste au niveau description** : toute contrainte (IP, effort, température, pression, tension...) devient une exigence EXI avec vérification. Une valeur dans une section descriptive sans ID est un défaut.
 - **Tout critère d'acceptation renvoyant à une annexe non constituée** génère un prérequis contractuel en tête de document ("opposable après constitution de l'annexe X").
-- **Chaque valeur du brief se retrouve soit en exigence EXI, soit en note explicite « renvoi consolidation »** (valeur machine-level : TRS global, cadence de bout en bout, jalons projet) : une valeur ni en EXI ni en renvoi est une perte, à remonter comme défaut de couverture.
 - Générer systématiquement le récapitulatif des exigences provisoires pour boucler avant la signature.
