@@ -1,0 +1,35 @@
+---
+name: cdc-machine-interrogatoire
+description: Mécanique d'interrogatoire par arbre de décision (frontière, question + réponse recommandée, frontière vide). Appelé par cdc-machine-cadrage et cdc-machine-cartographe ; adaptation de grilling de Matt Pocock.
+---
+
+# CDC Machine : Interrogatoire (grilling)
+
+Interroger le demandeur sans relâche jusqu'à une compréhension partagée. Le skill appelant fournit le **sujet** et les **domaines à couvrir** ; ce skill fournit la mécanique.
+
+## Arbre de décision et frontière
+
+Cartographier le sujet en **arbre de décision** : chaque décision ouvre celles qui en dépendent. La **frontière** est l'ensemble des décisions dont les prérequis sont réglés : les questions posables maintenant sans deviner une réponse pas encore entendue. Une question qui dépend d'une question encore ouverte attend un round ultérieur.
+
+## Rounds
+
+1. **Calculer la frontière.** Les faits nécessaires à une question se cherchent (règle « un fait se cherche » de `cdc-machine-regles-communes`) ; si la plateforme a des sous-agents, en lancer un à contexte vierge par recherche, sans bloquer : seules les questions en aval attendent.
+2. **Poser toute la frontière en un round**, classée par impact décroissant. Si l'outil de questions à choix est limité (ex. 4 questions), y mettre les plus structurantes et lister les autres en texte dans le même message.
+3. **Format de chaque question** :
+
+```
+❓ **Q1 - <titre>** : <question, options concrètes chiffrées si possible>
+
+➡️ <réponse recommandée>
+```
+
+   Formuler pour que « oui » accepte la recommandation : l'arbitrage reste transparent et contestable, la réponse libre reste possible.
+4. **Attendre les réponses**, puis recalculer la frontière : chaque décision réglée débloque celles qui en dépendaient.
+
+## Fin
+
+Terminé quand la **frontière est vide** : chaque branche visitée, rien de tacitement supposé, chaque question dure sans réponse inscrite en point ouvert avec son impact. Reformuler alors la synthèse (« ai-je bien compris X ? ») et attendre la confirmation de compréhension partagée avant toute production.
+
+## Interlocuteur absent
+
+Si une personne clé (opérateur, production, maintenance) n'est pas interrogeable : générer un questionnaire Markdown à remplir en async ou en réunion. En-tête : objet, de / à, usage des réponses, contexte en un paragraphe. Puis une section par domaine, questions les plus importantes d'abord, une idée par question, options fermées et espace de commentaire. Le questionnaire rempli compte comme une réponse d'interrogatoire.

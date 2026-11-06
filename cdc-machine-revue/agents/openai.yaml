@@ -1,0 +1,5 @@
+interface:
+  display_name: "Revue"
+  short_description: "Two-axis review of a machine spec"
+policy:
+  allow_implicit_invocation: false

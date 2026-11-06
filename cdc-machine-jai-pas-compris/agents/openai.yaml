@@ -1,0 +1,5 @@
+interface:
+  display_name: "J'ai pas compris"
+  short_description: "Re-pitch a point that did not land"
+policy:
+  allow_implicit_invocation: false

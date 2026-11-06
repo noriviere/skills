@@ -1,0 +1,5 @@
+interface:
+  display_name: "Retrospective"
+  short_description: "Retro on a spec run and iterate the skills"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Regles communes"
+  short_description: "Shared rules for every spec phase"

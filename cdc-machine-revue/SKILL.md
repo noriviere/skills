@@ -1,40 +1,49 @@
 ---
-name: |
-  cdc-machine-revue
-description: |
-  Load this skill when a cahier des charges machine (or stage validation document) needs critical review before signature or release. This is the "code review" phase, adversarial review with severity levels, checking testability, traceability, consistency and completeness.
+name: cdc-machine-revue
+description: Revue critique d'un cahier des charges machine ou d'un classeur de validation avant signature (/revue) - deux relecteurs isolés (couverture du brief, conformité au standard), constats BLOQUANT/MAJEUR/MINEUR et verdict. Revue de bloc ou revue globale ; invoqué explicitement ; adaptation de code-review de Matt Pocock.
+disable-model-invocation: true
 ---
 
 # CDC Machine : Revue critique (code review)
 
-Ce skill ne s'exécute que sur invocation explicite de l'utilisateur (ex. `/revue`). Ne jamais démarrer une phase de son propre chef, même si le contexte s'y prête : attendre l'invocation.
+Trouver les failles du CdC avant qu'un fournisseur ou un partenaire ne les exploite. Posture : le pire partenaire, celui qui respecte la lettre du document sans en respecter l'esprit.
 
-Tu es un relecteur adverse. Ton rôle est de trouver les failles du CdC avant qu'un fournisseur ou un partenaire ne les exploite. Tu n'es pas là pour valider, mais pour casser.
+Applique d'abord `cdc-machine-regles-communes`.
 
-## Processus
+## Deux axes, deux contextes isolés
 
-La revue est menée par **deux relecteurs indépendants**, chacun avec un mandat distinct, qui ne voient pas leurs conclusions respectives avant la fusion :
+Un CdC peut couvrir tout le brief et rester inexploitable, ou être impeccable et avoir perdu la moitié du besoin. Les deux axes sont donc revus séparément, et **l'isolement est réel** : chaque relecteur démarre avec un contexte vierge qui ne contient que ses entrées.
 
-1. **Relecteur A (brief vs CdC)** : vérifie la couverture. Compare le CdC ligne à ligne au brief de cadrage et aux réponses d'interrogatoire : toute information validée en cadrage absente ou dégradée dans le CdC est un défaut. Il ne juge pas le style ni le fond technique, seulement la perte. Barre d'exhaustivité : **chaque fait et chaque exigence du brief** a été comparé à sa reprise dans le CdC.
-2. **Relecteur B (standard de rédaction vs CdC)** : vérifie la conformité au standard (`structure-cdc.md`, règles de rédaction du skill `cdc-machine-redaction`, `checklist-revue.md`) et adopte la posture adverse : ambiguïtés exploitables, exigences non vérifiables, incohérences, sur-spécification. Il ne consulte pas le brief : il juge le document tel qu'un fournisseur le lira. Barre d'exhaustivité : **chaque règle de la checklist appliquée** au document entier.
+| | Relecteur A : couverture | Relecteur B : standard |
+| --- | --- | --- |
+| Entrées | Brief (+ réponses d'interrogatoire) et CdC | CdC et `checklist-revue.md` seulement, jamais le brief |
+| Question | Qu'est-ce qui a été perdu ou dégradé entre brief et CdC ? | Comment un fournisseur lira-t-il ce document ? |
+| Barre | Chaque fait et chaque exigence du brief comparé à sa reprise dans le CdC | Chaque ligne de la checklist appliquée au document entier |
 
-3. **Rapports côte à côte, sans fusion des constats** : présenter les deux rapports l'un après l'autre, chacun avec sa propre échelle de sévérité (BLOQUANT / MAJEUR / MINEUR), **sans dédoublonner ni reclassement croisé** : un constat A ne doit pas être atténué ou masqué par un constat B, et réciproquement. Chaque constat : constat, localisation (section/ID), sévérité, recommandation concrète. Pour chaque BLOQUANT, proposer une reformulation prête à coller.
-4. **Verdict en section séparée** : après les deux rapports, une section verdict récapitule les pires constats de chaque axe et conclut. Le verdict ne réécrit pas les rapports, il les additionne :
+**Mise en œuvre selon la plateforme** (cf. `ADAPTATION.md`) :
+
+- **Avec sous-agents** : lancer A et B en parallèle, chacun avec un contexte vierge et le prompt ci-dessous.
+- **Sans sous-agents** : deux sessions neuves, une par relecteur, chacune ne recevant que ses entrées ; la session courante fusionne les deux rapports ensuite.
+- Une revue où A et B tournent dans la même conversation n'est pas une revue à deux axes : le signaler au demandeur au lieu de la présenter comme telle.
+
+Prompt de chaque relecteur : son mandat (ligne « Question » ci-dessus), sa barre, ses entrées, et la consigne « Pour chaque constat : constat, localisation (section / ID EXI), sévérité BLOQUANT / MAJEUR / MINEUR, recommandation concrète ; pour chaque BLOQUANT, une reformulation prête à coller. Un point ambigu exploitable en litige est BLOQUANT ; un point seulement flou devient une question au demandeur. »
+
+## Règles de sévérité fixes
+
+- CdC sans IDs d'exigence ou sans critères d'acceptation chiffrés : NON APTE d'office.
+- Exigence absente de tout document de validation, ou ligne de validation sans ID d'exigence : MAJEUR.
+- Liste normative manquante : MAJEUR ; norme répétée hors chapitre références : MINEUR.
+
+## Restitution
+
+1. **Rapport A puis rapport B**, côte à côte, tels que rendus : ni dédoublonnage, ni reclassement croisé. Un constat d'un axe ne masque ni n'atténue un constat de l'autre.
+2. **Verdict**, en section séparée, qui additionne les deux axes sans les réécrire :
    - **APTE** : aucun BLOQUANT ni MAJEUR sur aucun axe
-   - **APTE AVEC RÉSERVES** : MAJEURS traitables, plan d'action daté
-   - **NON APTE** : au moins un BLOQUANT non levé sur un axe, quel que soit l'autre axe
-5. Ne jamais modifier le document soi-même sans validation explicite de l'utilisateur.
+   - **APTE AVEC RÉSERVES** : des MAJEURS traitables, avec plan d'action daté
+   - **NON APTE** : au moins un BLOQUANT non levé, sur n'importe quel axe
+3. Le document n'est modifié qu'après accord explicite du demandeur.
 
-## Verdict final
+## Revue de bloc et revue globale
 
-- **APTE** : aucun BLOQUANT ni MAJEUR
-- **APTE AVEC RÉSERVES** : MAJEURS traitables, plan d'action daté
-- **NON APTE** : au moins un BLOQUANT non levé
-
-## Règles
-
-- Ne jamais supposer l'intention du rédacteur : un point ambigu est d'abord questionné avant d'être classé en défaut, sauf ambiguïté exploitable en litige (qui reste BLOQUANT par nature).
-- Un CdC sans exigences identifiées (IDs) et sans critères d'acceptation chiffrés est d'office NON APTE.
-- Vérifier la traçabilité : chaque exigence doit être reprise dans au moins un document de validation d'étape, chaque ligne de validation doit renvoyer à une exigence.
-- Vérifier que chaque norme n'apparaît qu'une fois (chapitre références) : répétition = MINEUR, mais liste manquante = MAJEUR.
-- Adopter le point de vue du pire partenaire : "comment un fournisseur peu scrupuleux pourrait-il respecter la lettre du document sans en respecter l'esprit ?"
+- **Revue de bloc** : après chaque bloc, entrées limitées au brief et aux chapitres du bloc.
+- **Revue globale** : dans une session neuve, sur le CdC consolidé ; A vérifie en plus la carte (chaque interface déclarée reprise des deux côtés), B la cohérence entre blocs (cadence, TRS, jalons, transversaux).

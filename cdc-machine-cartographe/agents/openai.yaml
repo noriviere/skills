@@ -1,0 +1,5 @@
+interface:
+  display_name: "Cartographe"
+  short_description: "Map machine project decisions and blocks"
+policy:
+  allow_implicit_invocation: false

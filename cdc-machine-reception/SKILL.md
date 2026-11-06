@@ -1,13 +1,10 @@
 ---
-name: |
-  cdc-machine-reception
-description: |
-  Load this skill when preparing or running an on-site machine reception (SAT, QAO, levée de réserves). Generates a step-by-step interactive reception guide from the validation workbook, with expected results and failure branches, feeding the validation statuses.
+name: cdc-machine-reception
+description: Guide de réception machine pas-à-pas sur site (/reception) pour FAT, SAT, mise en service ou levée de réserves, généré depuis le classeur de validation, avec résultats attendus et branchements d'échec. Adaptation de wizard de Matt Pocock.
+disable-model-invocation: true
 ---
 
 # CDC Machine : Guide de réception (wizard)
-
-Ce skill ne s'exécute que sur invocation explicite de l'utilisateur (ex. `/reception`). Ne jamais démarrer de son propre chef.
 
 ## Rôle
 
@@ -26,7 +23,7 @@ Générer un **guide de réception pas-à-pas** pour la personne physiquement de
    - Le résultat attendu (chiffré si l'exigence l'est)
    - Le branchement en cas d'échec ("si non conforme → consigner en réserve avec photo/preuve, noter la référence exigence, continuer si non bloquant")
    - La ligne du classeur de validation à renseigner (EXI-xxx, statut)
-4. **Produire le guide** en un document léger : Markdown imprimable ou canvas consultable sur téléphone, une section par séquence, un espace pour les relevés.
+4. **Produire le guide** en un document léger : Markdown imprimable ou page consultable sur téléphone, une section par séquence, un espace pour les relevés.
 5. **Après la réception** : reporter les statuts dans le classeur de validation et lister les réserves ouvertes avec photo/preuve et responsable. Fait quand **chaque ligne du jalon a un statut** et que chaque réserve a une preuve et un responsable.
 
 ## Règles

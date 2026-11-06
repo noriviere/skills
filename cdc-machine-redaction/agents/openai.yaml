@@ -1,0 +1,5 @@
+interface:
+  display_name: "Redaction"
+  short_description: "Draft the machine spec and validation workbook"
+policy:
+  allow_implicit_invocation: false
