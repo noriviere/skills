@@ -1,14 +1,13 @@
 ---
 name: redaction-pour-agents
-description: |
-  Load this skill when creating or editing any document an agent consumes: a SKILL.md of the cdc-machine kit, a support file (referentiels.md, structure-cdc.md, checklist-revue.md), the contexte type, a passation, or any pointer naming such a doc. Reference for wording, hierarchy, completion criteria, leading words and pruning. French adaptation of Matt Pocock's writing-for-agents.
+description: Rédiger ou modifier un document qu'un agent consomme - un SKILL.md du kit cdc-machine, un fichier support (referentiels.md, structure-cdc.md, checklist-revue.md), le contexte type, une passation, ou un pointeur vers l'un d'eux. Formulation, hiérarchie, critères de complétion, mots-guides, élagage ; adaptation de writing-for-agents de Matt Pocock.
 ---
 
 # Rédaction pour agents (writing-for-agents)
 
 Référence pour rédiger tout document qu'un agent consomme : un `SKILL.md` du kit cdc-machine, un fichier support (`referentiels.md`, `structure-cdc.md`, `checklist-revue.md`), le contexte type, une passation, ou tout document désigné par un pointeur. L'emballage diffère ; la rédaction non : les mêmes leviers rendent chacun prévisible, parce que l'agent suit le même **processus** à chaque exécution plutôt qu'il ne produit le même résultat.
 
-Quand le document rédigé est un skill : frontmatter au format Agent Skills (`name` en minuscules et tirets, identique au nom du dossier, sur une ligne ; `description` qui sert de pointeur) ; `disable-model-invocation: true` pour un skill de phase invoqué par l'utilisateur, jamais pour un skill partagé qu'un autre skill appelle. Vocabulaire neutre de plateforme (cf. `ADAPTATION.md`).
+Quand le document rédigé est un skill, lire [`mecanique-skill.md`](mecanique-skill.md) : frontmatter, choix d'invocation, skill d'aiguillage.
 
 ## Pointeurs de contexte
 
@@ -59,7 +58,7 @@ Les critères les plus forts sont à la fois vérifiables et exhaustifs.
 Découper un document en deux dépense l'une des deux charges, donc découper seulement quand la coupe le mérite :
 
 - **Par séquence** : découper une suite d'étapes quand les étapes post-complétion tentent l'agent de bâcler celle devant elles. Les tenir hors de vue pousse plus de travail de fond sur la tâche en cours. Dans notre kit, la **passation** est la vraie frontière de contexte : une session de bloc ne voit pas la revue qui viendra. Se méfier de l'inverse : fusionner des séquences expose chaque étape à celles qui suivent, et invite la complétion prématurée.
-- **Par invocation** : voir le skill `cdc-machine-workflow` (un skill par phase, jamais un méga-skill, pour que chaque phase charge uniquement son contexte).
+- **Par invocation** : voir `mecanique-skill.md` (un skill par phase, jamais un méga-skill, pour que chaque phase charge uniquement son contexte).
 
 ## Mots-guides
 
