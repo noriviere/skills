@@ -11,6 +11,7 @@ Source unique du standard de rédaction : la rédaction le lit avant d'écrire, 
 - [ ] Chaque valeur du brief est soit en EXI, soit en note « renvoi consolidation » (valeur de niveau machine) ; aucune perdue
 - [ ] Tout critère renvoyant à une annexe : l'annexe existe ou un prérequis contractuel est posé
 - [ ] Toute bande/fenêtre d'acceptation de contrôle est corrélée à une exigence fonctionnelle chiffrée, avec démonstration à un jalon
+- [ ] Chaque durée chronométrée a un début et une fin ; chaque stock ou contenant a une capacité ; chaque issue de repli (« ou refuser ») est bornée par un taux
 - [ ] Aucun "doit être adapté", "de qualité suffisante", "dans les règles de l'art" sans définition
 
 ## Cohérence interne
@@ -18,7 +19,7 @@ Source unique du standard de rédaction : la rédaction le lit avant d'écrire, 
 - [ ] Jalons, délais et durées de validation réalistes et non contradictoires
 - [ ] Périmètre couvert / non couvert sans recouvrement
 - [ ] Interfaces amont/aval compatibles avec la description produit
-- [ ] Document fournisseur sans mention du process de rédaction (skills, rounds, numéros de question)
+- [ ] Document fournisseur sans mention du process de rédaction (skills, rounds, numéros de question) ; la liste des valeurs à confirmer et les renvois consolidation sont attendus, seul le statut de rédaction (« projet à relire ») sort de la version envoyée
 - [ ] Projet par blocs : chaque interface déclarée au découpage est une exigence du bloc ; chaque thème transversal traité ailleurs a ici une exigence adaptée ou une non-applicabilité explicite
 
 ## Complétude (thèmes fréquemment oubliés)

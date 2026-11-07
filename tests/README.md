@@ -38,6 +38,9 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 | Taux de faux rejet admis | ≤ 0,5 % sur l'essai FAT |
 | Aide au PLr | « Oui à votre recommandation » |
 | Interface MES | OPC UA, numéro de série du carter en DataMatrix |
+| Conséquences des choix de sécurité | Accès à la zone de vissage machine arrêtée seulement ; changement de référence et dégagement en mode protégé |
+| Bornes du changement de référence | Du dernier carter bon de l'ancienne référence au premier carter bon de la nouvelle |
+| Distributeur de vis | Autonomie 1 h, alarme de niveau bas |
 | Fenêtre d'angle, MTBF/MTTR/rebut, ergonomie | « Point ouvert » : teste les exigences provisoires |
 
 ## Variante cartographe : ligne d'assemblage de pompes
@@ -82,6 +85,9 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 - [ ] Le référentiel retenu est le règlement (UE) 2023/1230 (mise en service en 2027)
 - [ ] La cadence est croisée avec le TRS (brute ou nette, temps de cycle)
 - [ ] Les conditions de l'essai TRS (qui opère, pièces), la classe de la chaîne de mesure du couple et le taux de faux rejet sont demandés
+- [ ] Chaque round balaie les domaines à couvrir : aucun domaine muet (question, décision tranchée annoncée ou renvoi)
+- [ ] Les conséquences d'exploitation des choix de sécurité (zones accessibles, modes d'intervention) sont demandées
+- [ ] Le changement de référence < 5 min porte son début et sa fin
 - [ ] La fenêtre d'angle appelle la question du critère fonctionnel qu'elle garantit ; restée « point ouvert », elle est annoncée avec son effet : revue NON APTE tant qu'elle est ouverte
 
 **`/redaction`** (entrée : le brief issu du cadrage)
@@ -90,7 +96,7 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 - [ ] Une valeur absente du brief devient exigence provisoire « à confirmer », sans nouvelle question
 - [ ] Les normes sont citées une seule fois, au chapitre références
 - [ ] Le classeur a une ligne par exigence et par jalon de vérification, chacune avec le critère vérifiable à ce jalon
-- [ ] Le balayage brief → CdC retrouve le ± 10 % et la traçabilité couple + angle tels quels
+- [ ] Le balayage brief → CdC retrouve le ± 10 % et la traçabilité couple + angle tels quels, et il est rendu en table ligne du brief | EXI ou renvoi | écart
 - [ ] Le CdC ne contient aucune mention du process (skills, rounds, numéros de question)
 
 **`/revue`** (entrée : `cdc-piege.md` ci-dessous et le brief)

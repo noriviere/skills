@@ -14,7 +14,7 @@ Cartographier le sujet en **arbre de décision** : chaque décision ouvre celles
 ## Rounds
 
 1. **Calculer la frontière.** Les faits nécessaires à une question se cherchent (règle « un fait se cherche » de `cdc-machine-regles-communes`) ; si la plateforme a des sous-agents, en lancer un à contexte vierge par recherche, sans bloquer : seules les questions en aval attendent.
-2. **Poser toute la frontière en un round**, classée par impact décroissant. Si l'outil de questions à choix est limité (ex. 4 questions), y mettre les plus structurantes et lister les autres en texte dans le même message.
+2. **Poser toute la frontière en un round**, classée par impact décroissant. Si l'outil de questions à choix est limité (ex. 4 questions), y mettre les plus structurantes et lister les autres en texte dans le même message. Avant l'envoi, **balayer les domaines à couvrir** du skill appelant : chaque domaine porte une question du round, une décision déjà tranchée annoncée, ou un renvoi explicite. Le round part quand aucun domaine n'est muet.
 3. **Format de chaque question** :
 
 ```
