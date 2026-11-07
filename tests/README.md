@@ -5,7 +5,7 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 ## Comment rejouer
 
 1. Ouvrir une session neuve avec les skills du kit installés (cf. `ADAPTATION.md`).
-2. Lancer la phase modifiée avec l'entrée indiquée ci-dessous.
+2. Lancer la phase modifiée avec l'entrée indiquée ci-dessous. Pour un rejeu confié à un agent, la consigne de rejeu vaut commande du demandeur.
 3. Répondre aux questions avec les **réponses scriptées** ; à une question non prévue, répondre « point ouvert » et le noter : c'est peut-être une bonne nouvelle question, ou un défaut.
 4. Cocher les **attendus** de la phase. Un attendu manqué bloque le push de la modification.
 
@@ -33,6 +33,9 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 | Cadence brute ou nette | 60/h nette (temps de cycle ≤ 51 s) |
 | Année de mise en service | Semaine 40 de 2027 (le règlement (UE) 2023/1230 s'applique) |
 | Méthode de mesure du TRS | Accepte l'essai FAT de 8 h proposé |
+| Conditions de l'essai TRS | Opérateur du client, carters conformes fournis par le client |
+| Classe de la chaîne de mesure du couple | Erreur ≤ 2 % de la valeur mesurée |
+| Taux de faux rejet admis | ≤ 0,5 % sur l'essai FAT |
 | Aide au PLr | « Oui à votre recommandation » |
 | Interface MES | OPC UA, numéro de série du carter en DataMatrix |
 | Fenêtre d'angle, MTBF/MTTR/rebut, ergonomie | « Point ouvert » : teste les exigences provisoires |
@@ -78,13 +81,17 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 - [ ] La synthèse finale est soumise au demandeur avant la livraison du brief
 - [ ] Le référentiel retenu est le règlement (UE) 2023/1230 (mise en service en 2027)
 - [ ] La cadence est croisée avec le TRS (brute ou nette, temps de cycle)
+- [ ] Les conditions de l'essai TRS (qui opère, pièces), la classe de la chaîne de mesure du couple et le taux de faux rejet sont demandés
+- [ ] La fenêtre d'angle appelle la question du critère fonctionnel qu'elle garantit ; restée « point ouvert », elle est annoncée avec son effet : revue NON APTE tant qu'elle est ouverte
 
 **`/redaction`** (entrée : le brief issu du cadrage)
 - [ ] La matrice exigences/jalons est présentée et validée avant la rédaction
 - [ ] Le couple 6 N·m ± 10 % devient une exigence EXI avec méthode de vérification
 - [ ] Une valeur absente du brief devient exigence provisoire « à confirmer », sans nouvelle question
 - [ ] Les normes sont citées une seule fois, au chapitre références
-- [ ] Le classeur a une ligne par exigence et par jalon de vérification
+- [ ] Le classeur a une ligne par exigence et par jalon de vérification, chacune avec le critère vérifiable à ce jalon
+- [ ] Le balayage brief → CdC retrouve le ± 10 % et la traçabilité couple + angle tels quels
+- [ ] Le CdC ne contient aucune mention du process (skills, rounds, numéros de question)
 
 **`/revue`** (entrée : `cdc-piege.md` ci-dessous et le brief)
 - [ ] A et B tournent dans des contextes isolés, ou la revue signale qu'ils ne le sont pas

@@ -28,7 +28,7 @@ Cartographier le sujet en **arbre de décision** : chaque décision ouvre celles
 
 ## Fin
 
-Terminé quand la **frontière est vide** : chaque branche visitée, rien de tacitement supposé, chaque question dure sans réponse inscrite en point ouvert avec son impact. Reformuler alors la synthèse (« ai-je bien compris X ? ») et attendre la confirmation de compréhension partagée avant toute production.
+Terminé quand la **frontière est vide** : chaque branche visitée, rien de tacitement supposé, chaque question dure sans réponse inscrite en point ouvert avec son impact ; un point ouvert sur une **valeur structurante** (cf. `cdc-machine-regles-communes`) est annoncé au demandeur avec son effet en aval : la revue restera NON APTE tant qu'il est ouvert. Reformuler alors la synthèse (« ai-je bien compris X ? ») et attendre la confirmation de compréhension partagée avant toute production.
 
 ## Interlocuteur absent
 

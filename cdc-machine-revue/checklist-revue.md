@@ -18,6 +18,7 @@ Source unique du standard de rédaction : la rédaction le lit avant d'écrire, 
 - [ ] Jalons, délais et durées de validation réalistes et non contradictoires
 - [ ] Périmètre couvert / non couvert sans recouvrement
 - [ ] Interfaces amont/aval compatibles avec la description produit
+- [ ] Document fournisseur sans mention du process de rédaction (skills, rounds, numéros de question)
 - [ ] Projet par blocs : chaque interface déclarée au découpage est une exigence du bloc ; chaque thème transversal traité ailleurs a ici une exigence adaptée ou une non-applicabilité explicite
 
 ## Complétude (thèmes fréquemment oubliés)
@@ -39,7 +40,7 @@ Source unique du standard de rédaction : la rédaction le lit avant d'écrire, 
 
 ## Contractuel et traçabilité
 - [ ] Chaque exigence reprise dans au moins un document de validation d'étape
-- [ ] Chaque ligne de validation renvoie à un ID d'exigence du CdC
+- [ ] Chaque ligne de validation renvoie à un ID d'exigence du CdC et porte le critère vérifiable à son jalon
 - [ ] Critères de réception FAT/SAT définis et démontrables
 - [ ] Exigences provisoires ("à confirmer") listées, avec responsable et échéance
 - [ ] Garanties, pénalités et limites de responsabilité si contractualisées

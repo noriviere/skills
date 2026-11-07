@@ -18,7 +18,7 @@ Compacter l'état d'un projet CdC machine en un document de passation, pour repr
 2. **Bloc concerné** (si workflow par blocs) : quel bloc, ses interfaces déclarées, les blocs voisins
 3. **Décisions actées** : renvoyer au registre des arbitrages, ne pas les recopier
 4. **Livrables existants** : brief, CdC, classeur de validation, avec leur statut (draft, relu, signé) et **la version qui fait foi** de chacun ; toute passation nomme la version qui fait foi, le flou de version est un défaut
-5. **Modifications de skills validées en session** : chaque skill et fichier modifié, l'essence du changement, et l'état du push GitHub (fait ou en attente) ; une passation retour muette sur ce point est un défaut de frontière, les modifications non poussées se perdent avec la session
+5. **Modifications de skills validées en session** : chaque skill et fichier modifié, l'essence du changement, et l'état du push sur le dépôt GitLab du kit (fait ou en attente) ; une passation retour muette sur ce point est un défaut de frontière, les modifications non poussées se perdent avec la session
 6. **Points ouverts** : liste avec responsable et impact, telle quelle depuis le brief ou la dernière revue
 7. **Prochaines étapes** : la prochaine action concrète, puis les suivantes
 8. **Contexte de reprise** : le lieu d'écriture des livrables choisi par le demandeur, puis ce que le nouvel agent doit lire en premier (contexte type, brief, glossaire)

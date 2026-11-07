@@ -36,7 +36,7 @@ Chaque relecteur classe chaque constat avec cette grille, jointe à son prompt :
 
 | Sévérité | Le constat est… | Exemples |
 | --- | --- | --- |
-| **BLOQUANT** | Une exigence sans valeur, ou dont la valeur est remplacée par un mot proscrit (« adapté », « rapide », « suffisant », « dans les règles de l'art ») : le fournisseur peut livrer n'importe quoi | « cadence adaptée au besoin » ; « changement de référence rapide » ; valeur du brief disparue du CdC |
+| **BLOQUANT** | Une exigence sans valeur, ou dont la valeur est remplacée par un mot proscrit (« adapté », « rapide », « suffisant », « dans les règles de l'art »), ou une exigence provisoire « à confirmer » sur une valeur structurante (cf. `cdc-machine-regles-communes`) : le fournisseur peut livrer n'importe quoi | « cadence adaptée au besoin » ; « changement de référence rapide » ; valeur du brief disparue du CdC |
 | **MAJEUR** | Une valeur présente mais dégradée : tolérance ou traçabilité perdue, mesure impossible au jalon qui la vérifie, valeur restée en description sans EXI | « 6 N·m » sans ± 10 % ; « TRS 85 % sur 1 000 000 de cycles » ; « < 5 min » en description seulement |
 | **MINEUR** | Un défaut de forme sans effet sur ce que le fournisseur doit livrer | norme citée dans une exigence au lieu du chapitre références ; ID mal formé |
 
