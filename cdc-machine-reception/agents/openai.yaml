@@ -1,0 +1,5 @@
+interface:
+  display_name: "Reception"
+  short_description: "On-site step-by-step reception guide"
+policy:
+  allow_implicit_invocation: false

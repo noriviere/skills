@@ -1,0 +1,5 @@
+interface:
+  display_name: "Workflow CdC"
+  short_description: "How the machine spec kit works"
+policy:
+  allow_implicit_invocation: false

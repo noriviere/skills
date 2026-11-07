@@ -1,0 +1,3 @@
+interface:
+  display_name: "Interrogatoire"
+  short_description: "Decision-tree interview, one frontier per round"
