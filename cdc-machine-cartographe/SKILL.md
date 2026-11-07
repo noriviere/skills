@@ -35,8 +35,11 @@ Un fichier `carte.md` dans le dossier machine du stockage durable. La carte est 
 ## Hors périmètre
 <ce que le projet ne couvrira pas, validé par le demandeur>
 
+## Renvoyé au cadrage
+- <fait qui attend les documents d'un bloc> | bloc | source attendue
+
 ## Blocs
-<rempli à l'étape de découpage>
+<rempli après validation du découpage par le demandeur>
 ```
 
 ## Types de décisions
@@ -53,12 +56,13 @@ Chaque décision ouverte porte un type, qui dit comment la résoudre :
 1. **Nommer la destination** avec le demandeur ; elle fixe le périmètre. Fait quand la section Destination est validée.
 2. **Cartographier en largeur** : balayer tout le périmètre avant de creuser un fil, lister les décisions bloquantes (make or buy, procédé, niveau d'automatisation, implantation, budget enveloppe, phasage) avec type, dépendances et décideur. Le **brouillard** se liste sans être prédécoupé : une décision qu'on ne sait pas encore formuler nettement reste au brouillard. Le **hors périmètre** est dit au demandeur pour validation. Si rien n'est au brouillard et que tout tient en une session, la carte semble inutile : le dire et proposer `/cadrage` en commande copiable ; le demandeur décide.
 3. **Ordonner** par impact : une décision qui en débloque plusieurs passe devant.
-4. **Résoudre une décision par session** (sauf les recherches, qui peuvent tourner en parallèle) : la première décision ouverte non bloquée, selon son type. Fermer en ajoutant la ligne à « Décisions prises » et l'entrée au registre si les 3 conditions sont réunies. Faire sortir du brouillard ce que la réponse rend formulable ; passer en hors périmètre ce qui dépasse la destination.
-5. **Découper en blocs fonctionnels** quand il ne reste ni décision ouverte ni brouillard :
+4. **Résoudre par rounds** : chaque round pose toute la frontière, c'est-à-dire toutes les décisions ouvertes non bloquées, selon leur type (`cdc-machine-interrogatoire`) ; les recherches tournent en parallèle. Fermer chaque décision en ajoutant la ligne à « Décisions prises » et l'entrée au registre si les 3 conditions sont réunies. Faire sortir du brouillard ce que la réponse rend formulable ; passer en hors périmètre ce qui dépasse la destination ; passer en « Renvoyé au cadrage », avec l'accord du demandeur, un fait qui attend les documents d'un bloc. Fait quand il ne reste ni décision ouverte ni brouillard.
+5. **Découper en blocs fonctionnels** (les faits renvoyés au cadrage ne bloquent pas : chacun est rattaché à un bloc) :
    - Un bloc = un ensemble fonctionnel cohérent (alimentation, poste d'assemblage, contrôle, évacuation, supervision)
    - Chaque bloc déclare ses **interfaces** : ce qu'il reçoit et livre (flux produit, signaux, utilitaires, données)
    - Les chapitres transversaux (sécurité, réglementaire, documentation, jalons) appartiennent à chaque bloc et à la consolidation
    - Taille : un bloc tient en une session cadrage + rédaction ; plus petit, fusionner ; plus gros, scinder
+   - Proposer les blocs et leur ordre dans la conversation. Fait quand le demandeur les a validés ; la carte n'inscrit la section Blocs qu'après cette validation
 6. **Rappeler le filet de sécurité** : la structure complète `structure-cdc.md` reste vérifiée à chaque bloc ; le découpage ne fait perdre aucun chapitre.
 7. **Clore** : la carte finale (décisions + blocs + interfaces) est l'entrée du `/cadrage` du premier bloc.
 

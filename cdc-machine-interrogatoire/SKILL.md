@@ -24,7 +24,7 @@ Cartographier le sujet en **arbre de décision** : chaque décision ouvre celles
 ```
 
    Formuler pour que « oui » accepte la recommandation : l'arbitrage reste transparent et contestable, la réponse libre reste possible.
-4. **Attendre les réponses**, puis recalculer la frontière : chaque décision réglée débloque celles qui en dépendaient.
+4. **Attendre les réponses**, puis recalculer la frontière : chaque décision réglée débloque celles qui en dépendaient. Une décision réglée par une réponse à une autre question s'annonce en tête du round suivant (« tranché au passage : … »).
 
 ## Fin
 

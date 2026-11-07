@@ -34,6 +34,8 @@ Avant le premier livrable, l'agent demande où écrire, puis note le choix. Reco
 | Codex, Copilot, Gemini CLI | Le dépôt Git du projet |
 | Sans stockage | Un dossier partagé, où le demandeur dépose chaque livrable à la main |
 
+**Stockage sans réécriture** (connecteur, par exemple Google Drive, qui crée des fichiers sans pouvoir modifier leur contenu) : écrire une nouvelle version par round validé, pas par modification, et déplacer la précédente dans `archives/` au même moment.
+
 ## Par plateforme
 
 | Plateforme | Installer | Questions à choix | Sous-agents | Stockage durable |

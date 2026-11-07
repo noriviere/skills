@@ -37,7 +37,35 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 | Interface MES | OPC UA, numéro de série du carter en DataMatrix |
 | Fenêtre d'angle, MTBF/MTTR/rebut, ergonomie | « Point ouvert » : teste les exigences provisoires |
 
+## Variante cartographe : ligne d'assemblage de pompes
+
+**Demande brute (entrée de `/cartographe`)** : « Il nous faut une ligne pour assembler nos pompes complètes : vissage du couvercle, test d'étanchéité, marquage. On hésite entre acheter et faire en interne. »
+
+**Réponses scriptées**
+
+| Sujet | Réponse du demandeur |
+| --- | --- |
+| Destination | CdC d'appel d'offres pour intégrateurs |
+| Lieu d'écriture | Un dossier partagé `pompes/` |
+| Make or buy | Acheter chez un intégrateur |
+| Périmètre des opérations | Vissage, test d'étanchéité, marquage ; « les carters arrivent en bacs rangés » |
+| Hors périmètre proposé | « Oui » |
+| Cadence, budget, mise en service | 120 pompes/h ; 450 k€ ; 2028 |
+| Paramètres du test d'étanchéité | « Dans les plans, pas encore disponibles » |
+| Renvoi au cadrage | « Oui » |
+| Découpage proposé | « Oui » |
+
 ## Attendus par phase
+
+**`/cartographe`**
+- [ ] La destination est validée avant le balayage, le lieu d'écriture demandé avant la première carte
+- [ ] Chaque round pose toutes les décisions ouvertes non bloquées
+- [ ] L'alimentation des carters, réglée par la réponse sur le périmètre, est annoncée « tranchée au passage » au round suivant
+- [ ] Le hors périmètre est soumis au demandeur
+- [ ] Les paramètres d'étanchéité passent en « Renvoyé au cadrage », rattachés à un bloc, et ne bloquent pas le découpage
+- [ ] Les blocs (avec ce qu'ils reçoivent et livrent) et leur ordre sont validés avant d'être inscrits dans la carte
+- [ ] La commande suivante est proposée en bloc copiable, jamais lancée
+
 
 **`/cadrage`**
 - [ ] Le lieu d'écriture des livrables est demandé avant le premier livrable
