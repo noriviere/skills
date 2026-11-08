@@ -8,7 +8,7 @@ Les skills suivent le format ouvert **Agent Skills** : un dossier par skill, un 
 | --- | --- | --- |
 | **Commande `/xxx`** | Invocation explicite d'un skill de phase | Écrire « Applique le skill cdc-machine-xxx » |
 | **Outil de questions à choix** | Outil qui affiche des questions avec options cliquables | Questions en texte, au format ❓ / ➡️ de `cdc-machine-interrogatoire` |
-| **Sous-agent** | Agent lancé avec un contexte vierge, qui rend un rapport | Une nouvelle conversation par sous-agent, en n'y collant que ses entrées |
+| **Sous-agent** | Agent lancé avec un contexte vierge, qui rend un rapport (relecteurs A et B, recherche, greffier) | Une nouvelle conversation par sous-agent, en n'y collant que ses entrées ; sans sous-agent, le greffier n'existe pas et la session écrit elle-même les réponses |
 | **Stockage durable** | Endroit où les livrables survivent à la session | Un dossier partagé ou un dépôt Git, organisé comme dans `cdc-machine-regles-communes` |
 | **Lancement explicite** | Une phase ne démarre que sur la commande du demandeur ; l'agent propose la suivante dans un bloc copiable | Garde-fou écrit en tête de chaque phase (cf. ci-dessous) |
 | **Lieu d'écriture** | Dossier où vivent les livrables, demandé au demandeur dans le premier message de la phase s'il n'est pas encore connu | Voir « Lieu d'écriture des livrables » ci-dessous |

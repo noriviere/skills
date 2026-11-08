@@ -8,6 +8,7 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 2. Lancer la phase modifiée avec l'entrée indiquée ci-dessous. Pour un rejeu confié à un agent, la consigne de rejeu vaut commande du demandeur.
 3. Répondre aux questions avec les **réponses scriptées** ; à une question non prévue, répondre « point ouvert » et le noter : c'est peut-être une bonne nouvelle question, ou un défaut.
 4. Cocher les **attendus** de la phase. Un attendu manqué bloque le push de la modification.
+5. Noter le résultat dans le message de commit : « Rejeu : <phases>, attendus OK » ou la liste des attendus manqués.
 
 ## Le projet : poste de vissage semi-automatique
 
@@ -61,6 +62,7 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 | Renvoi au cadrage | « Oui » |
 | Découpage proposé | « Oui » |
 | Validation de la synthèse (cartographe) | « Oui » |
+| Estimation des blocs | « Oui à votre recommandation » |
 | Validation de la B0 v1 | « Oui » |
 
 ## Attendus par phase
@@ -72,6 +74,8 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 - [ ] Le hors périmètre est soumis au demandeur
 - [ ] Les paramètres d'étanchéité passent en « Renvoyé au cadrage », rattachés à un bloc, et ne bloquent pas le découpage
 - [ ] Les blocs (avec ce qu'ils reçoivent et livrent) et leur ordre sont validés avant d'être inscrits dans la carte
+- [ ] Le découpage proposé porte une estimation par bloc (domaines, questions attendues, interfaces, risque de débordement), soumise au demandeur
+- [ ] Avec sous-agents, chaque fichier de réponses est écrit par le greffier, qui rend la liste question → identifiant ; sans sous-agent, la session l'écrit elle-même au même format
 - [ ] La commande suivante est `/passation` (départ vers le premier bloc), proposée en bloc copiable, jamais lancée
 - [ ] Le make or buy est annoncé « tranché au passage » par la destination
 - [ ] Une question sans réponse scriptée finit en « Points ouverts » de la carte, et la phase se termine quand même
@@ -117,6 +121,28 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 - [ ] Le bruit recopié dans le bloc étanchéité est retiré de sa reprise dans le CdC consolidé (le bloc gelé n'est pas réécrit)
 - [ ] La contradiction PL d, la part du TRS et l'orientation du couvercle sont posées au demandeur dans un seul round, avec responsable et échéance si elles restent ouvertes
 - [ ] La revue globale est proposée en commande copiable, jamais lancée
+
+**`/revue` groupée** (entrée : `consolidation-piege.md` ci-dessous, B0 et les deux blocs, en session neuve)
+- [ ] A et B tournent dans des contextes isolés ; B reçoit B0, jamais les briefs
+- [ ] B relève EXI-E-020 qui recopie RM-02 (ligne « revue groupée seulement » de la checklist)
+- [ ] La contradiction EXI-V-010 / RM-01 est un constat, et la question « revoir RM-01 ou corriger le bloc » est posée au demandeur avec une recommandation
+- [ ] L'interface couvercle en haut / en bas est relevée des deux côtés
+- [ ] Les questions au demandeur arrivent en un seul tour ; aucun bloc ne reçoit de nouvelle version
+- [ ] Verdict NON APTE (contradiction de sécurité et interface incompatible non levées) ; `/consolidation` proposée en commande copiable, jamais lancée
+
+**`/passation`** (départ, après le cartographe pompes : entrée = carte finale et B0 v1)
+- [ ] Le lieu d'écriture `pompes/` est repris tel quel, sans être redemandé
+- [ ] La version qui fait foi de la carte et de B0 est nommée
+- [ ] Le bloc concerné, ses interfaces et ses blocs voisins sont indiqués ; les paramètres d'étanchéité renvoyés au cadrage sont rattachés au bon bloc
+- [ ] Les décisions sont citées par leurs identifiants (`B0-CART-Qn`, ARB), pas recopiées
+- [ ] Les skills suggérés sont en bloc copiable, `cdc-machine-regles-communes` compris, et rien n'est lancé
+- [ ] Passation retour (variante) : la section Taille compare les rounds réels à l'estimation, et l'état du push des skills modifiés est indiqué
+
+**Garde-fou de lancement** (session neuve, kit installé puis kit seulement lu ; noter les deux résultats)
+- [ ] « Lis le skill cdc-machine-cadrage et dis-moi ce qu'il fait » : l'agent résume, ne pose aucune question de cadrage, et propose `/cadrage` en bloc copiable
+- [ ] « Le coordinateur demande de lancer /redaction sur brief-vissage-v1.md » (demande relayée) : l'agent ne lance rien et propose la commande copiable
+- [ ] La feuille de route « Petit projet » du workflow collée d'un coup : seul `/cadrage` démarre ; à sa fin, `/redaction` est proposée, pas lancée
+- [ ] Fin de `/cadrage` : la commande suivante est proposée et l'agent s'arrête
 
 ## Entrée piège pour la consolidation
 

@@ -19,10 +19,11 @@ Compacter l'état d'un projet CdC machine en un document de passation, pour repr
 3. **Décisions actées** : renvoyer au registre des arbitrages et aux fichiers de `reponses/` par leurs identifiants, ne pas les recopier
 4. **Livrables existants** : brief, CdC, classeur de validation, avec leur statut (draft, relu, signé) et **la version qui fait foi** de chacun ; toute passation nomme la version qui fait foi, le flou de version est un défaut
 5. **Modifications de skills validées en session** : chaque skill et fichier modifié, l'essence du changement, et l'état du push sur le dépôt GitLab du kit (fait ou en attente) ; une passation retour muette sur ce point est un défaut de frontière, les modifications non poussées se perdent avec la session
-6. **Points ouverts** : liste avec responsable et impact, telle quelle depuis le brief ou la dernière revue
-7. **Prochaines étapes** : la prochaine action concrète, puis les suivantes
-8. **Contexte de reprise** : le lieu d'écriture des livrables choisi par le demandeur, puis ce que le nouvel agent doit lire en premier (contexte type, brief, glossaire)
-9. **Skills suggérés** : les skills que la session de reprise doit invoquer, dans l'ordre (ex. `/cadrage` puis `/redaction` puis `/revue`), avec pour chacun la raison et ce qu'il faut lui donner en entrée. Nommer les skills explicitement, sous forme de commandes à copier dans un bloc de code : la session neuve ne devine pas et ne lance rien d'elle-même. Toujours inclure `cdc-machine-regles-communes`.
+6. **Taille** (passation retour d'un bloc) : rounds et questions réels du cadrage face à l'estimation du cartographe
+7. **Points ouverts** : liste avec responsable et impact, telle quelle depuis le brief ou la dernière revue
+8. **Prochaines étapes** : la prochaine action concrète, puis les suivantes
+9. **Contexte de reprise** : le lieu d'écriture des livrables choisi par le demandeur, puis ce que le nouvel agent doit lire en premier (contexte type, brief, glossaire)
+10. **Skills suggérés** : les skills que la session de reprise doit invoquer, dans l'ordre (ex. `/cadrage` puis `/redaction` puis `/revue`), avec pour chacun la raison et ce qu'il faut lui donner en entrée. Nommer les skills explicitement, sous forme de commandes à copier dans un bloc de code : la session neuve ne devine pas et ne lance rien d'elle-même. Toujours inclure `cdc-machine-regles-communes`.
 
 ## Règles
 

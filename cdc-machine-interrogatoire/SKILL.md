@@ -24,7 +24,7 @@ Cartographier le sujet en **arbre de décision** : chaque décision ouvre celles
 ```
 
    Formuler pour que « oui » accepte la recommandation : l'arbitrage reste transparent et contestable, la réponse libre reste possible.
-4. **Attendre les réponses**, les écrire dans le fichier de réponses du round (cf. `cdc-machine-regles-communes`), puis recalculer la frontière : chaque décision réglée débloque celles qui en dépendaient. Une décision réglée par une réponse à une autre question s'annonce en tête du round suivant (« tranché au passage : … »).
+4. **Attendre les réponses**, les faire écrire dans le fichier de réponses du round (par le greffier s'il y a des sous-agents, cf. `cdc-machine-regles-communes`), puis recalculer la frontière : chaque décision réglée débloque celles qui en dépendaient. Une décision réglée par une réponse à une autre question s'annonce en tête du round suivant (« tranché au passage : … »).
 
 ## Fin
 
