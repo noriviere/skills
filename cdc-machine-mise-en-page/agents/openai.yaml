@@ -1,0 +1,5 @@
+interface:
+  display_name: "Mise en page"
+  short_description: "Lay out the consolidated spec as Word, PDF and a styled validation workbook"
+policy:
+  allow_implicit_invocation: false

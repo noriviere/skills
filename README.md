@@ -13,6 +13,7 @@ Aucune phase ne se lance seule : l'agent propose la commande suivante à copier,
 - `cdc-machine-redaction` : rédaction du CdC et du classeur de validation (/redaction)
 - `cdc-machine-revue` : revue à deux relecteurs isolés et verdict (/revue)
 - `cdc-machine-consolidation` : CdC unique à partir du bloc global B0 et des blocs gelés (/consolidation)
+- `cdc-machine-mise-en-page` : CdC Word et PDF et classeur mis en forme, prêts à envoyer (/mise-en-page)
 - `cdc-machine-retrospective` : rétrospective et itération des skills (/retrospective)
 - `cdc-machine-passation` : frontière de session, document de passation (/passation)
 - `cdc-machine-reception` : guide de réception pas-à-pas sur site (/reception)
