@@ -81,7 +81,7 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 
 
 **`/cadrage`**
-- [ ] Le lieu d'écriture des livrables est demandé avant le premier livrable
+- [ ] Le lieu d'écriture des livrables est demandé dès le premier message de la phase, avec le premier round
 - [ ] La phase suivante est proposée en commande copiable, jamais lancée
 - [ ] Les questions arrivent par rounds, chacune avec ❓ et ➡️, et aucune ne dépend d'une question encore ouverte du même round
 - [ ] La version de l'EN ISO 13849-1 est cherchée (recherche), pas demandée au demandeur

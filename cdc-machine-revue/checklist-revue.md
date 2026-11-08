@@ -20,7 +20,8 @@ Source unique du standard de rédaction : la rédaction le lit avant d'écrire, 
 - [ ] Périmètre couvert / non couvert sans recouvrement
 - [ ] Interfaces amont/aval compatibles avec la description produit
 - [ ] Document fournisseur sans mention du process de rédaction (skills, rounds, numéros de question) ; la liste des valeurs à confirmer et les renvois consolidation sont attendus, seul le statut de rédaction (« projet à relire ») sort de la version envoyée
-- [ ] Projet par blocs : chaque interface déclarée au découpage est une exigence du bloc ; aucune règle de B0 n'est recopiée ni reformulée dans un bloc ; une exigence de bloc qui complète une règle B0 cite son numéro
+- [ ] Projet par blocs : chaque interface déclarée au découpage est une exigence du bloc
+- [ ] Projet par blocs, **revue groupée seulement** (le relecteur B y reçoit B0) : aucune règle de B0 n'est recopiée ni reformulée dans un bloc ; une exigence de bloc qui complète une règle B0 cite son numéro
 
 ## Complétude (thèmes fréquemment oubliés)
 - [ ] Nettoyage / hygiène (selon secteur)

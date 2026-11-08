@@ -14,7 +14,7 @@ Applique d'abord `cdc-machine-regles-communes`. L'interrogatoire suit `cdc-machi
 
 ## Processus
 
-1. **Lire ce qui existe** : contexte type, carte du cartographe (si bloc), mails, comptes-rendus, anciens CdC similaires. Fait quand chaque document fourni a été parcouru et ses faits notés ; aucun ne sera redemandé.
+1. **Lire ce qui existe** : contexte type ; si bloc, la passation de départ, la carte et B0 (version qui fait foi) ; mails, comptes-rendus, anciens CdC similaires. Fait quand chaque document fourni a été parcouru et ses faits notés ; aucun ne sera redemandé.
 2. **Lire le référentiel** (`referentiels.md`) pour nourrir les questions, pas pour rédiger. Fait quand chaque domaine du référentiel a sa place dans l'arbre de décision.
 3. **Interroger** avec `cdc-machine-interrogatoire`. Domaines à couvrir (checklist de complétude, pas un ordre) :
    - **Fonction** : ce que fait la machine, entrées/sorties, ce qu'elle ne fait pas
@@ -25,7 +25,7 @@ Applique d'abord `cdc-machine-regles-communes`. L'interrogatoire suit `cdc-machi
    - **Maintenance et exploitation** : autonomie, compétences, pièces d'usure, accès
    - **Ergonomie** : anthropométrie, postures, IHM
    - **Contraintes projet** : budget, délais, jalons imposés
-   Les faits (version de norme, donnée fournisseur) passent par `cdc-machine-recherche`.
+   Les faits (version de norme, donnée fournisseur) passent par `cdc-machine-recherche`. En session de bloc, un domaine couvert par B0 s'annonce « tranché par RM-xx » au lieu d'être reposé ; le brief cite la règle sans la recopier, et ne porte que ce qui est propre au bloc.
 4. **Confronter** chaque réponse au référentiel : une réponse qui contredit une exigence classique (accès maintenance, nettoyage, CEM) est signalée immédiatement avec un arbitrage proposé. Fait quand chaque réponse a été croisée avec le référentiel applicable.
 5. **Chiffrer** : chaque exigence porte une valeur, une tolérance et une **méthode de mesure dimensionnée pour être testable à son jalon** (un taux en % se rapporte à une durée d'essai réalisable en FAT, pas à un million de cycles), ou l'acceptation explicite d'un point ouvert. Chaque méthode de mesure fixe ses conditions d'essai (qui opère, nombre d'essais, pièces utilisées et qui les fournit) ; chaque chaîne de mesure porte sa classe ; chaque décision OK/NOK porte son taux de faux rejet admis ; chaque bande ou fenêtre de contrôle porte le critère fonctionnel chiffré qu'elle garantit ; chaque durée chronométrée porte son début et sa fin ; chaque stock, bac ou contenant porte sa capacité et son signal de plein ou de vide ; toute issue de repli d'une exigence (« ou refuser », « ou arrêter ») est bornée par un taux. Un essai repris par plusieurs exigences est défini une fois, avec ses conditions, puis cité. Croiser cadence, TRS et temps de cycle : demander si la cadence est brute ou nette (60/h nette à TRS 85 % impose un temps de cycle ≤ 51 s, pas 60 s).
 6. **Terminer sur frontière vide** puis confirmation de la synthèse (cf. interrogatoire). Adapter la profondeur au type de machine (spéciale, ligne, équipement standard) en le disant, jamais en raccourcissant en silence.

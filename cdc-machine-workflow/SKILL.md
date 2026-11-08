@@ -27,7 +27,7 @@ Un petit projet peut tenir en une seule session ; si le projet semble déborder,
 | # | Phase | Invocation | Entrée | Sortie |
 |---|-------|------------|--------|--------|
 | 0 | Cartographie et découpage | `/cartographe` | Besoin brut + contexte type | Carte des décisions + blocs avec interfaces |
-| 1 | Cadrage (par bloc) | `/cadrage` | Bloc + contexte type | Brief + registre des arbitrages + glossaire |
+| 1 | Cadrage (par bloc) | `/cadrage` | Passation de départ + carte + B0 + contexte type | Brief + registre des arbitrages + glossaire |
 | 2 | Rédaction (par bloc) | `/redaction` | Brief validé | Chapitres du CdC + lignes du classeur de validation |
 | 3 | Revue (bloc, groupée, globale) | `/revue` | CdC + brief(s), ou B0 + blocs gelés | Rapports A et B + verdict |
 | 4 | Consolidation | `/consolidation` | Carte + B0 + blocs gelés (CdC, classeurs, passations retour) + revue groupée | CdC consolidé + classeur unique |
@@ -51,6 +51,8 @@ Skills appelés par les phases, sans invocation directe : `cdc-machine-regles-co
 Le découpage en blocs organise le travail sans remplacer la structure classique (`structure-cdc.md`) : chaque projet est vérifié sur la structure complète. Les sujets transverses vivent dans le **bloc global B0**, écrit une seule fois (cf. `cdc-machine-regles-communes`) ; chaque bloc ne porte que ce qui est propre à sa zone.
 
 ## Prompt copiable
+
+Ces blocs sont une **feuille de route**, pas une commande groupée : on colle une commande à la fois, dans la session indiquée, quand la phase précédente a livré. Une feuille de route collée d'un coup ne lance que sa première commande ; l'agent propose ensuite la suivante.
 
 Gros projet :
 

@@ -11,7 +11,7 @@ Les skills suivent le format ouvert **Agent Skills** : un dossier par skill, un 
 | **Sous-agent** | Agent lancé avec un contexte vierge, qui rend un rapport | Une nouvelle conversation par sous-agent, en n'y collant que ses entrées |
 | **Stockage durable** | Endroit où les livrables survivent à la session | Un dossier partagé ou un dépôt Git, organisé comme dans `cdc-machine-regles-communes` |
 | **Lancement explicite** | Une phase ne démarre que sur la commande du demandeur ; l'agent propose la suivante dans un bloc copiable | Garde-fou écrit en tête de chaque phase (cf. ci-dessous) |
-| **Lieu d'écriture** | Dossier où vivent les livrables, demandé au demandeur avant le premier livrable | Voir « Lieu d'écriture des livrables » ci-dessous |
+| **Lieu d'écriture** | Dossier où vivent les livrables, demandé au demandeur dans le premier message de la phase s'il n'est pas encore connu | Voir « Lieu d'écriture des livrables » ci-dessous |
 | **Contexte type** | Mémoire ou connaissances de projet lues à chaque cadrage | Un fichier `contexte-type.md` joint en début de session |
 | **Charger un skill** | Faire entrer un autre skill en contexte | Joindre ou coller son `SKILL.md` |
 
@@ -25,7 +25,7 @@ Le champ ne joue que si les skills sont **installés**. Un agent qui lit le dép
 
 ## Lieu d'écriture des livrables
 
-Avant le premier livrable, l'agent demande où écrire, puis note le choix. Recommandations :
+Dès le premier message d'une phase, si le lieu n'est pas déjà connu, l'agent demande où écrire, puis note le choix dans la carte ou le brief. Recommandations :
 
 | Plateforme | Lieu conseillé |
 | --- | --- |

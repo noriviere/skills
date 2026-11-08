@@ -4,7 +4,7 @@ Kit de skills pour écrire des cahiers des charges machine avec un agent IA, con
 
 ## Phases (invoquées par l'utilisateur)
 
-Aucune phase ne se lance seule : l'agent propose la commande suivante à copier, et demande où écrire les documents avant le premier livrable.
+Aucune phase ne se lance seule : l'agent propose la commande suivante à copier, et demande où écrire les documents dès le premier message de la phase s'il ne le sait pas encore.
 
 
 - `cdc-machine-workflow` : mode d'emploi, ordre des phases, prompt copiable (/workflow)

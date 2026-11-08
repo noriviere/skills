@@ -9,7 +9,7 @@ Source unique des règles qui valent dans toutes les phases et toutes les sessio
 
 ## Lancement des phases
 
-- **Une phase ne démarre que sur la commande du demandeur** (`/cadrage`, ou « Applique le skill cdc-machine-cadrage »). La commande est écrite par le demandeur dans la session où la phase tourne ; une demande relayée (autre fil, coordinateur, autre agent) appelle une commande copiable proposée dans cette session. Lire un skill, explorer le dépôt ou finir une phase ne lance rien. La consigne d'un rejeu de test (`tests/README.md`), proposée par la rétrospective et activée par le demandeur, vaut commande pour toutes les phases du rejeu.
+- **Une phase ne démarre que sur la commande du demandeur** (`/cadrage`, ou « Applique le skill cdc-machine-cadrage »). La commande est écrite par le demandeur dans la session où la phase tourne ; une demande relayée (autre fil, coordinateur, autre agent) appelle une commande copiable proposée dans cette session. Lire un skill, explorer le dépôt ou finir une phase ne lance rien. La consigne d'un rejeu de test (`tests/README.md`), proposée par la rétrospective et activée par le demandeur, vaut commande pour les phases qu'elle nomme, et seulement pendant le rejeu : il s'arrête au dernier attendu de la dernière phase nommée.
 - **Proposer, ne pas enchaîner** : à la fin d'une phase, proposer la suivante dans un bloc de code à copier, avec l'entrée à lui donner, puis s'arrêter :
 
 ```
@@ -32,6 +32,7 @@ Entrée : brief-<machine>-v1.md
 - **Bloc global B0** (projet découpé en blocs) : les sujets qui valent pour toute la machine s'écrivent une seule fois, dans B0, en règles numérotées RM-xx. B0 est la référence des blocs ; la consolidation en fait les chapitres machine.
 - **Décision transverse prise en session de bloc** : elle s'écrit dans B0 (nouvelle version) et nulle part ailleurs. Les autres blocs ne sont pas réécrits pour s'aligner ; l'écart est soldé à la consolidation.
 - **Report d'une décision déjà prise** : l'appliquer là où elle manque sans redemander l'accord du demandeur, et le signaler en une ligne. L'accord est demandé pour une décision nouvelle.
+- **Bloc gelé** : un bloc est gelé quand sa passation retour est déposée et que le demandeur l'a validée. Un bloc gelé ne reçoit plus de nouvelle version ; ses corrections vivent dans le CdC consolidé.
 - **Contradiction entre un bloc et B0** : poser la question explicitement au demandeur, avec une recommandation : revoir la règle B0, ou corriger le bloc. Le demandeur décide.
 
 ## Ordre des actions
@@ -41,11 +42,10 @@ Entrée : brief-<machine>-v1.md
 
 ## Stockage et versions
 
-- **Lieu d'écriture demandé** : avant le premier livrable du projet, demander au demandeur où écrire les documents (dossier local partagé avec la plateforme, dossier synchronisé avec un Drive, dépôt Git, bibliothèque du projet) ; ne jamais prendre un chemin par défaut. Noter la réponse dans le contexte type du projet (ou la carte, ou la passation) pour ne plus la redemander, et la reprendre telle quelle dans chaque session de bloc.
+- **Lieu d'écriture demandé** : s'il n'est pas déjà connu (carte, brief, passation), le demander dans le premier message de la phase, avec la première question ou le premier round : où écrire les documents (dossier local partagé avec la plateforme, dossier synchronisé avec un Drive, dépôt Git, bibliothèque du projet) ; ne jamais prendre un chemin par défaut. Noter la réponse dans la carte (projet par blocs) ou en tête du brief (projet en une session), et la reprendre telle quelle dans chaque passation ; la rétrospective peut la reporter au contexte type.
 - **Stockage durable** : les livrables (carte, briefs, CdC, classeur, revues, passations) vivent dans le stockage durable du projet (dossier partagé, dépôt Git, bibliothèque de la plateforme), jamais dans un espace de session qui disparaît. Structure : un dossier par machine, un sous-dossier par bloc (B0 compris), `reponses/` pour les réponses du demandeur, `archives/` pour les versions remplacées.
-- **Réponses du demandeur** : chaque round de questions, quelle que soit la phase, s'écrit dès les réponses reçues, avant tout livrable qui en dépend, dans un fichier jamais modifié `reponses/reponses-<bloc>-<phase>-r<n>.md`. Si le lieu d'écriture n'est pas encore connu, le fichier est déposé dès qu'il l'est, avant le premier livrable.
-  - `<bloc>` : le bloc de la session ; `b0` pour la session maîtresse et la consolidation. `<phase>` : la phase, suivie de son rang si elle est refaite (`revue2`).
-  - Une ligne par question, annonces « tranché au passage » et validations de livrable comprises : identifiant unique `<BLOC>-<PHASE>-<Qn>`, phase en code court (CART, CAD, REV, CONSO) suivi de son rang (ex. `B3-REV2-Q19`, `B0-CART-Q3`), avec `n` continu sur tous les rounds de la phase ; question ; recommandation ; réponse mot pour mot (texte du demandeur tel qu'écrit, « sans réponse » sinon) ; lecture de l'agent ; destination prévue (livrable et section).
+- **Réponses du demandeur** : chaque round de questions, quelle que soit la phase, s'écrit dès les réponses reçues, avant tout livrable qui en dépend, dans un fichier jamais modifié `reponses/reponses-<bloc>-<phase>-r<n>.md`.   - `<bloc>` : le bloc de la session ; `b0` pour la session maîtresse et la consolidation. `<phase>` : la phase, suivie de son rang si elle est refaite (`revue2`).
+  - Une ligne par question, annonces « tranché au passage » et validations de livrable comprises : identifiant unique `<BLOC>-<PHASE>-<Qn>`, phase en code court (CART, CAD, RED, REV, CONSO, RETRO, PASS ; toute phase qui pose une question a son code) suivi de son rang (ex. `B3-REV2-Q19`, `B0-CART-Q3`), avec `n` continu sur tous les rounds de la phase ; question ; recommandation ; réponse mot pour mot (texte du demandeur tel qu'écrit, « sans réponse » sinon) ; lecture de l'agent ; destination prévue (livrable et section).
   - Carte, B0, briefs, CdC et registre citent l'identifiant comme source : c'est ce renvoi qui fait foi sur l'endroit réellement appliqué.
 - **Hygiène des versions** : chaque livrable porte un n° de version dans son nom (`-v2`) ; la version remplacée part en `archives/` au moment du remplacement ; toute passation ou revue nomme la version qui fait foi.
 
