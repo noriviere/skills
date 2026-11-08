@@ -23,9 +23,9 @@ Un arbitrage entre au registre seulement si les **3 conditions** sont réunies :
 2. **Surprenant sans contexte** : un lecteur futur se demandera « pourquoi ça ? »
 3. **Vrai arbitrage** : il y avait des alternatives réelles
 
-Sinon le choix reste dans le brief, sans entrée au registre (le registre se dilue vite).
+Sinon le choix reste dans le brief (ou la carte, ou B0) avec l'identifiant de sa réponse, sans entrée au registre (le registre se dilue vite).
 
-Format d'une entrée : `ARB-xxx` | titre | contexte | options envisagées | décision | raison | date | décideur.
+Format d'une entrée : `ARB-xxx` | titre | contexte | options envisagées | décision | raison | date | décideur | source (identifiant de réponse).
 
 ## Où ils vivent
 

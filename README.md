@@ -12,6 +12,7 @@ Aucune phase ne se lance seule : l'agent propose la commande suivante à copier,
 - `cdc-machine-cadrage` : interrogatoire du besoin et brief (/cadrage)
 - `cdc-machine-redaction` : rédaction du CdC et du classeur de validation (/redaction)
 - `cdc-machine-revue` : revue à deux relecteurs isolés et verdict (/revue)
+- `cdc-machine-consolidation` : CdC unique à partir du bloc global B0 et des blocs gelés (/consolidation)
 - `cdc-machine-retrospective` : rétrospective et itération des skills (/retrospective)
 - `cdc-machine-passation` : frontière de session, document de passation (/passation)
 - `cdc-machine-reception` : guide de réception pas-à-pas sur site (/reception)

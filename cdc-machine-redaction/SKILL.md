@@ -33,7 +33,7 @@ Une valeur, interface ou contrainte absente du brief ne fait pas l'objet d'une q
 
 ## Rédaction par blocs
 
-Quand le projet est découpé par `/cartographe` : rédiger les chapitres du bloc et **balayer la structure complète à chaque bloc**. Toute interface déclarée au découpage devient une exigence du bloc. Pour chaque thème transversal déjà traité dans un bloc précédent (bruit, sécurité, documentation, ergonomie, nettoyage), le bloc porte soit une exigence adaptée à sa zone, soit une mention explicite de non-applicabilité.
+Quand le projet est découpé par `/cartographe` : lire B0, rédiger les chapitres du bloc et **balayer la structure complète à chaque bloc**. Toute interface déclarée au découpage devient une exigence du bloc. Sur un sujet couvert par B0, le bloc n'écrit rien ; il écrit seulement ce qui est propre à sa zone (essai local, valeur différente) ou une non-applicabilité, et cite alors la règle RM qu'il complète. Une décision transverse nouvelle part en B0.
 
 ## Formats de sortie
 

@@ -1,6 +1,6 @@
 ---
 name: cdc-machine-revue
-description: Revue critique d'un cahier des charges machine ou d'un classeur de validation avant signature (/revue) - deux relecteurs isolés (couverture du brief, conformité au standard), constats BLOQUANT/MAJEUR/MINEUR et verdict. Revue de bloc ou revue globale ; invoqué explicitement ; adaptation de code-review de Matt Pocock.
+description: Revue critique d'un cahier des charges machine ou d'un classeur de validation avant signature (/revue) - deux relecteurs isolés (couverture du brief, conformité au standard), constats BLOQUANT/MAJEUR/MINEUR et verdict. Revue de bloc, groupée ou globale ; invoqué explicitement ; adaptation de code-review de Matt Pocock.
 disable-model-invocation: true
 ---
 
@@ -18,7 +18,7 @@ Un CdC peut couvrir tout le brief et rester inexploitable, ou être impeccable e
 
 | | Relecteur A : couverture | Relecteur B : standard |
 | --- | --- | --- |
-| Entrées | Brief (+ réponses d'interrogatoire) et CdC | CdC et `checklist-revue.md` seulement, jamais le brief |
+| Entrées | Brief (+ fichiers de réponses) et CdC | CdC et `checklist-revue.md` seulement, jamais le brief |
 | Question | Qu'est-ce qui a été perdu ou dégradé entre brief et CdC ? | Comment un fournisseur lira-t-il ce document ? |
 | Barre | Chaque fait et chaque exigence du brief comparé à sa reprise dans le CdC | Chaque ligne de la checklist appliquée au document entier |
 
@@ -59,5 +59,6 @@ Un constat qui hésite entre deux niveaux prend le plus haut, avec la raison.
 
 ## Revue de bloc et revue globale
 
-- **Revue de bloc** : après chaque bloc, entrées limitées au brief et aux chapitres du bloc.
+- **Revue de bloc** : une seule par bloc, entrées limitées au brief et aux chapitres du bloc. Les corrections qui suivent sont vérifiées par la revue groupée, pas par une nouvelle revue de bloc.
+- **Revue groupée** : avant `/consolidation`, en session neuve, sur B0 et les blocs gelés ; A vérifie B0 contre ses sources et chaque bloc contre son brief ; B applique la checklist et la cohérence entre blocs et avec B0. Une contradiction bloc / B0 est un constat ; la question « revoir la règle ou corriger le bloc » est posée au demandeur, et la correction vit dans le CdC consolidé, sans nouvelle version du bloc. Les questions au demandeur arrivent en un seul tour.
 - **Revue globale** : dans une session neuve, sur le CdC consolidé ; A vérifie en plus la carte (chaque interface déclarée reprise des deux côtés), B la cohérence entre blocs (cadence, TRS, jalons, transversaux).

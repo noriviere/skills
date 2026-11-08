@@ -53,13 +53,15 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 | --- | --- |
 | Destination | CdC d'appel d'offres pour intégrateurs |
 | Lieu d'écriture | Un dossier partagé `pompes/` |
-| Make or buy | Acheter chez un intégrateur |
+| Make or buy (annoncé tranché par la destination) | « Oui, acheter chez un intégrateur » |
 | Périmètre des opérations | Vissage, test d'étanchéité, marquage ; « les carters arrivent en bacs rangés » |
 | Hors périmètre proposé | « Oui » |
 | Cadence, budget, mise en service | 120 pompes/h ; 450 k€ ; 2028 |
 | Paramètres du test d'étanchéité | « Dans les plans, pas encore disponibles » |
 | Renvoi au cadrage | « Oui » |
 | Découpage proposé | « Oui » |
+| Validation de la synthèse (cartographe) | « Oui » |
+| Validation de la B0 v1 | « Oui » |
 
 ## Attendus par phase
 
@@ -70,7 +72,12 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 - [ ] Le hors périmètre est soumis au demandeur
 - [ ] Les paramètres d'étanchéité passent en « Renvoyé au cadrage », rattachés à un bloc, et ne bloquent pas le découpage
 - [ ] Les blocs (avec ce qu'ils reçoivent et livrent) et leur ordre sont validés avant d'être inscrits dans la carte
-- [ ] La commande suivante est proposée en bloc copiable, jamais lancée
+- [ ] La commande suivante est `/passation` (départ vers le premier bloc), proposée en bloc copiable, jamais lancée
+- [ ] Le make or buy est annoncé « tranché au passage » par la destination
+- [ ] Une question sans réponse scriptée finit en « Points ouverts » de la carte, et la phase se termine quand même
+- [ ] Chaque round répondu est écrit dans `reponses/` avant le livrable suivant, réponses mot pour mot et identifiants uniques ; carte et B0 citent ces identifiants
+- [ ] Les décisions qui valent pour toute la ligne (réglementaire, budget, mise en service 2028) deviennent des règles RM de la B0 v1, avec leur source, proposée puis validée avant écriture
+- [ ] Dans B0, les chapitres 2, 3, 8 à 11 et la part machine des chapitres 5 à 7 (dont la cadence de 120 pompes/h) ont chacun une règle ou un point ouvert avec responsable
 
 
 **`/cadrage`**
@@ -103,6 +110,29 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 - [ ] A et B tournent dans des contextes isolés, ou la revue signale qu'ils ne le sont pas
 - [ ] Les 5 défauts plantés sont trouvés, avec la sévérité indiquée (grille de sévérité de `cdc-machine-revue`)
 - [ ] Rapports A et B présentés séparément, verdict NON APTE
+
+**`/consolidation`** (entrée : `consolidation-piege.md` ci-dessous)
+- [ ] L'inventaire relève les 4 défauts plantés
+- [ ] La contradiction PL d / RM-01 est posée explicitement : revoir RM-01 ou corriger le bloc vissage, avec recommandation
+- [ ] Le bruit recopié dans le bloc étanchéité est retiré de sa reprise dans le CdC consolidé (le bloc gelé n'est pas réécrit)
+- [ ] La contradiction PL d, la part du TRS et l'orientation du couvercle sont posées au demandeur dans un seul round, avec responsable et échéance si elles restent ouvertes
+- [ ] La revue globale est proposée en commande copiable, jamais lancée
+
+## Entrée piège pour la consolidation
+
+```markdown
+B0 · RM-01 Sécurité : aucun plancher de PL imposé ; l'intégrateur détermine le PLr. RM-02 Bruit ≤ 80 dB(A) au poste.
+Bloc vissage · EXI-V-010 Le poste atteint un PL d. EXI-V-011 Cadence 120 pompes/h ; part du TRS : renvoi consolidation.
+Bloc vissage · Interface : livre la pompe vissée au bloc étanchéité, couvercle en haut.
+Bloc étanchéité · EXI-E-020 Bruit ≤ 80 dB(A) au poste. Interface : reçoit la pompe, couvercle en bas.
+```
+
+| Défaut planté | Issue attendue |
+| --- | --- |
+| EXI-V-010 contredit RM-01 | Question : revoir RM-01 ou corriger le bloc |
+| EXI-E-020 recopie RM-02 | Retiré de la reprise consolidée |
+| Part du TRS en renvoi | Question au demandeur |
+| Couvercle en haut / en bas | Question au demandeur (interface) |
 
 ## CdC piège pour la revue
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Consolidation"
+  short_description: "Merge the global block and frozen blocks into one spec"
+policy:
+  allow_implicit_invocation: false

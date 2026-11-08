@@ -16,7 +16,7 @@ Compacter l'état d'un projet CdC machine en un document de passation, pour repr
 
 1. **Phase en cours** : cartographie / cadrage / rédaction / revue / rétrospective, et où on en est dedans
 2. **Bloc concerné** (si workflow par blocs) : quel bloc, ses interfaces déclarées, les blocs voisins
-3. **Décisions actées** : renvoyer au registre des arbitrages, ne pas les recopier
+3. **Décisions actées** : renvoyer au registre des arbitrages et aux fichiers de `reponses/` par leurs identifiants, ne pas les recopier
 4. **Livrables existants** : brief, CdC, classeur de validation, avec leur statut (draft, relu, signé) et **la version qui fait foi** de chacun ; toute passation nomme la version qui fait foi, le flou de version est un défaut
 5. **Modifications de skills validées en session** : chaque skill et fichier modifié, l'essence du changement, et l'état du push sur le dépôt GitLab du kit (fait ou en attente) ; une passation retour muette sur ce point est un défaut de frontière, les modifications non poussées se perdent avec la session
 6. **Points ouverts** : liste avec responsable et impact, telle quelle depuis le brief ou la dernière revue

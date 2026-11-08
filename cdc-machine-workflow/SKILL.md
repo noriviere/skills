@@ -16,9 +16,9 @@ Les règles valables partout sont dans `cdc-machine-regles-communes` : chaque ph
 
 Un CdC réel complet déborde la **fenêtre efficace** d'une session (celle où le modèle tient brief, CdC et rapports en tête à la fois) ; au-delà, la qualité baisse sans prévenir. D'où :
 
-- **Session maîtresse** : `/cartographe`, consolidation, coordination
-- **Une session par bloc** : `/cadrage` → `/redaction` → `/revue` du bloc, ouverte par une passation de la maîtresse, refermée par une passation retour
-- **Revue globale en session neuve** : contexte vierge, yeux neufs pour la cohérence entre blocs
+- **Session maîtresse** : `/cartographe`, bloc global B0, `/consolidation`, coordination
+- **Une session par bloc** : `/cadrage` → `/redaction` → `/revue` du bloc (une seule revue par bloc), ouverte par une passation de la maîtresse, refermée par une passation retour
+- **Revues groupée et globale en session neuve** : la revue groupée relit B0 et les blocs gelés avant la consolidation, la revue globale relit le CdC consolidé ; contexte vierge, yeux neufs pour la cohérence entre blocs
 
 Un petit projet peut tenir en une seule session ; si le projet semble déborder, le dire et proposer le découpage.
 
@@ -29,8 +29,9 @@ Un petit projet peut tenir en une seule session ; si le projet semble déborder,
 | 0 | Cartographie et découpage | `/cartographe` | Besoin brut + contexte type | Carte des décisions + blocs avec interfaces |
 | 1 | Cadrage (par bloc) | `/cadrage` | Bloc + contexte type | Brief + registre des arbitrages + glossaire |
 | 2 | Rédaction (par bloc) | `/redaction` | Brief validé | Chapitres du CdC + lignes du classeur de validation |
-| 3 | Revue (bloc puis globale) | `/revue` | CdC + brief(s) | Rapports A et B + verdict |
-| 4 | Rétrospective | `/retrospective` | Le run | Rétro projet + itérations des skills |
+| 3 | Revue (bloc, groupée, globale) | `/revue` | CdC + brief(s), ou B0 + blocs gelés | Rapports A et B + verdict |
+| 4 | Consolidation | `/consolidation` | Carte + B0 + blocs gelés (CdC, classeurs, passations retour) + revue groupée | CdC consolidé + classeur unique |
+| 5 | Rétrospective | `/retrospective` | Le run | Rétro projet + itérations des skills |
 
 Chaque phase se lance par la commande du demandeur, quand la précédente a produit son livrable validé ; l'agent propose la commande suivante à copier, il ne la lance jamais. Si le demandeur saute une étape, le signaler et demander confirmation ; si une étape semble inutile, le dire, c'est le demandeur qui décide. La revue précède toujours la signature. La rétrospective est déclenchée par l'utilisateur seul.
 
@@ -47,7 +48,7 @@ Skills appelés par les phases, sans invocation directe : `cdc-machine-regles-co
 
 ## Filet de sécurité
 
-Le découpage en blocs organise le travail sans remplacer la structure classique (`structure-cdc.md`) : chaque projet est vérifié sur la structure complète. Les chapitres transversaux (sécurité, réglementaire, documentation, jalons) appartiennent à chaque bloc et à la consolidation.
+Le découpage en blocs organise le travail sans remplacer la structure classique (`structure-cdc.md`) : chaque projet est vérifié sur la structure complète. Les sujets transverses vivent dans le **bloc global B0**, écrit une seule fois (cf. `cdc-machine-regles-communes`) ; chaque bloc ne porte que ce qui est propre à sa zone.
 
 ## Prompt copiable
 
@@ -62,6 +63,12 @@ Puis, pour chaque bloc (une session dédiée, ouverte par /passation) :
 /cadrage
 /redaction
 /revue
+
+Puis, dans une session neuve :
+/revue (groupée : B0 + blocs gelés)
+
+Dans la session maîtresse :
+/consolidation
 
 Enfin, dans une session neuve :
 /revue (globale)
