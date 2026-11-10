@@ -1,0 +1,5 @@
+interface:
+  display_name: "CdC machine"
+  short_description: "Load a phase of the machine spec kit at the stable tag"
+policy:
+  allow_implicit_invocation: false

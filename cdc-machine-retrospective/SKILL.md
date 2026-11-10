@@ -42,7 +42,7 @@ Quand elle tourne, la rétro itère deux choses : les **skills** (le réutilisab
      - **Vérifier le critère de complétion** : chaque étape modifiée se termine sur un critère vérifiable et exhaustif ("chaque exigence a un jalon", pas "matrice traitée")
      - **Consolider les mots-guides** : un concept qui revient en plusieurs phrases devient un mot unique déjà présent dans le prétraining (frontière, brouillard, balayage, filet de sécurité) ; une signification vit à un seul endroit (source de vérité unique)
 5. **Proposer, jamais imposer** : formuler chaque changement comme une proposition (avant/après ou description), faire valider par l'utilisateur, puis appliquer en suivant `redaction-pour-agents`.
-6. **Inventaire des push en attente** : les modifications de skills ne persistent que poussées sur le dépôt GitLab du kit ; la rétro se termine par l'inventaire des modifications non poussées (celles de la session ET celles héritées des sessions de bloc, souvent perdues si elles n'ont pas franchi la passation) et propose le push.
+6. **Inventaire des push en attente** : les modifications de skills ne persistent que poussées sur le dépôt GitLab du kit ; la rétro se termine par l'inventaire des modifications non poussées (celles de la session ET celles héritées des sessions de bloc, souvent perdues si elles n'ont pas franchi la passation) et propose le push, avec le nouveau numéro de `VERSION`. L'étiquette `stable` ne se déplace qu'après un rejeu réussi, sur accord du demandeur.
 7. **Produire le rétro du projet** : Markdown court (ce qui a marché, ce qui a raté, décisions, enseignements), déposé dans le dossier projet durable, ou dans le contexte type si l'utilisateur le demande.
 
 ## Règles

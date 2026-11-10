@@ -37,6 +37,10 @@ Dès le premier message d'une phase, si le lieu n'est pas déjà connu, l'agent 
 
 **Stockage sans réécriture** (connecteur, par exemple Google Drive, qui crée des fichiers sans pouvoir modifier leur contenu) : écrire une nouvelle version par round validé, pas par modification, et déplacer la précédente dans `archives/` au même moment.
 
+## Installer le chargeur seul
+
+Au lieu d'installer chaque skill, installer seulement `cdc` : il lit le reste du kit sur le dépôt, à l'étiquette `stable`. Il lui faut un accès réseau à gitlab.com à chaque lancement. Les phases se lancent alors par `/cdc <phase>`, et aucun skill partagé n'est installé.
+
 ## Par plateforme
 
 | Plateforme | Installer | Questions à choix | Sous-agents | Stockage durable |

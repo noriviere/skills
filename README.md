@@ -27,6 +27,10 @@ Aucune phase ne se lance seule : l'agent propose la commande suivante à copier,
 - `cdc-machine-recherche` : établir un fait sourcé (/recherche)
 - `redaction-pour-agents` : comment écrire et modifier ces skills (writing-for-agents)
 
+## Chargeur et version
+
+`cdc` est le chargeur : installé seul, il lit la phase demandée (`/cdc cadrage`) dans ce dépôt, à l'étiquette `stable`, et annonce la version lue. `VERSION` porte le numéro du kit (`année.mois.jour-rang`), mis à jour à chaque push. L'étiquette `stable` se déplace sur un commit après un rejeu de test réussi.
+
 ## Tester une modification
 
 [tests/README.md](tests/README.md) contient un cas de référence rejouable (poste de vissage) avec les attendus de chaque phase. Le rejouer avant de pousser une modification de skill.
