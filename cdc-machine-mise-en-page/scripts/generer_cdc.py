@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """Génère le CdC mis en page (.docx) depuis la source Markdown qui fait foi.
 Usage : python3 generer_cdc.py cdc.md glossaire.md synoptique.png frise.png sortie.docx [charte.md]
+Un glossaire ou une image absents se notent « - ».
 Le fond ne se corrige jamais ici : on corrige le .md et on relance.
 charte.md : lignes « clé : valeur » (societe, reference, contact, logo, accent, police,
-sous_titre, confidentialite). Clé absente = valeur par défaut ou « à compléter »."""
+sous_titre, confidentialite, legende_synoptique, legende_frise). Clé absente = valeur par défaut ou « à compléter »."""
 import re, sys
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor, Emu
@@ -22,8 +23,10 @@ if len(sys.argv) > 6:
 ACCENT = CH.get('accent', '1F4E79').lstrip('#'); ACCENT_CLAIR = 'EAF1F8'; GRIS = '4A5560'; AMBRE = 'B07A1A'; AMBRE_CLAIR = 'FCF3E3'
 POLICE = CH.get('police', 'Calibri')
 CHAMP = '[à compléter]'
-JALONS = ('Offre', 'ET', 'FAB', 'FAT', 'SAT', 'RD')
-CRIT = re.compile(r'^- \*\*(%s)\*\* \(([^)]+)\) : (.*)$' % '|'.join(JALONS))
+# critère de jalon : « - **<code>** (<méthode>) : <critère> », quel que soit le code du jalon
+CRIT = re.compile(r'^- \*\*([^*]+)\*\* \(([^)]+)\) : (.*)$')
+EXI_H = re.compile(r'^(EXI-[\w-]+)\s*(?:[·:–-]\s*)?(.*)$')
+ABSENT = ('-', '')
 
 doc = Document()
 st = doc.styles
@@ -172,7 +175,7 @@ p = doc.add_paragraph(); r = p.add_run('CAHIER DES CHARGES'); r.font.size = Pt(1
 r.font.color.rgb = RGBColor.from_string(AMBRE); p.paragraph_format.space_after = Pt(6)
 p = doc.add_paragraph(); r = p.add_run(titre.split('·', 1)[1].strip() if '·' in titre else titre)
 r.font.size = Pt(28); r.bold = True; r.font.color.rgb = RGBColor.from_string(ACCENT)
-p = doc.add_paragraph(); r = p.add_run(CH.get('sous_titre', 'Consultation des intégrateurs · appel d\'offres')); r.font.size = Pt(14); r.font.color.rgb = RGBColor.from_string(GRIS)
+p = doc.add_paragraph(); r = p.add_run(CH.get('sous_titre', '')); r.font.size = Pt(14); r.font.color.rgb = RGBColor.from_string(GRIS)
 p.paragraph_format.space_after = Pt(36)
 t = doc.add_table(rows=0, cols=2); borders_tbl(t, color=ACCENT, sz=6, inside=False); cell_margins(t, 80, 80, 140, 140)
 for k, v in (('Émetteur', CH.get('societe', '[Société à compléter]')), ('Référence', CH.get('reference', CHAMP)), ('Version', version),
@@ -187,7 +190,7 @@ p = doc.add_paragraph()
 if CH.get('logo'): p.add_run().add_picture(CH['logo'], height=Cm(2))
 else: r = p.add_run('[Logo]'); r.font.color.rgb = RGBColor.from_string('A0A8B0'); r.font.size = Pt(11)
 p = doc.add_paragraph()
-r = p.add_run(CH.get('confidentialite', 'Document confidentiel, remis aux seuls intégrateurs consultés. Il ne peut être reproduit ni communiqué à des tiers sans accord écrit de l\'émetteur.'))
+r = p.add_run(CH.get('confidentialite', 'Document confidentiel, remis à ses seuls destinataires. Il ne peut être reproduit ni communiqué à des tiers sans accord écrit de l\'émetteur.'))
 r.font.size = Pt(8.5); r.italic = True; r.font.color.rgb = RGBColor.from_string(GRIS)
 
 # section principale : en-tête et pied
@@ -214,7 +217,8 @@ p = doc.add_paragraph(); r = p.add_run('Sommaire'); r.bold = True; r.font.size =
 p = doc.add_paragraph(); field(p, 'TOC \\o "1-2" \\h \\z \\u', placeholder='(sommaire : mettre à jour les champs)')
 doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 doc.add_paragraph('Fiche du document', style='Heading 1')
-md_table([l for l in lines[1:i] if l.startswith('|')], widths=[1, 4], first_col_bold=True, header=False)
+_fiche = [l for l in lines[1:i] if l.startswith('|')]
+if _fiche: md_table(_fiche, widths=[1, 4], first_col_bold=True, header=False)
 
 # ---------------------------------------------------------------- corps
 exigences = []  # (id, titre, bookmark)
@@ -264,6 +268,7 @@ def flush_exi(ex):
         set_widths(t, [Cm(1.5), Cm(2.2), LARG - Cm(3.7)])
     doc.add_paragraph().paragraph_format.space_after = Pt(6)
 
+_syn = [False]
 def render_block(block):
     k = 0
     while k < len(block):
@@ -274,10 +279,16 @@ def render_block(block):
             while k < len(block) and block[k].startswith('|'): rows.append(block[k]); k += 1
             md_table(rows); continue
         if l.startswith('```'):
+            k += 1; code = []
+            while k < len(block) and not block[k].startswith('```'): code.append(block[k]); k += 1
             k += 1
-            while k < len(block) and not block[k].startswith('```'): k += 1
-            k += 1
-            image(SYN, 17, 'Figure 1 · Synoptique des fonctions B1 à B5 et de leurs échanges'); continue
+            if SYN not in ABSENT and not _syn[0]:
+                _syn[0] = True
+                image(SYN, 17, CH.get('legende_synoptique', 'Figure 1 · Synoptique des fonctions et de leurs échanges'))
+            else:
+                for c in code:
+                    p = doc.add_paragraph(); r = p.add_run(c); r.font.name = 'Consolas'; r.font.size = Pt(8.5); p.paragraph_format.space_after = Pt(0)
+            continue
         if l.startswith('- '):
             p = doc.add_paragraph(style='List Bullet'); inline(p, l[2:])
         elif l.startswith('  - '):
@@ -294,35 +305,36 @@ def flush_buf():
     global buf
     render_block(buf); buf = []
 for l in lines[i:]:
-    if l.startswith('#### '):
+    mexi = EXI_H.match(re.sub(r'^#{2,6}\s+', '', l)) if re.match(r'^#{2,6}\s+EXI-', l) else None
+    if mexi:
         if cur: flush_exi(cur)
         else: flush_buf()
-        h = l[5:].strip(); choix = None
+        hid, h = mexi.group(1), mexi.group(2).strip(); choix = None
         m = CHOIX.search(h)
-        if m: choix = m.group(1); h = h[:m.start()]
-        hid, ht = [x.strip() for x in h.split('·', 1)]
-        cur = (hid, ht, choix, []); continue
+        if m: choix = m.group(1); h = h[:m.start()].strip()
+        cur = (hid, h, choix, []); continue
     if l.startswith('#'):
         if cur: flush_exi(cur); cur = None
         else: flush_buf()
         lvl = len(l) - len(l.lstrip('#'))
         txt = l.lstrip('#').strip()
-        if lvl == 2 and not txt.startswith('Comment lire') and txt[0].isdigit() and txt[0] != '1':
+        if lvl == 2 and txt[:1].isdigit() and not txt.startswith('1.') and not txt.startswith('1 '):
             doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
         doc.add_paragraph(txt, style='Heading %d' % min(lvl - 1, 3) if lvl > 1 else 'Heading 1')
-        if txt.startswith('2. '):  # frise des jalons en tête du chapitre 2 (contexte projet)
-            image(FRI, 17, 'Figure 2 · Jalons du projet (EXI-M-14)')
+        if lvl == 2 and txt.startswith('2. ') and FRI not in ABSENT:  # frise des jalons en tête du chapitre 2 (contexte projet)
+            image(FRI, 17, CH.get('legende_frise', 'Figure 2 · Jalons du projet'))
         continue
     (cur[3] if cur else buf).append(l)
 if cur: flush_exi(cur)
 else: flush_buf()
 
 # ---------------------------------------------------------------- annexe A5 glossaire
-gl = open(GLO, encoding='utf-8').read().split('\n')
-doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
-doc.add_paragraph('Annexe A5 · Glossaire', style='Heading 1')
+gl = open(GLO, encoding='utf-8').read().split('\n') if GLO not in ABSENT else []
+if gl:
+    doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+    doc.add_paragraph('Annexe A5 · Glossaire', style='Heading 1')
 k = 0
-while k < len(gl) and not gl[k].startswith('>'): k += 1
+while k < len(gl) and not (gl[k].startswith('>') or gl[k].startswith('|')): k += 1
 rows = []
 for l in gl[k:]:
     if l.startswith('>'):
@@ -336,8 +348,14 @@ if rows: md_table(rows, widths=[1.3, 4, 1.6], first_col_bold=True)
 # ---------------------------------------------------------------- index des exigences
 doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 doc.add_paragraph('Index des exigences', style='Heading 1')
+# tri : préfixes dans leur ordre d'apparition dans le CdC, puis numéro croissant
+_pref = []
 def cle(e):
-    m = re.match(r'EXI-(M|B1|B2|B3|B4B5)-(\d+)', e[0]); return (['M', 'B1', 'B2', 'B3', 'B4B5'].index(m.group(1)), int(m.group(2)))
+    m = re.match(r'EXI-(?:(.*)-)?(\d+)\D*$', e[0])
+    p, n = (m.group(1) or '', int(m.group(2))) if m else (e[0], 0)
+    if p not in _pref: _pref.append(p)
+    return (_pref.index(p), n, e[0])
+for _e in exigences: cle(_e)
 ex = sorted(exigences, key=cle)
 t = doc.add_table(rows=1, cols=3); borders_tbl(t); cell_margins(t, 25, 25, 80, 80)
 for j, h in enumerate(('Exigence', 'Titre', 'Page')):

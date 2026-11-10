@@ -29,15 +29,15 @@ Ces choix s'appliquent sans être redemandés :
 - Étiquette « Choix imposé » sur les exigences marquées *(choix assumé : …)* dans le titre.
 - Synoptique des fonctions redessiné (§1.1) et frise des jalons en tête du chapitre 2.
 - Sommaire automatique et index des exigences en fin de document.
-- Glossaire intégré en fin de PDF ; classeur en `.xlsx` séparé, avec en-têtes aux couleurs, liste déroulante du statut, **couleur par statut**, volets figés, impression A4 paysage.
+- Glossaire intégré en fin de PDF ; classeur en `.xlsx` séparé, avec en-têtes aux couleurs, liste déroulante du statut (colonne repérée par son en-tête « Statut »), **couleur par statut**, volets figés, impression A4 paysage.
 
-`charte-<projet>.md` porte ce qui change d'un projet à l'autre, en lignes `clé : valeur` : `societe`, `reference`, `contact`, `logo` (chemin d'image), `accent` (couleur hex), `police`, `sous_titre`, `confidentialite`. Une valeur entre crochets ou absente reste « à compléter » sur la garde.
+`charte-<projet>.md` porte ce qui change d'un projet à l'autre, en lignes `clé : valeur` : `societe`, `reference`, `contact`, `logo` (chemin d'image), `accent` (couleur hex), `police`, `sous_titre`, `confidentialite`, `legende_synoptique`, `legende_frise`. Une valeur entre crochets ou absente reste « à compléter » sur la garde.
 
 ## Processus
 
 1. **Identité et écarts** : en un seul round, demander les champs de charte manquants, le dossier d'envoi s'il n'est pas connu, et « un écart à la charte par défaut ? ». Le demandeur peut laisser les champs « à compléter ». Fait quand la charte du projet est écrite.
 2. **Schémas** : dessiner le synoptique en SVG d'après le tableau des fonctions du §1.1 du CdC (une boîte par fonction, une flèche par échange, les mots du CdC), et la frise d'après l'exigence des jalons (modèle `modeles/frise-jalons.svg`). L'exigence se repère par son **contenu**, pas par son numéro ni son titre : celle qui fixe les jalons et leurs délais (signature, SAT, RD), puis la ligne « Jalons de vérification » de la fiche du document. Si aucune ne donne les délais, la frise ne porte que la suite des jalons, sans durée, et la maquette le signale. Aucune durée n'est inventée. Convertir en PNG (Playwright, échelle 3).
-3. **Générer** :
+3. **Générer** (les scripts lisent le gabarit d'exigence de `structure-cdc.md`, quels que soient les identifiants `EXI-…` et les codes de jalon ; un glossaire ou un schéma absent se note `-`) :
    ```
    python3 scripts/generer_cdc.py cdc.md glossaire.md synoptique.png frise.png CdC-<machine>-vN.docx charte-<projet>.md
    python3 scripts/export_pdf.py $PWD/CdC-<machine>-vN.docx $PWD/CdC-<machine>-vN.pdf

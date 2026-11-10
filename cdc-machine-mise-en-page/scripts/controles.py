@@ -13,20 +13,24 @@ res = []
 def ctl(nom, ok, detail=''):
     res.append(ok); print(('OK     ' if ok else 'ÉCHEC  ') + nom + (' : ' + detail if detail else ''))
 
-ids = re.findall(r'^#### (EXI-[\w-]+)', src, re.M)
-crit = len(re.findall(r'^- \*\*(Offre|ET|FAB|FAT|SAT|RD)\*\* \(', src, re.M))
+ids, crit, dans = [], 0, False
+for l in src.split('\n'):
+    m = re.match(r'^#{2,6}\s+(EXI-[\w-]+)', l)
+    if m: ids.append(m.group(1)); dans = True
+    elif l.startswith('#'): dans = False
+    elif dans and re.match(r'^- \*\*[^*]+\*\* \([^)]+\) : ', l): crit += 1
 d = Document(DOCX)
 rows = sum(len(t.rows) - 1 for t in d.tables if len(t.columns) == 3 and t.cell(0, 0).text == 'Jalon')
 manq = [i for i in ids if not any(re.search(r'^' + re.escape(i) + r'\s', t, re.M) for t in T)]
 ctl('exigences présentes', not manq, '%d dans la source%s' % (len(ids), (', absentes : ' + ', '.join(manq)) if manq else ''))
 ctl('critères', rows == crit, 'source %d, document %d' % (crit, rows))
 
-toc = re.findall(r'^(.+?)\.{3,}\s*(\d+)$', T[1], re.M)
+toc = re.findall(r'^(.+?)(?:\.{3,}|\t|\s{2,})\s*(\d+)$', T[1], re.M)
 bad = [h for h, p in toc if not any(l.strip() == h.strip() for l in T[int(p) - 1].split('\n'))]
 ctl('sommaire', toc and not bad, '%d entrées%s' % (len(toc), (', fausses : ' + '; '.join(bad)) if bad else ''))
 
 ix = [k for k, t in enumerate(T) if 'Index des exigences' in t.split('\n')[1:3]]
-ent = re.findall(r'^(EXI-[A-Z0-9]+-\d+) (.+?) (\d+)$', '\n'.join(T[ix[-1]:]), re.M) if ix else []
+ent = re.findall(r'^(EXI-[\w-]+) (.+?) (\d+)$', '\n'.join(T[ix[-1]:]), re.M) if ix else []
 bad = [i for i, _, p in ent if not re.search(r'^' + re.escape(i) + r'\s', T[int(p) - 1], re.M)]
 ctl('index', len(ent) == len(ids) and not bad, '%d entrées%s' % (len(ent), (', fausses : ' + ', '.join(bad)) if bad else ''))
 

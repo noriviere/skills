@@ -15,7 +15,9 @@ STATUTS = {  # texte, fond, police
     'Conforme': ('D9EFDF', '1E6B34'),
     'Non conforme': ('F8D7D5', '9B2C22'),
     'Réserve': ('FCEBC9', '8A5A0B'),
+    'N.A.': ('F4F6F8', '7A8490'),
 }
+LARGEURS = {'id': 13, 'exigence': 30, 'critère': 60, 'critere': 60, 'méthode': 20, 'methode': 20, 'statut': 14, 'commentaire': 30, 'date': 12, 'vérifié': 18, 'verifie': 18, 'jalon': 10}
 F = 'Calibri'
 fin = Side(style='thin', color='C9D3DD')
 bord = Border(left=fin, right=fin, top=fin, bottom=fin)
@@ -57,32 +59,38 @@ for ws in wb.worksheets:
         ws.print_title_rows = '13:13'
         continue
 
-    n = ws.max_row
+    n, nc = ws.max_row, ws.max_column
+    from openpyxl.utils import get_column_letter as L
+    tetes = [str(c.value or '').strip() for c in ws[1]]
+    # la colonne du statut se repère par son en-tête, où qu'elle soit
+    st_col = next((k + 1 for k, h in enumerate(tetes) if h.lower().startswith('statut')), None)
     for c in ws[1]:
         c.font = Font(name=F, bold=True, color='FFFFFF', size=10); c.fill = PatternFill('solid', fgColor=ACCENT)
         c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True); c.border = bord
     ws.row_dimensions[1].height = 30
-    for row in ws.iter_rows(min_row=2, max_row=n):
+    for row in ws.iter_rows(min_row=2, max_row=n, max_col=nc):
         for c in row:
-            c.font = Font(name=F, size=9.5, bold=c.column in (1, 2), color=ACCENT if c.column == 2 else None)
-            c.alignment = Alignment(vertical='top', wrap_text=c.column in (3, 4, 5, 7, 9, 10))
+            est_st = c.column == st_col
+            c.font = Font(name=F, size=9.5, bold=(c.column == 1 or est_st))
+            c.alignment = Alignment(vertical='top', wrap_text=not est_st, horizontal='center' if est_st else None)
             c.border = bord
-            if c.row % 2 == 1 and c.column != 8: c.fill = PatternFill('solid', fgColor=GRIS)
-        row[7].alignment = Alignment(horizontal='center', vertical='top')
-        row[7].font = Font(name=F, size=9.5, bold=True)
-    for col, w in zip('ABCDEFGHIJ', (9, 13, 26, 20, 20, 10, 70, 14, 28, 28)):
-        ws.column_dimensions[col].width = w
-    ws.freeze_panes = 'C2'; ws.auto_filter.ref = 'A1:J%d' % n
+            if c.row % 2 == 1 and not est_st: c.fill = PatternFill('solid', fgColor=GRIS)
+    for k, h in enumerate(tetes):
+        w = next((v for cle, v in LARGEURS.items() if h.lower().startswith(cle)), 20)
+        ws.column_dimensions[L(k + 1)].width = w
+    ws.freeze_panes = 'B2'; ws.auto_filter.ref = 'A1:%s%d' % (L(nc), max(n, 1))
     ws.print_title_rows = '1:1'
-    # couleur par statut (MEP-R1-V9)
-    rng = 'H2:H%d' % n
-    for st, (fond, pol) in STATUTS.items():
-        ws.conditional_formatting.add(rng, CellIsRule(operator='equal', formula=['"%s"' % st],
-                                      fill=PatternFill('solid', fgColor=fond, bgColor=fond), font=Font(color=pol, bold=True)))
-    # liste déroulante : on garde la règle d'origine, avec message d'erreur
-    for dv in ws.data_validations.dataValidation:
-        dv.showErrorMessage = True; dv.errorTitle = 'Statut'; dv.error = 'Choisir : À faire, Conforme, Non conforme ou Réserve.'
-        dv.showInputMessage = True; dv.promptTitle = 'Statut'; dv.prompt = 'À faire, Conforme, Non conforme ou Réserve'
+    if st_col and n >= 2:
+        rng = '%s2:%s%d' % (L(st_col), L(st_col), n)
+        for st, (fond, pol) in STATUTS.items():
+            ws.conditional_formatting.add(rng, CellIsRule(operator='equal', formula=['"%s"' % st],
+                                          fill=PatternFill('solid', fgColor=fond, bgColor=fond), font=Font(color=pol, bold=True)))
+        # liste déroulante : on garde celle d'origine, sinon on la crée
+        if not ws.data_validations.dataValidation:
+            dv = DataValidation(type='list', formula1='"%s"' % ','.join(STATUTS), allow_blank=True); dv.add(rng); ws.add_data_validation(dv)
+        for dv in ws.data_validations.dataValidation:
+            dv.showErrorMessage = True; dv.errorTitle = 'Statut'; dv.error = 'Choisir : ' + ', '.join(STATUTS) + '.'
+            dv.showInputMessage = True; dv.promptTitle = 'Statut'; dv.prompt = ', '.join(STATUTS)
 
 wb.save(OUT)
 print('ok')
