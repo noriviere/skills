@@ -57,6 +57,19 @@ Un constat qui hésite entre deux niveaux prend le plus haut, avec la raison.
    - **NON APTE** : au moins un BLOQUANT non levé, sur n'importe quel axe
 3. Le document n'est modifié qu'après accord explicite du demandeur.
 
+## Après le verdict
+
+Déposer le rapport (A, B, verdict) dans le stockage durable : `revue-<bloc>-vN.md` au dossier du bloc, `revue-groupee-vN.md` ou `revue-globale-vN.md` au niveau machine. Il nomme la version relue. Proposer ensuite la commande suivante en bloc copiable, sans la lancer :
+
+| Revue | APTE, ou réserves acceptées par le demandeur | NON APTE, ou réserves refusées |
+| --- | --- | --- |
+| De bloc | `/passation` retour | La session du bloc corrige après accord (nouvelle version du CdC du bloc, avant le gel), puis `/passation` retour ; la revue groupée vérifie les corrections |
+| Groupée | `/consolidation` | `/consolidation`, qui solde les constats en un round ; les blocs gelés ne sont pas réécrits |
+| Globale | `/mise-en-page` | `/passation` vers la session maîtresse, avec le rapport : elle corrige le CdC consolidé après accord (nouvelle version), puis une nouvelle revue globale relit cette version en session neuve |
+| Projet en une session | `/mise-en-page` | La session corrige après accord (nouvelle version), puis `/revue` relit cette version |
+
+Fait quand le rapport est déposé et la commande proposée.
+
 ## Revue de bloc et revue globale
 
 - **Revue de bloc** : une seule par bloc, entrées limitées au brief et aux chapitres du bloc. Les corrections qui suivent sont vérifiées par la revue groupée, pas par une nouvelle revue de bloc.

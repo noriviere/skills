@@ -19,12 +19,12 @@ Une valeur, interface ou contrainte absente du brief ne fait pas l'objet d'une q
 ## Processus
 
 1. **Matrice exigences/jalons, avant toute rédaction.** Lister les exigences issues du brief et croiser chacune avec le ou les jalons où elle sera vérifiée (le jalon est le point de test du CdC). Faire valider la matrice par le demandeur. Fait quand chaque exigence a au moins un jalon et que le demandeur a confirmé. Une exigence sans jalon possible est un défaut de brief à renvoyer au cadrage.
-2. **Rédiger le CdC** selon `structure-cdc.md` :
+2. **Rédiger le CdC** selon `structure-cdc.md` (structure et gabarit d'une exigence) :
    - Exigences identifiées `EXI-001`… avec, pour chaque jalon de la matrice, le critère d'acceptation vérifiable à ce jalon (chiffré pour un essai ou une inspection, livrable attendu pour une revue ou un calcul) et sa méthode (essai, inspection, calcul, revue)
    - Normes citées une seule fois, au chapitre références, à la version établie (cf. `cdc-machine-recherche`)
    - Niveau de détail selon le destinataire : appel d'offres (fonctionnel, pas de solution imposée) ou validation interne (arbitrages techniques possibles)
    - Chaque valeur du brief finit en exigence EXI ou en note « renvoi consolidation » (valeur de niveau machine : TRS global, cadence de bout en bout, jalons projet). Projet en une seule session : pas de consolidation, budget, délais et jalons vont au chapitre 2 « Contexte projet »
-3. **Générer le classeur de validation**, une feuille par jalon (adapter au contrat) : validation du besoin, études, fabrication, FAT, SAT / mise en service, et réception définitive quand le contrat lie un paiement à des relevés de production. Colonnes : ID exigence | Exigence (réf. CdC) | Critère d'acceptation | Méthode de vérification | Statut (Conforme / Réserve / Non conforme / N.A.) | Commentaire | Date | Vérifié par. Chaque ligne renvoie à un ID EXI et porte le critère propre à son jalon, jamais le critère d'un autre jalon.
+3. **Générer le classeur de validation**, une feuille par jalon (adapter au contrat) : validation du besoin, études, fabrication, FAT, SAT / mise en service, et réception définitive quand le contrat lie un paiement à des relevés de production. Colonnes, statuts et format : section « Classeur de validation » de `structure-cdc.md`. Chaque ligne renvoie à un ID EXI et porte le critère propre à son jalon, jamais le critère d'un autre jalon.
 4. **Forme des PV de jalon** (transposée de `pr`) : résumé visuel minimal (le plus petit tableau ou schéma qui rend le jalon lisible d'un coup d'œil) ; preuves avant/après exigence par exigence (mesures, essais, photos) ; appel au risque (ce que le jalon rend irréversible et le rayon d'impact des réserves restantes).
 5. **Clore** par deux balayages, puis le récapitulatif des exigences provisoires et des retours au cadrage :
    - **brief → CdC** : chaque valeur et chaque qualificatif du brief (« sans déformation », « chaque cycle », « communs ») est repris tel quel, ou l'écart figure dans les retours au cadrage ; ce balayage se rend par écrit dans le message de clôture, en table « ligne du brief | EXI ou renvoi | écart », une ligne de table par ligne du brief ;
@@ -38,6 +38,5 @@ Quand le projet est découpé par `/cartographe` : lire B0, rédiger les chapitr
 ## Formats de sortie
 
 - Contenu de référence en Markdown, rédigé pour son destinataire : le CdC fournisseur parle du besoin seul, sans mention du process (skills, rounds, numéros de question, sessions).
-- Livrable de signature en .docx par conversion (pandoc ou outil de la plateforme), puis PDF ; à défaut, le Markdown prêt à coller avec ses niveaux de titres.
-- Classeur en CSV importable dans Excel, ou tableur natif si la plateforme en produit.
+- Livrable de signature (Word, PDF, classeur mis en forme) : produit par `/mise-en-page`, après la revue.
 - Nommage et archivage selon l'hygiène des versions de `cdc-machine-regles-communes`.

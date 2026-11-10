@@ -1,6 +1,6 @@
 ---
 name: redaction-pour-agents
-description: Rédaction de tout document qu'un agent consomme - écrire ou modifier un SKILL.md du kit cdc-machine, un fichier support (referentiels.md, structure-cdc.md, checklist-revue.md), le contexte type ou une passation. Formulation, hiérarchie, critères de complétion, mots-guides, élagage ; adaptation de writing-for-agents de Matt Pocock.
+description: Chargé seulement par /retrospective ou sur demande explicite du demandeur - rédaction de tout document qu'un agent consomme - écrire ou modifier un SKILL.md du kit cdc-machine, un fichier support (referentiels.md, structure-cdc.md, checklist-revue.md), le contexte type ou une passation. Formulation, hiérarchie, critères de complétion, mots-guides, élagage ; adaptation de writing-for-agents de Matt Pocock.
 ---
 
 # Rédaction pour agents (writing-for-agents)

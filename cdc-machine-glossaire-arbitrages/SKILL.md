@@ -1,6 +1,6 @@
 ---
 name: cdc-machine-glossaire-arbitrages
-description: Tenue du glossaire projet et du registre des arbitrages (format ADR) pendant un interrogatoire CdC machine. Appelé par cdc-machine-cadrage, cdc-machine-cartographe et cdc-machine-redaction ; adaptation de domain-modeling de Matt Pocock.
+description: Chargé seulement par une phase cdc-machine déjà lancée - tenue du glossaire projet et du registre des arbitrages (format ADR) pendant un interrogatoire CdC machine. Appelé par cdc-machine-cadrage, cdc-machine-cartographe et cdc-machine-redaction ; adaptation de domain-modeling de Matt Pocock.
 ---
 
 # CDC Machine : Glossaire et registre des arbitrages

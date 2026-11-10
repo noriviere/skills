@@ -1,6 +1,6 @@
 ---
 name: cdc-machine-interrogatoire
-description: Mécanique d'interrogatoire par arbre de décision (frontière, question + réponse recommandée, frontière vide). Appelé par cdc-machine-cadrage, cdc-machine-cartographe et cdc-machine-consolidation ; adaptation de grilling de Matt Pocock.
+description: Chargé seulement par une phase cdc-machine déjà lancée - mécanique d'interrogatoire par arbre de décision (frontière, question + réponse recommandée, frontière vide). Appelé par cdc-machine-cadrage, cdc-machine-cartographe et cdc-machine-consolidation ; adaptation de grilling de Matt Pocock.
 ---
 
 # CDC Machine : Interrogatoire (grilling)
@@ -18,13 +18,13 @@ Cartographier le sujet en **arbre de décision** : chaque décision ouvre celles
 3. **Format de chaque question** :
 
 ```
-❓ **Q1 - <titre>** : <question, options concrètes chiffrées si possible>
+❓ **<identifiant> - <titre>** : <question, options concrètes chiffrées si possible>
 
 ➡️ <réponse recommandée>
 ```
 
-   Formuler pour que « oui » accepte la recommandation : l'arbitrage reste transparent et contestable, la réponse libre reste possible.
-4. **Attendre les réponses**, les faire écrire dans le fichier de réponses du round (par le greffier s'il y a des sous-agents, cf. `cdc-machine-regles-communes`), puis recalculer la frontière : chaque décision réglée débloque celles qui en dépendaient. Une décision réglée par une réponse à une autre question s'annonce en tête du round suivant (« tranché au passage : … »).
+   L'identifiant est celui de `cdc-machine-regles-communes` (`B3-CAD-Q12`), final dès ce message. Formuler pour que « oui » accepte la recommandation : l'arbitrage reste transparent et contestable, la réponse libre reste possible.
+4. **Attendre les réponses**, copier le round dans son fichier de réponses (cf. `cdc-machine-regles-communes`), puis recalculer la frontière : chaque décision réglée débloque celles qui en dépendaient. Une décision réglée par une réponse à une autre question s'annonce en tête du round suivant (« tranché au passage : … »).
 
 ## Fin
 

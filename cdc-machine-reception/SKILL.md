@@ -12,6 +12,8 @@ disable-model-invocation: true
 
 Générer un **guide de réception pas-à-pas** pour la personne physiquement devant la machine, à partir du document de validation du jalon concerné (SAT/QAO, levée de réserves). Le guide transforme le PV rempli de mémoire en séquence guidée sur le terrain.
 
+Applique d'abord `cdc-machine-regles-communes`. Le classeur qui fait foi est le classeur source du stockage durable ; sa version mise en forme (annexe A4) se régénère par `/mise-en-page`.
+
 ## Processus
 
 1. **Lire le jalon concerné** dans le classeur de validation : chaque ligne d'essai devient une étape.

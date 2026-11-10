@@ -1,6 +1,6 @@
 ---
 name: cdc-machine-recherche
-description: Établir un fait dont une décision CdC machine dépend (version en vigueur d'une norme, exigence réglementaire, donnée constructeur ou fournisseur) à partir de sources primaires, et le consigner en note sourcée. Appelé par l'interrogatoire, le cadrage, le cartographe ou à la demande (/recherche).
+description: Chargé seulement par une phase cdc-machine déjà lancée, ou sur la commande /recherche du demandeur - établir un fait dont une décision CdC machine dépend (version en vigueur d'une norme, exigence réglementaire, donnée constructeur ou fournisseur) à partir de sources primaires, et le consigner en note sourcée. Appelé par l'interrogatoire, le cadrage, le cartographe ou à la demande (/recherche).
 ---
 
 # CDC Machine : Recherche (fait sourcé)

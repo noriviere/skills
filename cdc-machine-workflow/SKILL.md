@@ -31,7 +31,7 @@ Un petit projet peut tenir en une seule session ; si le projet semble déborder,
 | 2 | Rédaction (par bloc) | `/redaction` | Brief validé | Chapitres du CdC + lignes du classeur de validation |
 | 3 | Revue (bloc, groupée, globale) | `/revue` | CdC + brief(s), ou B0 + blocs gelés | Rapports A et B + verdict |
 | 4 | Consolidation | `/consolidation` | Carte + B0 + blocs gelés (CdC, classeurs, passations retour) + revue groupée | CdC consolidé + classeur unique |
-| 5 | Mise en page | `/mise-en-page` | CdC consolidé + glossaire + classeur, après la revue globale | CdC Word et PDF + classeur mis en forme, dans le dossier d'envoi |
+| 5 | Mise en page | `/mise-en-page` | CdC consolidé (ou CdC d'un projet en une session) + glossaire + classeur, après une revue APTE ou aux réserves acceptées | CdC Word et PDF + classeur mis en forme, dans le dossier d'envoi |
 | 6 | Rétrospective | `/retrospective` | Le run | Rétro projet + itérations des skills |
 
 Chaque phase se lance par la commande du demandeur, quand la précédente a produit son livrable validé ; l'agent propose la commande suivante à copier, il ne la lance jamais. Si le demandeur saute une étape, le signaler et demander confirmation ; si une étape semble inutile, le dire, c'est le demandeur qui décide. La revue précède toujours la signature. La rétrospective est déclenchée par l'utilisateur seul.
@@ -75,7 +75,7 @@ Dans la session maîtresse :
 
 Enfin, dans une session neuve :
 /revue (globale)
-/mise-en-page
+/mise-en-page (quand la revue globale est APTE, ou ses réserves acceptées)
 /retrospective
 ```
 
@@ -85,6 +85,7 @@ Petit projet, une seule session :
 /cadrage <description du besoin machine>
 /redaction
 /revue
+/mise-en-page (quand la revue est APTE, ou ses réserves acceptées)
 /retrospective
 ```
 

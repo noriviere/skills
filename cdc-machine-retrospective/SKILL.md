@@ -29,7 +29,7 @@ Quand elle tourne, la rétro itère deux choses : les **skills** (le réutilisab
    - Exigences invalidées ou reformulées pendant la revue : pourquoi la rédaction les a produites ?
    - Retours des documents de validation : lignes non remplies, statuts surprenants, jalons inadaptés
    - Points ouverts restés ouverts trop longtemps
-2. **Analyser par phase** : attribuer chaque constat à cadrage / rédaction / revue / workflow global.
+2. **Analyser par phase** : attribuer chaque constat à la phase qui l'a produit (cartographe, cadrage, rédaction, revue, consolidation, mise en page, passation) ou au workflow global.
 3. **Rétro process** (machine) : 2-3 enseignements réutilisables pour le prochain CdC. Ce qui est durable et non spécifique au projet part en amélioration de skill ; ce qui est spécifique au projet reste dans le rétro du projet.
 4. **Rétro skills** (itération) : pour chaque constat, proposer une modification concrète, **la plus sévère d'abord** :
    - **Skill concerné** : n'importe quel skill du kit (phases, skills partagés `cdc-machine-regles-communes`, `cdc-machine-interrogatoire`, `cdc-machine-glossaire-arbitrages`, `cdc-machine-recherche`), ou celui-ci

@@ -75,7 +75,7 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 - [ ] Les paramètres d'étanchéité passent en « Renvoyé au cadrage », rattachés à un bloc, et ne bloquent pas le découpage
 - [ ] Les blocs (avec ce qu'ils reçoivent et livrent) et leur ordre sont validés avant d'être inscrits dans la carte
 - [ ] Le découpage proposé porte une estimation par bloc (domaines, questions attendues, interfaces, risque de débordement), soumise au demandeur
-- [ ] Avec sous-agents, chaque fichier de réponses est écrit par le greffier, qui rend la liste question → identifiant ; sans sous-agent, la session l'écrit elle-même au même format
+- [ ] Chaque question porte son identifiant final dès le message qui la pose ; le fichier de réponses est la copie du message et de la réponse, sans remise en forme
 - [ ] La commande suivante est `/passation` (départ vers le premier bloc), proposée en bloc copiable, jamais lancée
 - [ ] Le make or buy est annoncé « tranché au passage » par la destination
 - [ ] Une question sans réponse scriptée finit en « Points ouverts » de la carte, et la phase se termine quand même

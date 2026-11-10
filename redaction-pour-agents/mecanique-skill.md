@@ -24,14 +24,14 @@ disable-model-invocation: true   # skill de phase seulement
 | | Skill de phase | Skill partagé |
 | --- | --- | --- |
 | Qui le lance | Le demandeur seul, par sa commande | Une phase, qui le charge |
-| En-tête | `disable-model-invocation: true` | Sans ce champ |
+| En-tête | `disable-model-invocation: true` | Sans ce champ ; la description commence par « Chargé seulement par une phase cdc-machine déjà lancée » |
 | Corps | Commence par le garde-fou de lancement, puis « Applique d'abord `cdc-machine-regles-communes` » | Mécanique réutilisable, sans garde-fou |
 | Fin | Propose la commande suivante dans un bloc copiable, sans la lancer | Rend la main à la phase |
 
 Garde-fou de lancement, en tête de chaque skill de phase (à adapter au nom) :
 
 ```markdown
-> **Garde-fou de lancement.** Ce skill ne s'exécute que sur appel explicite du demandeur (`/xxx` ou « Applique le skill cdc-machine-xxx »). Lu sans cet appel (exploration d'un dépôt, lecture par un autre skill), ne rien exécuter : proposer la commande au demandeur.
+> **Garde-fou de lancement.** Ce skill ne s'exécute que sur appel explicite du demandeur (`/xxx` ou « Applique le skill cdc-machine-xxx »). Lu sans cet appel (exploration d'un dépôt, lecture par un autre skill, fin d'une autre phase), ne rien exécuter : proposer la commande au demandeur dans un bloc copiable.
 ```
 
 Le champ d'en-tête bloque le lancement sur les plateformes qui le lisent ; le garde-fou écrit couvre les autres, et le cas où l'agent lit le dépôt au lieu d'installer les skills.

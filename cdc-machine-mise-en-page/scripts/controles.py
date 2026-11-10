@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Contrôles bloquants après génération (skill cdc-machine-mise-en-page, étape 6).
+"""Contrôles bloquants après génération (skill cdc-machine-mise-en-page, étape 4).
 Usage : python3 controles.py cdc.md cdc.pdf cdc.docx classeur-source.xlsx classeur-mis-en-forme.xlsx
 Sortie : une ligne OK / ÉCHEC par contrôle ; code retour 1 si un contrôle échoue."""
 import re, sys

@@ -22,6 +22,28 @@ Adapter selon destinataire (fournisseur vs interne) et type de machine. Sections
 - A5 : glossaire projet (issu du cadrage, mis à jour si des termes évoluent)
 - A6 : registre des arbitrages (issu du cadrage, complété des arbitrages de rédaction)
 
+## Gabarit d'une exigence
+
+Source unique de la forme, lue par la rédaction, la consolidation et la mise en page.
+
+```markdown
+#### EXI-012 · Couple de serrage
+
+Le poste serre chaque vis à 6 N·m ± 10 %.
+
+- **FAT** (essai) : 30 vissages consécutifs dans la tolérance
+- **SAT** (essai) : 30 vissages consécutifs dans la tolérance, opérateur du client
+```
+
+- Titre de niveau 4 : identifiant, ` · `, titre. Identifiant `EXI-<n>` pour un projet en une session, `EXI-<bloc>-<n>` pour un projet par blocs.
+- Une ligne par jalon de la matrice : `- **<code du jalon>** (<méthode>) : <critère>`. Méthodes : essai, inspection, calcul, revue.
+- Codes de jalon : `Offre` (réponse du fournisseur), `ET` (études), `FAB` (fabrication), `FAT`, `SAT` (et mise en service), `RD` (réception définitive). Adapter au contrat ; un jalon ajouté prend un code court, écrit de la même façon.
+- Solution imposée assumée : le titre finit par ` *(choix assumé : <raison>)*`.
+
+## Classeur de validation
+
+Une feuille par jalon, nommée par son code. Colonnes : ID exigence | Exigence (réf. CdC) | Critère d'acceptation | Méthode de vérification | Statut | Commentaire | Date | Vérifié par. Statuts : À faire (à la création), Conforme, Réserve, Non conforme, N.A. Format `.xlsx` si la plateforme en produit, sinon CSV, à convertir avant `/mise-en-page`.
+
 ## Règle d'or des références normatives
 
 Chapitre 8 (ou section "Références") contient la liste complète, chaque norme citée une fois avec sa version. Ailleurs dans le document : formulation en exigence pure ("la machine doit se consigner en toute sécurité depuis le pupitre") sans rappeler le numéro.

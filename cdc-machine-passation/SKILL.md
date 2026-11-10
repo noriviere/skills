@@ -12,6 +12,8 @@ disable-model-invocation: true
 
 Compacter l'état d'un projet CdC machine en un document de passation, pour reprendre dans une autre session, avec un autre agent, ou transmettre à un collègue. Dans le workflow par blocs, c'est la **frontière de session** : la session maîtresse produit une passation par bloc, la session de bloc produit une passation retour.
 
+Applique d'abord `cdc-machine-regles-communes`.
+
 ## Contenu du document de passation
 
 1. **Phase en cours** : cartographie / cadrage / rédaction / revue / rétrospective, et où on en est dedans
