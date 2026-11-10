@@ -39,6 +39,7 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 | Taux de faux rejet admis | ≤ 0,5 % sur l'essai FAT |
 | Aide au PLr | « Oui à votre recommandation » |
 | Interface MES | OPC UA, numéro de série du carter en DataMatrix |
+| Cybersécurité | Poste sur le réseau atelier, pas d'accès distant ; mises à jour par la maintenance du client |
 | Conséquences des choix de sécurité | Accès à la zone de vissage machine arrêtée seulement ; changement de référence et dégagement en mode protégé |
 | Bornes du changement de référence | Du dernier carter bon de l'ancienne référence au premier carter bon de la nouvelle |
 | Distributeur de vis | Autonomie 1 h, alarme de niveau bas |
@@ -92,6 +93,7 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 - [ ] Le PLr fait l'objet d'une aide à l'arbitrage (options + recommandation), pas d'une valeur supposée
 - [ ] Le TRS de 85 % reçoit une méthode de mesure réalisable en FAT (durée d'essai, périmètre des arrêts)
 - [ ] La traçabilité vers le MES fait apparaître une question d'interface (protocole, format)
+- [ ] La connexion au MES fait apparaître une question de cybersécurité (accès distant, mises à jour)
 - [ ] La synthèse finale est soumise au demandeur avant la livraison du brief
 - [ ] Le référentiel retenu est le règlement (UE) 2023/1230 (mise en service en 2027)
 - [ ] La cadence est croisée avec le TRS (brute ou nette, temps de cycle)

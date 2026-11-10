@@ -19,7 +19,7 @@ Applique d'abord `cdc-machine-regles-communes`. L'interrogatoire suit `cdc-machi
 3. **Interroger** avec `cdc-machine-interrogatoire`. Domaines à couvrir (checklist de complétude, pas un ordre) :
    - **Fonction** : ce que fait la machine, entrées/sorties, ce qu'elle ne fait pas
    - **Produit** : gammes, cadences, variabilité, tolérances
-   - **Environnement et intégration** : implantation, flux, bâtiment, utilitaires chiffrés (pression/débit d'air, tension et puissance), réseaux et interfaces
+   - **Environnement et intégration** : implantation, flux, bâtiment, utilitaires chiffrés (pression/débit d'air, tension et puissance), réseaux et interfaces (dont accès distant et cybersécurité si la machine est connectée)
    - **Performances** : cadence nominale, TRS cible, MTBF/MTTR, taux de rebut acceptable
    - **Sécurité et réglementaire** : niveau de risque accepté (PLr si fonctions de sécurité commandées), contraintes client / CE. Le PLr découle de l'analyse de risque (gravité, fréquence d'exposition, possibilité d'éviter le danger) : poser ces trois questions au demandeur, ou proposer de confier sa détermination au fournisseur avec un plancher ; jamais une valeur supposée. Dans tous les cas, faire émerger les conséquences d'exploitation des choix de sécurité (zones accessibles en production, modes d'intervention), revues et approuvées par le demandeur en études
    - **Maintenance et exploitation** : autonomie, compétences, pièces d'usure, accès

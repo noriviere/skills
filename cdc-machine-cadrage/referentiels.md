@@ -28,6 +28,7 @@ Usage : nourrir les questions de cadrage et la relecture. Dans le CdC final, cit
 ## Autres thèmes à questionner selon contexte
 - Hygiène / agroalimentaire : EN 1672-2, EHEDG, matériaux à contact produit
 - ATEX : 2014/34/UE si atmosphère explosive
+- Cybersécurité (machine connectée, accès distant, mise à jour logicielle) : règlement Machines, exigences essentielles 1.1.9 « protection contre la corruption » et 1.2.1 (systèmes de commande protégés contre la corruption accidentelle ou intentionnelle) ; série IEC 62443 ; projet de norme prEN 50742 (statut à vérifier) ; règlement (UE) 2024/2847 sur la cyberrésilience, applicable à partir du 11 décembre 2027 aux produits comportant des éléments numériques
 - Rayonnements, bruit (EN ISO 11688), vibrations
 - Accessibilité maintenance : zones de technicien, consignation (LOTO), IP selon environnement
 - CEM en environnement industriel : câblage, mise à la terre, variateurs

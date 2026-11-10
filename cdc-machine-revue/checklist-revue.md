@@ -30,6 +30,7 @@ Source unique du standard de rédaction : la rédaction le lit avant d'écrire, 
 - [ ] Bruit, éclairage, température du poste
 - [ ] Accès maintenance et pièces d'usure
 - [ ] Reprise des données (traçabilité, MES)
+- [ ] Cybersécurité si la machine est connectée (réseau, accès distant, supports amovibles, mises à jour) : accès, protection des logiciels et données de sécurité, traces des interventions
 - [ ] Moyens d'essai et outillage fournis par qui ?
 - [ ] Formation, documentation et langues de livraison
 - [ ] Sujets transverses : transport, manutention, montage sur site, rebuts générés
