@@ -20,7 +20,8 @@ for l in src.split('\n'):
     elif l.startswith('#'): dans = False
     elif dans and re.match(r'^- \*\*[^*]+\*\* \([^)]+\) : ', l): crit += 1
 d = Document(DOCX)
-rows = sum(len(t.rows) - 1 for t in d.tables if len(t.columns) == 3 and t.cell(0, 0).text == 'Jalon')
+# seuls les tableaux de vérification des fiches : en-têtes Jalon | Méthode | Critère
+rows = sum(len(t.rows) - 1 for t in d.tables if len(t.columns) == 3 and [t.cell(0, k).text for k in range(3)] == ['Jalon', 'Méthode', 'Critère'])
 manq = [i for i in ids if not any(re.search(r'^' + re.escape(i) + r'\s', t, re.M) for t in T)]
 ctl('exigences présentes', not manq, '%d dans la source%s' % (len(ids), (', absentes : ' + ', '.join(manq)) if manq else ''))
 ctl('critères', rows == crit, 'source %d, document %d' % (crit, rows))
