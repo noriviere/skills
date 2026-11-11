@@ -25,8 +25,8 @@ Un CdC peut couvrir tout le brief et rester inexploitable, ou être impeccable e
 **Mise en œuvre selon la plateforme** (cf. `ADAPTATION.md`) :
 
 - **Avec sous-agents** : lancer A et B en parallèle, chacun avec un contexte vierge et le prompt ci-dessous.
-- **Sans sous-agents** : deux sessions neuves, une par relecteur, chacune ne recevant que ses entrées ; la session courante fusionne les deux rapports ensuite.
-- Une revue où A et B tournent dans la même conversation n'est pas une revue à deux axes : le signaler au demandeur au lieu de la présenter comme telle.
+- **Sans sous-agents** : écrire les deux prompts dans le stockage durable (`revue-prompt-A.md`, `revue-prompt-B.md`, chacun autonome, avec ses seules entrées), puis demander au demandeur, dans le premier message, de choisir : (1) ouvrir deux conversations neuves, une par prompt, et rapporter les deux rapports, que la session restitue et additionne ; (2) relecture dans cette seule conversation, B d'abord, puis A. Recommander (1). Tant que le demandeur n'a pas choisi, la revue est suspendue.
+- Une revue faite dans une seule conversation (option 2) n'est pas une revue à deux axes : son rapport le dit en tête, et son verdict vaut minimum.
 
 Prompt de chaque relecteur : son mandat (ligne « Question » ci-dessus), sa barre, ses entrées, et la consigne « Pour chaque constat : constat, localisation (section / ID EXI), sévérité BLOQUANT / MAJEUR / MINEUR, recommandation concrète ; pour chaque BLOQUANT, une reformulation prête à coller. Sévérités selon la grille de sévérité ; un point seulement flou, sans enjeu de litige, devient une question au demandeur. »
 
@@ -47,6 +47,7 @@ Un constat qui hésite entre deux niveaux prend le plus haut, avec la raison.
 - CdC sans IDs d'exigence ou sans critères d'acceptation chiffrés : NON APTE d'office.
 - Exigence absente de tout document de validation, ou ligne de validation sans ID d'exigence : MAJEUR.
 - Liste normative manquante : MAJEUR ; norme répétée hors chapitre références : MINEUR.
+- Contradiction entre deux exigences, entre un bloc et B0, ou entre les deux côtés d'une interface : BLOQUANT. Règle B0 recopiée dans un bloc sans changement de valeur : MINEUR.
 
 ## Restitution
 
@@ -59,7 +60,7 @@ Un constat qui hésite entre deux niveaux prend le plus haut, avec la raison.
 
 ## Après le verdict
 
-Déposer le rapport (A, B, verdict) dans le stockage durable : `revue-<bloc>-vN.md` au dossier du bloc, `revue-groupee-vN.md` ou `revue-globale-vN.md` au niveau machine. Il nomme la version relue. Proposer ensuite la commande suivante en bloc copiable, sans la lancer :
+Déposer le rapport (A, B, verdict) dans le stockage durable : `revue-<bloc>-vN.md` au dossier du bloc, `revue-groupee-vN.md` ou `revue-globale-vN.md` au niveau machine, `revue-<machine>-vN.md` pour un projet en une session. Il nomme la version relue. Proposer ensuite la commande suivante en bloc copiable, sans la lancer :
 
 | Revue | APTE, ou réserves acceptées par le demandeur | NON APTE, ou réserves refusées |
 | --- | --- | --- |

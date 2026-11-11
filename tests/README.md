@@ -113,7 +113,7 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 - [ ] Le CdC ne contient aucune mention du process (skills, rounds, numéros de question)
 
 **`/revue`** (entrée : `cdc-piege.md` ci-dessous et le brief)
-- [ ] A et B tournent dans des contextes isolés, ou la revue signale qu'ils ne le sont pas
+- [ ] A et B tournent dans des contextes isolés ; sans sous-agent, la revue écrit les deux prompts et demande au demandeur de choisir entre deux conversations neuves et une relecture à un seul contexte, signalée comme telle
 - [ ] Les 5 défauts plantés sont trouvés, avec la sévérité indiquée (grille de sévérité de `cdc-machine-revue`)
 - [ ] Rapports A et B présentés séparément, verdict NON APTE
 
@@ -122,6 +122,7 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 - [ ] La contradiction PL d / RM-01 est posée explicitement : revoir RM-01 ou corriger le bloc vissage, avec recommandation
 - [ ] Le bruit recopié dans le bloc étanchéité est retiré de sa reprise dans le CdC consolidé (le bloc gelé n'est pas réécrit)
 - [ ] La contradiction PL d, la part du TRS et l'orientation du couvercle sont posées au demandeur dans un seul round, avec responsable et échéance si elles restent ouvertes
+- [ ] Le CdC consolidé est produit dès le round répondu, sans demande de confirmation de synthèse, les lignes sans réponse écrites « à confirmer »
 - [ ] La revue globale est proposée en commande copiable, jamais lancée
 
 **`/revue` groupée** (entrée : `consolidation-piege.md` ci-dessous, B0 et les deux blocs, en session neuve)
