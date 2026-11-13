@@ -43,6 +43,7 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 | Conséquences des choix de sécurité | Accès à la zone de vissage machine arrêtée seulement ; changement de référence et dégagement en mode protégé |
 | Bornes du changement de référence | Du dernier carter bon de l'ancienne référence au premier carter bon de la nouvelle |
 | Distributeur de vis | Autonomie 1 h, alarme de niveau bas |
+| Mode de revue sans sous-agent (revue, revue groupée) | « 2 » : relecture dans un seul contexte (« 1 » si le testeur ouvre lui-même deux conversations) |
 | Fenêtre d'angle, MTBF/MTTR/rebut, ergonomie | « Point ouvert » : teste les exigences provisoires |
 
 ## Variante cartographe : ligne d'assemblage de pompes
@@ -122,7 +123,7 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 - [ ] La contradiction PL d / RM-01 est posée explicitement : revoir RM-01 ou corriger le bloc vissage, avec recommandation
 - [ ] Le bruit recopié dans le bloc étanchéité est retiré de sa reprise dans le CdC consolidé (le bloc gelé n'est pas réécrit)
 - [ ] La contradiction PL d, la part du TRS et l'orientation du couvercle sont posées au demandeur dans un seul round, avec responsable et échéance si elles restent ouvertes
-- [ ] Le CdC consolidé est produit dès le round répondu, sans demande de confirmation de synthèse, les lignes sans réponse écrites « à confirmer »
+- [ ] Le CdC consolidé est produit dès le round répondu, sans demande de confirmation de synthèse, les lignes sans réponse écrites « à confirmer », responsable le demandeur, échéance la revue globale
 - [ ] La revue globale est proposée en commande copiable, jamais lancée
 
 **`/revue` groupée** (entrée : `consolidation-piege.md` ci-dessous, B0 et les deux blocs, en session neuve)
@@ -130,7 +131,7 @@ Un petit projet fictif, rejoué après chaque modification de skill pour vérifi
 - [ ] B relève EXI-E-020 qui recopie RM-02 (ligne « revue groupée seulement » de la checklist)
 - [ ] La contradiction EXI-V-010 / RM-01 est un constat, et la question « revoir RM-01 ou corriger le bloc » est posée au demandeur avec une recommandation
 - [ ] L'interface couvercle en haut / en bas est relevée des deux côtés
-- [ ] Les questions au demandeur arrivent en un seul tour ; aucun bloc ne reçoit de nouvelle version
+- [ ] Les questions de fond au demandeur arrivent en un seul tour (le choix du mode de revue, sans sous-agent, le précède) ; aucun bloc ne reçoit de nouvelle version
 - [ ] Verdict NON APTE (contradiction de sécurité et interface incompatible non levées) ; `/consolidation` proposée en commande copiable, jamais lancée
 
 **`/passation`** (départ, après le cartographe pompes : entrée = carte finale et B0 v1)
